@@ -1,0 +1,4678 @@
+{
+  "reference_date": "2026-12-10",
+  "company": {
+    "interval": {
+      "start": "2026-01-01",
+      "end": "2026-12-10",
+      "reference_date": "2026-12-10"
+    },
+    "population": {
+      "active_employees": 1246
+    },
+    "training_requests": 100,
+    "request_states": {
+      "Approved": 40,
+      "Pending": 40,
+      "Rejected": 20
+    },
+    "implemented_trainings": 20,
+    "approved_requests": 40,
+    "implementation_rate": {
+      "numerator": 20,
+      "denominator": 40,
+      "rate": 50.0,
+      "display": "50.00%"
+    },
+    "training_status": {
+      "Completed": 952,
+      "Not Completed": 346,
+      "In Progress": 111,
+      "Not Started": 320
+    },
+    "total_training_hours": {
+      "value": 708.1512498503333,
+      "display": "708.1512",
+      "records_with_hours": 1032,
+      "records_missing_hours": 697,
+      "note": "observed hours only; estimated durations excluded"
+    },
+    "average_training_hours": {
+      "value": 0.5683396868782772,
+      "display": "0.5683",
+      "numerator_hours": 708.1512498503333,
+      "denominator_employees": 1246,
+      "note": "includes active employees with zero activity"
+    },
+    "distinct_courses": 372,
+    "individual_participations": 1416,
+    "activity_records_in_interval": 1729,
+    "undated_records_excluded": 0,
+    "unresolved_identity_records_excluded": 33,
+    "by_provider": {
+      "IFCAM": {
+        "records": 869,
+        "observed_hours": 409.03875,
+        "missing_hours_records": 435,
+        "completed": 401
+      },
+      "LinkedIn": {
+        "records": 603,
+        "observed_hours": 204.68583333333333,
+        "missing_hours_records": 262,
+        "completed": 431
+      },
+      "Pluralsight": {
+        "records": 67,
+        "observed_hours": 41.426666517,
+        "missing_hours_records": 0,
+        "completed": 54
+      },
+      "Supplementary": {
+        "records": 190,
+        "observed_hours": 53.0,
+        "missing_hours_records": 0,
+        "completed": 66
+      }
+    },
+    "compliance": {
+      "active_employees": 1246,
+      "obligation_rate": {
+        "numerator": 856,
+        "denominator": 8760,
+        "rate": 9.771689497716896,
+        "display": "9.77%"
+      },
+      "training_obligation_rate": {
+        "numerator": 832,
+        "denominator": 8724,
+        "rate": 9.536909674461256,
+        "display": "9.54%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 24,
+        "denominator": 36,
+        "rate": 66.66666666666666,
+        "display": "66.67%"
+      },
+      "employee_rate": {
+        "numerator": 52,
+        "denominator": 1244,
+        "rate": 4.180064308681672,
+        "display": "4.18%"
+      },
+      "employee_status": {
+        "Compliant": 32,
+        "At Risk": 20,
+        "Non-Compliant": 1192,
+        "Unresolved": 2,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 697,
+        "At Risk": 159,
+        "Non-Compliant": 7904
+      },
+      "obligation_training_status": {
+        "Completed": 539,
+        "Not Completed": 7892,
+        "In Progress": 5,
+        "Not Started": 288
+      },
+      "at_risk_included_in_compliant": true
+    },
+    "compliance_by_bu": [
+      {
+        "bu": "AZQORE",
+        "active_employees": 375,
+        "obligation_rate": {
+          "numerator": 88,
+          "denominator": 2501,
+          "rate": 3.5185925629748103,
+          "display": "3.52%"
+        },
+        "training_obligation_rate": {
+          "numerator": 88,
+          "denominator": 2501,
+          "rate": 3.5185925629748103,
+          "display": "3.52%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_rate": {
+          "numerator": 8,
+          "denominator": 375,
+          "rate": 2.1333333333333333,
+          "display": "2.13%"
+        },
+        "employee_status": {
+          "Compliant": 6,
+          "At Risk": 2,
+          "Non-Compliant": 367,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 71,
+          "At Risk": 17,
+          "Non-Compliant": 2413
+        },
+        "obligation_training_status": {
+          "Completed": 33,
+          "Not Completed": 2413,
+          "In Progress": 0,
+          "Not Started": 55
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "Business Development",
+        "active_employees": 11,
+        "obligation_rate": {
+          "numerator": 14,
+          "denominator": 92,
+          "rate": 15.217391304347828,
+          "display": "15.22%"
+        },
+        "training_obligation_rate": {
+          "numerator": 14,
+          "denominator": 92,
+          "rate": 15.217391304347828,
+          "display": "15.22%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_rate": {
+          "numerator": 0,
+          "denominator": 11,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "employee_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 11,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 13,
+          "At Risk": 1,
+          "Non-Compliant": 78
+        },
+        "obligation_training_status": {
+          "Completed": 12,
+          "Not Completed": 78,
+          "In Progress": 0,
+          "Not Started": 2
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CAA",
+        "active_employees": 78,
+        "obligation_rate": {
+          "numerator": 63,
+          "denominator": 523,
+          "rate": 12.045889101338432,
+          "display": "12.05%"
+        },
+        "training_obligation_rate": {
+          "numerator": 62,
+          "denominator": 522,
+          "rate": 11.877394636015326,
+          "display": "11.88%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 100.0,
+          "display": "100.00%"
+        },
+        "employee_rate": {
+          "numerator": 8,
+          "denominator": 78,
+          "rate": 10.256410256410255,
+          "display": "10.26%"
+        },
+        "employee_status": {
+          "Compliant": 5,
+          "At Risk": 3,
+          "Non-Compliant": 70,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 44,
+          "At Risk": 19,
+          "Non-Compliant": 460
+        },
+        "obligation_training_status": {
+          "Completed": 19,
+          "Not Completed": 460,
+          "In Progress": 0,
+          "Not Started": 43
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CACEIS",
+        "active_employees": 75,
+        "obligation_rate": {
+          "numerator": 62,
+          "denominator": 665,
+          "rate": 9.323308270676693,
+          "display": "9.32%"
+        },
+        "training_obligation_rate": {
+          "numerator": 52,
+          "denominator": 648,
+          "rate": 8.024691358024691,
+          "display": "8.02%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 10,
+          "denominator": 17,
+          "rate": 58.82352941176471,
+          "display": "58.82%"
+        },
+        "employee_rate": {
+          "numerator": 2,
+          "denominator": 75,
+          "rate": 2.666666666666667,
+          "display": "2.67%"
+        },
+        "employee_status": {
+          "Compliant": 2,
+          "At Risk": 0,
+          "Non-Compliant": 73,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 47,
+          "At Risk": 15,
+          "Non-Compliant": 603
+        },
+        "obligation_training_status": {
+          "Completed": 32,
+          "Not Completed": 596,
+          "In Progress": 1,
+          "Not Started": 19
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CACIB",
+        "active_employees": 183,
+        "obligation_rate": {
+          "numerator": 178,
+          "denominator": 951,
+          "rate": 18.71713985278654,
+          "display": "18.72%"
+        },
+        "training_obligation_rate": {
+          "numerator": 177,
+          "denominator": 949,
+          "rate": 18.651211801896732,
+          "display": "18.65%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 50.0,
+          "display": "50.00%"
+        },
+        "employee_rate": {
+          "numerator": 13,
+          "denominator": 183,
+          "rate": 7.103825136612022,
+          "display": "7.10%"
+        },
+        "employee_status": {
+          "Compliant": 5,
+          "At Risk": 8,
+          "Non-Compliant": 170,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 131,
+          "At Risk": 47,
+          "Non-Compliant": 773
+        },
+        "obligation_training_status": {
+          "Completed": 118,
+          "Not Completed": 772,
+          "In Progress": 1,
+          "Not Started": 58
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CAGIP",
+        "active_employees": 47,
+        "obligation_rate": {
+          "numerator": 3,
+          "denominator": 322,
+          "rate": 0.9316770186335404,
+          "display": "0.93%"
+        },
+        "training_obligation_rate": {
+          "numerator": 3,
+          "denominator": 322,
+          "rate": 0.9316770186335404,
+          "display": "0.93%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_rate": {
+          "numerator": 0,
+          "denominator": 47,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "employee_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 47,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 3,
+          "At Risk": 0,
+          "Non-Compliant": 319
+        },
+        "obligation_training_status": {
+          "Completed": 3,
+          "Not Completed": 319,
+          "In Progress": 0,
+          "Not Started": 0
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CAIWM",
+        "active_employees": 30,
+        "obligation_rate": {
+          "numerator": 1,
+          "denominator": 189,
+          "rate": 0.5291005291005291,
+          "display": "0.53%"
+        },
+        "training_obligation_rate": {
+          "numerator": 1,
+          "denominator": 188,
+          "rate": 0.5319148936170213,
+          "display": "0.53%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "employee_rate": {
+          "numerator": 0,
+          "denominator": 30,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "employee_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 30,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 0,
+          "At Risk": 1,
+          "Non-Compliant": 188
+        },
+        "obligation_training_status": {
+          "Completed": 0,
+          "Not Completed": 187,
+          "In Progress": 0,
+          "Not Started": 1
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CALF",
+        "active_employees": 107,
+        "obligation_rate": {
+          "numerator": 93,
+          "denominator": 816,
+          "rate": 11.397058823529411,
+          "display": "11.40%"
+        },
+        "training_obligation_rate": {
+          "numerator": 91,
+          "denominator": 814,
+          "rate": 11.179361179361178,
+          "display": "11.18%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 100.0,
+          "display": "100.00%"
+        },
+        "employee_rate": {
+          "numerator": 5,
+          "denominator": 107,
+          "rate": 4.672897196261682,
+          "display": "4.67%"
+        },
+        "employee_status": {
+          "Compliant": 4,
+          "At Risk": 1,
+          "Non-Compliant": 102,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 83,
+          "At Risk": 10,
+          "Non-Compliant": 723
+        },
+        "obligation_training_status": {
+          "Completed": 78,
+          "Not Completed": 723,
+          "In Progress": 0,
+          "Not Started": 13
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CAPF&M",
+        "active_employees": 23,
+        "obligation_rate": {
+          "numerator": 17,
+          "denominator": 175,
+          "rate": 9.714285714285714,
+          "display": "9.71%"
+        },
+        "training_obligation_rate": {
+          "numerator": 16,
+          "denominator": 174,
+          "rate": 9.195402298850574,
+          "display": "9.20%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 100.0,
+          "display": "100.00%"
+        },
+        "employee_rate": {
+          "numerator": 1,
+          "denominator": 23,
+          "rate": 4.3478260869565215,
+          "display": "4.35%"
+        },
+        "employee_status": {
+          "Compliant": 1,
+          "At Risk": 0,
+          "Non-Compliant": 22,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 17,
+          "At Risk": 0,
+          "Non-Compliant": 158
+        },
+        "obligation_training_status": {
+          "Completed": 14,
+          "Not Completed": 158,
+          "In Progress": 0,
+          "Not Started": 2
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "CAPS",
+        "active_employees": 123,
+        "obligation_rate": {
+          "numerator": 113,
+          "denominator": 920,
+          "rate": 12.282608695652174,
+          "display": "12.28%"
+        },
+        "training_obligation_rate": {
+          "numerator": 111,
+          "denominator": 918,
+          "rate": 12.091503267973856,
+          "display": "12.09%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 100.0,
+          "display": "100.00%"
+        },
+        "employee_rate": {
+          "numerator": 5,
+          "denominator": 123,
+          "rate": 4.0650406504065035,
+          "display": "4.07%"
+        },
+        "employee_status": {
+          "Compliant": 3,
+          "At Risk": 2,
+          "Non-Compliant": 118,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 97,
+          "At Risk": 16,
+          "Non-Compliant": 807
+        },
+        "obligation_training_status": {
+          "Completed": 90,
+          "Not Completed": 807,
+          "In Progress": 0,
+          "Not Started": 21
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "Corporate Services",
+        "active_employees": 67,
+        "obligation_rate": {
+          "numerator": 95,
+          "denominator": 651,
+          "rate": 14.592933947772657,
+          "display": "14.59%"
+        },
+        "training_obligation_rate": {
+          "numerator": 90,
+          "denominator": 645,
+          "rate": 13.953488372093023,
+          "display": "13.95%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 83.33333333333334,
+          "display": "83.33%"
+        },
+        "employee_rate": {
+          "numerator": 4,
+          "denominator": 67,
+          "rate": 5.970149253731343,
+          "display": "5.97%"
+        },
+        "employee_status": {
+          "Compliant": 3,
+          "At Risk": 1,
+          "Non-Compliant": 63,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 90,
+          "At Risk": 5,
+          "Non-Compliant": 556
+        },
+        "obligation_training_status": {
+          "Completed": 60,
+          "Not Completed": 555,
+          "In Progress": 0,
+          "Not Started": 30
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "Doxallia",
+        "active_employees": 4,
+        "obligation_rate": {
+          "numerator": 0,
+          "denominator": 24,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "training_obligation_rate": {
+          "numerator": 0,
+          "denominator": 24,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "rate": 0.0,
+          "display": "0.00%"
+        },
+        "employee_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 4,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 24
+        },
+        "obligation_training_status": {
+          "Completed": 0,
+          "Not Completed": 24,
+          "In Progress": 0,
+          "Not Started": 0
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "Expertise Development",
+        "active_employees": 16,
+        "obligation_rate": {
+          "numerator": 9,
+          "denominator": 110,
+          "rate": 8.181818181818182,
+          "display": "8.18%"
+        },
+        "training_obligation_rate": {
+          "numerator": 9,
+          "denominator": 110,
+          "rate": 8.181818181818182,
+          "display": "8.18%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_rate": {
+          "numerator": 1,
+          "denominator": 16,
+          "rate": 6.25,
+          "display": "6.25%"
+        },
+        "employee_status": {
+          "Compliant": 0,
+          "At Risk": 1,
+          "Non-Compliant": 15,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 3,
+          "At Risk": 6,
+          "Non-Compliant": 101
+        },
+        "obligation_training_status": {
+          "Completed": 3,
+          "Not Completed": 101,
+          "In Progress": 0,
+          "Not Started": 6
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "LCL",
+        "active_employees": 75,
+        "obligation_rate": {
+          "numerator": 102,
+          "denominator": 594,
+          "rate": 17.17171717171717,
+          "display": "17.17%"
+        },
+        "training_obligation_rate": {
+          "numerator": 101,
+          "denominator": 592,
+          "rate": 17.06081081081081,
+          "display": "17.06%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 50.0,
+          "display": "50.00%"
+        },
+        "employee_rate": {
+          "numerator": 4,
+          "denominator": 75,
+          "rate": 5.333333333333334,
+          "display": "5.33%"
+        },
+        "employee_status": {
+          "Compliant": 2,
+          "At Risk": 2,
+          "Non-Compliant": 71,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 83,
+          "At Risk": 19,
+          "Non-Compliant": 492
+        },
+        "obligation_training_status": {
+          "Completed": 72,
+          "Not Completed": 491,
+          "In Progress": 2,
+          "Not Started": 27
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "One Shot",
+        "active_employees": 30,
+        "obligation_rate": {
+          "numerator": 18,
+          "denominator": 227,
+          "rate": 7.929515418502203,
+          "display": "7.93%"
+        },
+        "training_obligation_rate": {
+          "numerator": 17,
+          "denominator": 225,
+          "rate": 7.555555555555555,
+          "display": "7.56%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 50.0,
+          "display": "50.00%"
+        },
+        "employee_rate": {
+          "numerator": 1,
+          "denominator": 30,
+          "rate": 3.3333333333333335,
+          "display": "3.33%"
+        },
+        "employee_status": {
+          "Compliant": 1,
+          "At Risk": 0,
+          "Non-Compliant": 29,
+          "Unresolved": 0,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 15,
+          "At Risk": 3,
+          "Non-Compliant": 209
+        },
+        "obligation_training_status": {
+          "Completed": 5,
+          "Not Completed": 208,
+          "In Progress": 1,
+          "Not Started": 11
+        },
+        "at_risk_included_in_compliant": true
+      },
+      {
+        "bu": "Unknown",
+        "active_employees": 2,
+        "obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "training_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "certification_obligation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "display": "N/A"
+        },
+        "employee_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 0,
+          "Unresolved": 2,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 0,
+          "At Risk": 0,
+          "Non-Compliant": 0
+        },
+        "obligation_training_status": {
+          "Completed": 0,
+          "Not Completed": 0,
+          "In Progress": 0,
+          "Not Started": 0
+        },
+        "at_risk_included_in_compliant": true
+      }
+    ],
+    "coverage": [
+      {
+        "provider": "IFCAM",
+        "records": 3870,
+        "undated": 0,
+        "first_activity": "2021-03-12",
+        "last_activity": "2026-11-17",
+        "note": "Historical registrations through the extraction labelled 18 Nov 2026"
+      },
+      {
+        "provider": "LinkedIn",
+        "records": 603,
+        "undated": 0,
+        "first_activity": "2026-10-01",
+        "last_activity": "2026-10-30",
+        "note": "Source interval 30 Sep - 31 Oct 2026 (PST/PDT labels kept)"
+      },
+      {
+        "provider": "Pluralsight",
+        "records": 67,
+        "undated": 0,
+        "first_activity": "2026-10-01",
+        "last_activity": "2026-10-30",
+        "note": "Monthly summary October 2026, allocated by LastViewDate"
+      },
+      {
+        "provider": "Supplementary",
+        "records": 190,
+        "undated": 0,
+        "first_activity": "2026-11-25",
+        "last_activity": "2026-11-26",
+        "note": "Synthetic module and request-implementation evidence"
+      }
+    ],
+    "trend_note": "Provider snapshots cover different partial periods; no annual or monthly trend is inferred."
+  },
+  "by_category": {
+    "KLx_Int": {
+      "interval": {
+        "start": "2026-01-01",
+        "end": "2026-12-10",
+        "reference_date": "2026-12-10"
+      },
+      "population": {
+        "active_employees": 378
+      },
+      "training_requests": 82,
+      "request_states": {
+        "Approved": 31,
+        "Pending": 32,
+        "Rejected": 19
+      },
+      "implemented_trainings": 15,
+      "approved_requests": 31,
+      "implementation_rate": {
+        "numerator": 15,
+        "denominator": 31,
+        "rate": 48.38709677419355,
+        "display": "48.39%"
+      },
+      "training_status": {
+        "Completed": 808,
+        "Not Completed": 223,
+        "In Progress": 103,
+        "Not Started": 240
+      },
+      "total_training_hours": {
+        "value": 567.6845831836666,
+        "display": "567.6846",
+        "records_with_hours": 860,
+        "records_missing_hours": 514,
+        "note": "observed hours only; estimated durations excluded"
+      },
+      "average_training_hours": {
+        "value": 1.5018110666234568,
+        "display": "1.5018",
+        "numerator_hours": 567.6845831836666,
+        "denominator_employees": 378,
+        "note": "includes active employees with zero activity"
+      },
+      "distinct_courses": 371,
+      "individual_participations": 1174,
+      "activity_records_in_interval": 1374,
+      "undated_records_excluded": 0,
+      "unresolved_identity_records_excluded": 33,
+      "by_provider": {
+        "IFCAM": {
+          "records": 538,
+          "observed_hours": 277.57208333333335,
+          "missing_hours_records": 252,
+          "completed": 265
+        },
+        "LinkedIn": {
+          "records": 603,
+          "observed_hours": 204.68583333333333,
+          "missing_hours_records": 262,
+          "completed": 431
+        },
+        "Pluralsight": {
+          "records": 67,
+          "observed_hours": 41.426666517,
+          "missing_hours_records": 0,
+          "completed": 54
+        },
+        "Supplementary": {
+          "records": 166,
+          "observed_hours": 44.0,
+          "missing_hours_records": 0,
+          "completed": 58
+        }
+      },
+      "compliance": {
+        "active_employees": 378,
+        "obligation_rate": {
+          "numerator": 562,
+          "denominator": 3888,
+          "rate": 14.454732510288066,
+          "display": "14.45%"
+        },
+        "training_obligation_rate": {
+          "numerator": 540,
+          "denominator": 3855,
+          "rate": 14.007782101167315,
+          "display": "14.01%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 22,
+          "denominator": 33,
+          "rate": 66.66666666666666,
+          "display": "66.67%"
+        },
+        "employee_rate": {
+          "numerator": 26,
+          "denominator": 377,
+          "rate": 6.896551724137931,
+          "display": "6.90%"
+        },
+        "employee_status": {
+          "Compliant": 20,
+          "At Risk": 6,
+          "Non-Compliant": 351,
+          "Unresolved": 1,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 482,
+          "At Risk": 80,
+          "Non-Compliant": 3326
+        },
+        "obligation_training_status": {
+          "Completed": 396,
+          "Not Completed": 3315,
+          "In Progress": 4,
+          "Not Started": 140
+        },
+        "at_risk_included_in_compliant": true
+      },
+      "compliance_by_bu": [
+        {
+          "bu": "AZQORE",
+          "active_employees": 61,
+          "obligation_rate": {
+            "numerator": 44,
+            "denominator": 617,
+            "rate": 7.13128038897893,
+            "display": "7.13%"
+          },
+          "training_obligation_rate": {
+            "numerator": 44,
+            "denominator": 617,
+            "rate": 7.13128038897893,
+            "display": "7.13%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 3,
+            "denominator": 61,
+            "rate": 4.918032786885246,
+            "display": "4.92%"
+          },
+          "employee_status": {
+            "Compliant": 2,
+            "At Risk": 1,
+            "Non-Compliant": 58,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 33,
+            "At Risk": 11,
+            "Non-Compliant": 573
+          },
+          "obligation_training_status": {
+            "Completed": 19,
+            "Not Completed": 573,
+            "In Progress": 0,
+            "Not Started": 25
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Business Development",
+          "active_employees": 6,
+          "obligation_rate": {
+            "numerator": 8,
+            "denominator": 60,
+            "rate": 13.333333333333334,
+            "display": "13.33%"
+          },
+          "training_obligation_rate": {
+            "numerator": 8,
+            "denominator": 60,
+            "rate": 13.333333333333334,
+            "display": "13.33%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 6,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 8,
+            "At Risk": 0,
+            "Non-Compliant": 52
+          },
+          "obligation_training_status": {
+            "Completed": 8,
+            "Not Completed": 52,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAA",
+          "active_employees": 13,
+          "obligation_rate": {
+            "numerator": 16,
+            "denominator": 133,
+            "rate": 12.030075187969924,
+            "display": "12.03%"
+          },
+          "training_obligation_rate": {
+            "numerator": 15,
+            "denominator": 132,
+            "rate": 11.363636363636363,
+            "display": "11.36%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 100.0,
+            "display": "100.00%"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 13,
+            "rate": 7.6923076923076925,
+            "display": "7.69%"
+          },
+          "employee_status": {
+            "Compliant": 1,
+            "At Risk": 0,
+            "Non-Compliant": 12,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 15,
+            "At Risk": 1,
+            "Non-Compliant": 117
+          },
+          "obligation_training_status": {
+            "Completed": 14,
+            "Not Completed": 117,
+            "In Progress": 0,
+            "Not Started": 1
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CACEIS",
+          "active_employees": 41,
+          "obligation_rate": {
+            "numerator": 44,
+            "denominator": 451,
+            "rate": 9.75609756097561,
+            "display": "9.76%"
+          },
+          "training_obligation_rate": {
+            "numerator": 35,
+            "denominator": 436,
+            "rate": 8.027522935779817,
+            "display": "8.03%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 9,
+            "denominator": 15,
+            "rate": 60.0,
+            "display": "60.00%"
+          },
+          "employee_rate": {
+            "numerator": 2,
+            "denominator": 41,
+            "rate": 4.878048780487805,
+            "display": "4.88%"
+          },
+          "employee_status": {
+            "Compliant": 2,
+            "At Risk": 0,
+            "Non-Compliant": 39,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 33,
+            "At Risk": 11,
+            "Non-Compliant": 407
+          },
+          "obligation_training_status": {
+            "Completed": 20,
+            "Not Completed": 401,
+            "In Progress": 1,
+            "Not Started": 14
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CACIB",
+          "active_employees": 64,
+          "obligation_rate": {
+            "numerator": 147,
+            "denominator": 592,
+            "rate": 24.83108108108108,
+            "display": "24.83%"
+          },
+          "training_obligation_rate": {
+            "numerator": 146,
+            "denominator": 590,
+            "rate": 24.74576271186441,
+            "display": "24.75%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 50.0,
+            "display": "50.00%"
+          },
+          "employee_rate": {
+            "numerator": 6,
+            "denominator": 64,
+            "rate": 9.375,
+            "display": "9.38%"
+          },
+          "employee_status": {
+            "Compliant": 3,
+            "At Risk": 3,
+            "Non-Compliant": 58,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 116,
+            "At Risk": 31,
+            "Non-Compliant": 445
+          },
+          "obligation_training_status": {
+            "Completed": 108,
+            "Not Completed": 444,
+            "In Progress": 1,
+            "Not Started": 37
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAGIP",
+          "active_employees": 10,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 100,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 10,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 100
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 100,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAIWM",
+          "active_employees": 1,
+          "obligation_rate": {
+            "numerator": 1,
+            "denominator": 15,
+            "rate": 6.666666666666667,
+            "display": "6.67%"
+          },
+          "training_obligation_rate": {
+            "numerator": 1,
+            "denominator": 14,
+            "rate": 7.142857142857142,
+            "display": "7.14%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 1,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 1,
+            "Non-Compliant": 14
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 13,
+            "In Progress": 0,
+            "Not Started": 1
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CALF",
+          "active_employees": 41,
+          "obligation_rate": {
+            "numerator": 64,
+            "denominator": 420,
+            "rate": 15.238095238095239,
+            "display": "15.24%"
+          },
+          "training_obligation_rate": {
+            "numerator": 62,
+            "denominator": 418,
+            "rate": 14.832535885167463,
+            "display": "14.83%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 100.0,
+            "display": "100.00%"
+          },
+          "employee_rate": {
+            "numerator": 4,
+            "denominator": 41,
+            "rate": 9.75609756097561,
+            "display": "9.76%"
+          },
+          "employee_status": {
+            "Compliant": 4,
+            "At Risk": 0,
+            "Non-Compliant": 37,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 60,
+            "At Risk": 4,
+            "Non-Compliant": 356
+          },
+          "obligation_training_status": {
+            "Completed": 55,
+            "Not Completed": 356,
+            "In Progress": 0,
+            "Not Started": 7
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAPF&M",
+          "active_employees": 9,
+          "obligation_rate": {
+            "numerator": 17,
+            "denominator": 91,
+            "rate": 18.681318681318682,
+            "display": "18.68%"
+          },
+          "training_obligation_rate": {
+            "numerator": 16,
+            "denominator": 90,
+            "rate": 17.77777777777778,
+            "display": "17.78%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 100.0,
+            "display": "100.00%"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 9,
+            "rate": 11.11111111111111,
+            "display": "11.11%"
+          },
+          "employee_status": {
+            "Compliant": 1,
+            "At Risk": 0,
+            "Non-Compliant": 8,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 17,
+            "At Risk": 0,
+            "Non-Compliant": 74
+          },
+          "obligation_training_status": {
+            "Completed": 14,
+            "Not Completed": 74,
+            "In Progress": 0,
+            "Not Started": 2
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAPS",
+          "active_employees": 44,
+          "obligation_rate": {
+            "numerator": 71,
+            "denominator": 445,
+            "rate": 15.955056179775282,
+            "display": "15.96%"
+          },
+          "training_obligation_rate": {
+            "numerator": 70,
+            "denominator": 444,
+            "rate": 15.765765765765765,
+            "display": "15.77%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 100.0,
+            "display": "100.00%"
+          },
+          "employee_rate": {
+            "numerator": 4,
+            "denominator": 44,
+            "rate": 9.090909090909092,
+            "display": "9.09%"
+          },
+          "employee_status": {
+            "Compliant": 3,
+            "At Risk": 1,
+            "Non-Compliant": 40,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 61,
+            "At Risk": 10,
+            "Non-Compliant": 374
+          },
+          "obligation_training_status": {
+            "Completed": 55,
+            "Not Completed": 374,
+            "In Progress": 0,
+            "Not Started": 15
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Corporate Services",
+          "active_employees": 45,
+          "obligation_rate": {
+            "numerator": 87,
+            "denominator": 519,
+            "rate": 16.76300578034682,
+            "display": "16.76%"
+          },
+          "training_obligation_rate": {
+            "numerator": 82,
+            "denominator": 513,
+            "rate": 15.984405458089668,
+            "display": "15.98%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 5,
+            "denominator": 6,
+            "rate": 83.33333333333334,
+            "display": "83.33%"
+          },
+          "employee_rate": {
+            "numerator": 3,
+            "denominator": 45,
+            "rate": 6.666666666666667,
+            "display": "6.67%"
+          },
+          "employee_status": {
+            "Compliant": 2,
+            "At Risk": 1,
+            "Non-Compliant": 42,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 82,
+            "At Risk": 5,
+            "Non-Compliant": 432
+          },
+          "obligation_training_status": {
+            "Completed": 58,
+            "Not Completed": 431,
+            "In Progress": 0,
+            "Not Started": 24
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Expertise Development",
+          "active_employees": 3,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 32,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 32,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 3,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 32
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 32,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "LCL",
+          "active_employees": 30,
+          "obligation_rate": {
+            "numerator": 58,
+            "denominator": 315,
+            "rate": 18.412698412698415,
+            "display": "18.41%"
+          },
+          "training_obligation_rate": {
+            "numerator": 57,
+            "denominator": 313,
+            "rate": 18.210862619808307,
+            "display": "18.21%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 50.0,
+            "display": "50.00%"
+          },
+          "employee_rate": {
+            "numerator": 2,
+            "denominator": 30,
+            "rate": 6.666666666666667,
+            "display": "6.67%"
+          },
+          "employee_status": {
+            "Compliant": 2,
+            "At Risk": 0,
+            "Non-Compliant": 28,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 54,
+            "At Risk": 4,
+            "Non-Compliant": 257
+          },
+          "obligation_training_status": {
+            "Completed": 45,
+            "Not Completed": 256,
+            "In Progress": 2,
+            "Not Started": 10
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "One Shot",
+          "active_employees": 9,
+          "obligation_rate": {
+            "numerator": 5,
+            "denominator": 98,
+            "rate": 5.1020408163265305,
+            "display": "5.10%"
+          },
+          "training_obligation_rate": {
+            "numerator": 4,
+            "denominator": 96,
+            "rate": 4.166666666666666,
+            "display": "4.17%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 50.0,
+            "display": "50.00%"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 9,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 3,
+            "At Risk": 2,
+            "Non-Compliant": 93
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 92,
+            "In Progress": 0,
+            "Not Started": 4
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Unknown",
+          "active_employees": 1,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 0,
+            "Unresolved": 1,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 0
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 0,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        }
+      ],
+      "coverage": [
+        {
+          "provider": "IFCAM",
+          "records": 3870,
+          "undated": 0,
+          "first_activity": "2021-03-12",
+          "last_activity": "2026-11-17",
+          "note": "Historical registrations through the extraction labelled 18 Nov 2026"
+        },
+        {
+          "provider": "LinkedIn",
+          "records": 603,
+          "undated": 0,
+          "first_activity": "2026-10-01",
+          "last_activity": "2026-10-30",
+          "note": "Source interval 30 Sep - 31 Oct 2026 (PST/PDT labels kept)"
+        },
+        {
+          "provider": "Pluralsight",
+          "records": 67,
+          "undated": 0,
+          "first_activity": "2026-10-01",
+          "last_activity": "2026-10-30",
+          "note": "Monthly summary October 2026, allocated by LastViewDate"
+        },
+        {
+          "provider": "Supplementary",
+          "records": 190,
+          "undated": 0,
+          "first_activity": "2026-11-25",
+          "last_activity": "2026-11-26",
+          "note": "Synthetic module and request-implementation evidence"
+        }
+      ],
+      "trend_note": "Provider snapshots cover different partial periods; no annual or monthly trend is inferred."
+    },
+    "KLx_Ext": {
+      "interval": {
+        "start": "2026-01-01",
+        "end": "2026-12-10",
+        "reference_date": "2026-12-10"
+      },
+      "population": {
+        "active_employees": 868
+      },
+      "training_requests": 18,
+      "request_states": {
+        "Pending": 8,
+        "Approved": 9,
+        "Rejected": 1
+      },
+      "implemented_trainings": 5,
+      "approved_requests": 9,
+      "implementation_rate": {
+        "numerator": 5,
+        "denominator": 9,
+        "rate": 55.55555555555556,
+        "display": "55.56%"
+      },
+      "training_status": {
+        "Completed": 144,
+        "Not Completed": 123,
+        "In Progress": 8,
+        "Not Started": 80
+      },
+      "total_training_hours": {
+        "value": 140.46666666666667,
+        "display": "140.4667",
+        "records_with_hours": 172,
+        "records_missing_hours": 183,
+        "note": "observed hours only; estimated durations excluded"
+      },
+      "average_training_hours": {
+        "value": 0.16182795698924732,
+        "display": "0.1618",
+        "numerator_hours": 140.46666666666667,
+        "denominator_employees": 868,
+        "note": "includes active employees with zero activity"
+      },
+      "distinct_courses": 28,
+      "individual_participations": 242,
+      "activity_records_in_interval": 355,
+      "undated_records_excluded": 0,
+      "unresolved_identity_records_excluded": 33,
+      "by_provider": {
+        "IFCAM": {
+          "records": 331,
+          "observed_hours": 131.46666666666667,
+          "missing_hours_records": 183,
+          "completed": 136
+        },
+        "LinkedIn": {
+          "records": 0,
+          "observed_hours": 0.0,
+          "missing_hours_records": 0,
+          "completed": 0
+        },
+        "Pluralsight": {
+          "records": 0,
+          "observed_hours": 0.0,
+          "missing_hours_records": 0,
+          "completed": 0
+        },
+        "Supplementary": {
+          "records": 24,
+          "observed_hours": 9.0,
+          "missing_hours_records": 0,
+          "completed": 8
+        }
+      },
+      "compliance": {
+        "active_employees": 868,
+        "obligation_rate": {
+          "numerator": 294,
+          "denominator": 4872,
+          "rate": 6.0344827586206895,
+          "display": "6.03%"
+        },
+        "training_obligation_rate": {
+          "numerator": 292,
+          "denominator": 4869,
+          "rate": 5.997124666255905,
+          "display": "6.00%"
+        },
+        "certification_obligation_rate": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 66.66666666666666,
+          "display": "66.67%"
+        },
+        "employee_rate": {
+          "numerator": 26,
+          "denominator": 867,
+          "rate": 2.9988465974625145,
+          "display": "3.00%"
+        },
+        "employee_status": {
+          "Compliant": 12,
+          "At Risk": 14,
+          "Non-Compliant": 841,
+          "Unresolved": 1,
+          "Not Applicable": 0
+        },
+        "obligation_status": {
+          "Compliant": 215,
+          "At Risk": 79,
+          "Non-Compliant": 4578
+        },
+        "obligation_training_status": {
+          "Completed": 143,
+          "Not Completed": 4577,
+          "In Progress": 1,
+          "Not Started": 148
+        },
+        "at_risk_included_in_compliant": true
+      },
+      "compliance_by_bu": [
+        {
+          "bu": "AZQORE",
+          "active_employees": 314,
+          "obligation_rate": {
+            "numerator": 44,
+            "denominator": 1884,
+            "rate": 2.335456475583864,
+            "display": "2.34%"
+          },
+          "training_obligation_rate": {
+            "numerator": 44,
+            "denominator": 1884,
+            "rate": 2.335456475583864,
+            "display": "2.34%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 5,
+            "denominator": 314,
+            "rate": 1.5923566878980893,
+            "display": "1.59%"
+          },
+          "employee_status": {
+            "Compliant": 4,
+            "At Risk": 1,
+            "Non-Compliant": 309,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 38,
+            "At Risk": 6,
+            "Non-Compliant": 1840
+          },
+          "obligation_training_status": {
+            "Completed": 14,
+            "Not Completed": 1840,
+            "In Progress": 0,
+            "Not Started": 30
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Business Development",
+          "active_employees": 5,
+          "obligation_rate": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 18.75,
+            "display": "18.75%"
+          },
+          "training_obligation_rate": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 18.75,
+            "display": "18.75%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 5,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 5,
+            "At Risk": 1,
+            "Non-Compliant": 26
+          },
+          "obligation_training_status": {
+            "Completed": 4,
+            "Not Completed": 26,
+            "In Progress": 0,
+            "Not Started": 2
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAA",
+          "active_employees": 65,
+          "obligation_rate": {
+            "numerator": 47,
+            "denominator": 390,
+            "rate": 12.051282051282051,
+            "display": "12.05%"
+          },
+          "training_obligation_rate": {
+            "numerator": 47,
+            "denominator": 390,
+            "rate": 12.051282051282051,
+            "display": "12.05%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 7,
+            "denominator": 65,
+            "rate": 10.76923076923077,
+            "display": "10.77%"
+          },
+          "employee_status": {
+            "Compliant": 4,
+            "At Risk": 3,
+            "Non-Compliant": 58,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 29,
+            "At Risk": 18,
+            "Non-Compliant": 343
+          },
+          "obligation_training_status": {
+            "Completed": 5,
+            "Not Completed": 343,
+            "In Progress": 0,
+            "Not Started": 42
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CACEIS",
+          "active_employees": 34,
+          "obligation_rate": {
+            "numerator": 18,
+            "denominator": 214,
+            "rate": 8.411214953271028,
+            "display": "8.41%"
+          },
+          "training_obligation_rate": {
+            "numerator": 17,
+            "denominator": 212,
+            "rate": 8.018867924528301,
+            "display": "8.02%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 50.0,
+            "display": "50.00%"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 34,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 34,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 14,
+            "At Risk": 4,
+            "Non-Compliant": 196
+          },
+          "obligation_training_status": {
+            "Completed": 12,
+            "Not Completed": 195,
+            "In Progress": 0,
+            "Not Started": 5
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CACIB",
+          "active_employees": 119,
+          "obligation_rate": {
+            "numerator": 31,
+            "denominator": 359,
+            "rate": 8.635097493036211,
+            "display": "8.64%"
+          },
+          "training_obligation_rate": {
+            "numerator": 31,
+            "denominator": 359,
+            "rate": 8.635097493036211,
+            "display": "8.64%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 7,
+            "denominator": 119,
+            "rate": 5.88235294117647,
+            "display": "5.88%"
+          },
+          "employee_status": {
+            "Compliant": 2,
+            "At Risk": 5,
+            "Non-Compliant": 112,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 15,
+            "At Risk": 16,
+            "Non-Compliant": 328
+          },
+          "obligation_training_status": {
+            "Completed": 10,
+            "Not Completed": 328,
+            "In Progress": 0,
+            "Not Started": 21
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAGIP",
+          "active_employees": 37,
+          "obligation_rate": {
+            "numerator": 3,
+            "denominator": 222,
+            "rate": 1.3513513513513513,
+            "display": "1.35%"
+          },
+          "training_obligation_rate": {
+            "numerator": 3,
+            "denominator": 222,
+            "rate": 1.3513513513513513,
+            "display": "1.35%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 37,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 37,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 3,
+            "At Risk": 0,
+            "Non-Compliant": 219
+          },
+          "obligation_training_status": {
+            "Completed": 3,
+            "Not Completed": 219,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAIWM",
+          "active_employees": 29,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 174,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 174,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 29,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 29,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 174
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 174,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CALF",
+          "active_employees": 66,
+          "obligation_rate": {
+            "numerator": 29,
+            "denominator": 396,
+            "rate": 7.3232323232323235,
+            "display": "7.32%"
+          },
+          "training_obligation_rate": {
+            "numerator": 29,
+            "denominator": 396,
+            "rate": 7.3232323232323235,
+            "display": "7.32%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 66,
+            "rate": 1.5151515151515151,
+            "display": "1.52%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 1,
+            "Non-Compliant": 65,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 23,
+            "At Risk": 6,
+            "Non-Compliant": 367
+          },
+          "obligation_training_status": {
+            "Completed": 23,
+            "Not Completed": 367,
+            "In Progress": 0,
+            "Not Started": 6
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAPF&M",
+          "active_employees": 14,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 84,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 84,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 14,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 14,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 84
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 84,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "CAPS",
+          "active_employees": 79,
+          "obligation_rate": {
+            "numerator": 42,
+            "denominator": 475,
+            "rate": 8.842105263157894,
+            "display": "8.84%"
+          },
+          "training_obligation_rate": {
+            "numerator": 41,
+            "denominator": 474,
+            "rate": 8.649789029535865,
+            "display": "8.65%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 100.0,
+            "display": "100.00%"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 79,
+            "rate": 1.2658227848101267,
+            "display": "1.27%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 1,
+            "Non-Compliant": 78,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 36,
+            "At Risk": 6,
+            "Non-Compliant": 433
+          },
+          "obligation_training_status": {
+            "Completed": 35,
+            "Not Completed": 433,
+            "In Progress": 0,
+            "Not Started": 6
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Corporate Services",
+          "active_employees": 22,
+          "obligation_rate": {
+            "numerator": 8,
+            "denominator": 132,
+            "rate": 6.0606060606060606,
+            "display": "6.06%"
+          },
+          "training_obligation_rate": {
+            "numerator": 8,
+            "denominator": 132,
+            "rate": 6.0606060606060606,
+            "display": "6.06%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 22,
+            "rate": 4.545454545454546,
+            "display": "4.55%"
+          },
+          "employee_status": {
+            "Compliant": 1,
+            "At Risk": 0,
+            "Non-Compliant": 21,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 8,
+            "At Risk": 0,
+            "Non-Compliant": 124
+          },
+          "obligation_training_status": {
+            "Completed": 2,
+            "Not Completed": 124,
+            "In Progress": 0,
+            "Not Started": 6
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Doxallia",
+          "active_employees": 4,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 24,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0,
+            "display": "0.00%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 4,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 24
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 24,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Expertise Development",
+          "active_employees": 13,
+          "obligation_rate": {
+            "numerator": 9,
+            "denominator": 78,
+            "rate": 11.538461538461538,
+            "display": "11.54%"
+          },
+          "training_obligation_rate": {
+            "numerator": 9,
+            "denominator": 78,
+            "rate": 11.538461538461538,
+            "display": "11.54%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 13,
+            "rate": 7.6923076923076925,
+            "display": "7.69%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 1,
+            "Non-Compliant": 12,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 3,
+            "At Risk": 6,
+            "Non-Compliant": 69
+          },
+          "obligation_training_status": {
+            "Completed": 3,
+            "Not Completed": 69,
+            "In Progress": 0,
+            "Not Started": 6
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "LCL",
+          "active_employees": 45,
+          "obligation_rate": {
+            "numerator": 44,
+            "denominator": 279,
+            "rate": 15.770609318996415,
+            "display": "15.77%"
+          },
+          "training_obligation_rate": {
+            "numerator": 44,
+            "denominator": 279,
+            "rate": 15.770609318996415,
+            "display": "15.77%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 2,
+            "denominator": 45,
+            "rate": 4.444444444444445,
+            "display": "4.44%"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 2,
+            "Non-Compliant": 43,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 29,
+            "At Risk": 15,
+            "Non-Compliant": 235
+          },
+          "obligation_training_status": {
+            "Completed": 27,
+            "Not Completed": 235,
+            "In Progress": 0,
+            "Not Started": 17
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "One Shot",
+          "active_employees": 21,
+          "obligation_rate": {
+            "numerator": 13,
+            "denominator": 129,
+            "rate": 10.077519379844961,
+            "display": "10.08%"
+          },
+          "training_obligation_rate": {
+            "numerator": 13,
+            "denominator": 129,
+            "rate": 10.077519379844961,
+            "display": "10.08%"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 1,
+            "denominator": 21,
+            "rate": 4.761904761904762,
+            "display": "4.76%"
+          },
+          "employee_status": {
+            "Compliant": 1,
+            "At Risk": 0,
+            "Non-Compliant": 20,
+            "Unresolved": 0,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 12,
+            "At Risk": 1,
+            "Non-Compliant": 116
+          },
+          "obligation_training_status": {
+            "Completed": 5,
+            "Not Completed": 116,
+            "In Progress": 1,
+            "Not Started": 7
+          },
+          "at_risk_included_in_compliant": true
+        },
+        {
+          "bu": "Unknown",
+          "active_employees": 1,
+          "obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "training_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "certification_obligation_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "display": "N/A"
+          },
+          "employee_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 0,
+            "Unresolved": 1,
+            "Not Applicable": 0
+          },
+          "obligation_status": {
+            "Compliant": 0,
+            "At Risk": 0,
+            "Non-Compliant": 0
+          },
+          "obligation_training_status": {
+            "Completed": 0,
+            "Not Completed": 0,
+            "In Progress": 0,
+            "Not Started": 0
+          },
+          "at_risk_included_in_compliant": true
+        }
+      ],
+      "coverage": [
+        {
+          "provider": "IFCAM",
+          "records": 3870,
+          "undated": 0,
+          "first_activity": "2021-03-12",
+          "last_activity": "2026-11-17",
+          "note": "Historical registrations through the extraction labelled 18 Nov 2026"
+        },
+        {
+          "provider": "LinkedIn",
+          "records": 603,
+          "undated": 0,
+          "first_activity": "2026-10-01",
+          "last_activity": "2026-10-30",
+          "note": "Source interval 30 Sep - 31 Oct 2026 (PST/PDT labels kept)"
+        },
+        {
+          "provider": "Pluralsight",
+          "records": 67,
+          "undated": 0,
+          "first_activity": "2026-10-01",
+          "last_activity": "2026-10-30",
+          "note": "Monthly summary October 2026, allocated by LastViewDate"
+        },
+        {
+          "provider": "Supplementary",
+          "records": 190,
+          "undated": 0,
+          "first_activity": "2026-11-25",
+          "last_activity": "2026-11-26",
+          "note": "Synthetic module and request-implementation evidence"
+        }
+      ],
+      "trend_note": "Provider snapshots cover different partial periods; no annual or monthly trend is inferred."
+    }
+  },
+  "compliance_company": {
+    "active_employees": 1246,
+    "obligation_rate": {
+      "numerator": 856,
+      "denominator": 8760,
+      "rate": 9.771689497716896,
+      "display": "9.77%"
+    },
+    "training_obligation_rate": {
+      "numerator": 832,
+      "denominator": 8724,
+      "rate": 9.536909674461256,
+      "display": "9.54%"
+    },
+    "certification_obligation_rate": {
+      "numerator": 24,
+      "denominator": 36,
+      "rate": 66.66666666666666,
+      "display": "66.67%"
+    },
+    "employee_rate": {
+      "numerator": 52,
+      "denominator": 1244,
+      "rate": 4.180064308681672,
+      "display": "4.18%"
+    },
+    "employee_status": {
+      "Compliant": 32,
+      "At Risk": 20,
+      "Non-Compliant": 1192,
+      "Unresolved": 2,
+      "Not Applicable": 0
+    },
+    "obligation_status": {
+      "Compliant": 697,
+      "At Risk": 159,
+      "Non-Compliant": 7904
+    },
+    "obligation_training_status": {
+      "Completed": 539,
+      "Not Completed": 7892,
+      "In Progress": 5,
+      "Not Started": 288
+    },
+    "at_risk_included_in_compliant": true
+  },
+  "compliance_by_bu": [
+    {
+      "bu": "AZQORE",
+      "active_employees": 375,
+      "obligation_rate": {
+        "numerator": 88,
+        "denominator": 2501,
+        "rate": 3.5185925629748103,
+        "display": "3.52%"
+      },
+      "training_obligation_rate": {
+        "numerator": 88,
+        "denominator": 2501,
+        "rate": 3.5185925629748103,
+        "display": "3.52%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_rate": {
+        "numerator": 8,
+        "denominator": 375,
+        "rate": 2.1333333333333333,
+        "display": "2.13%"
+      },
+      "employee_status": {
+        "Compliant": 6,
+        "At Risk": 2,
+        "Non-Compliant": 367,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 71,
+        "At Risk": 17,
+        "Non-Compliant": 2413
+      },
+      "obligation_training_status": {
+        "Completed": 33,
+        "Not Completed": 2413,
+        "In Progress": 0,
+        "Not Started": 55
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "Business Development",
+      "active_employees": 11,
+      "obligation_rate": {
+        "numerator": 14,
+        "denominator": 92,
+        "rate": 15.217391304347828,
+        "display": "15.22%"
+      },
+      "training_obligation_rate": {
+        "numerator": 14,
+        "denominator": 92,
+        "rate": 15.217391304347828,
+        "display": "15.22%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_rate": {
+        "numerator": 0,
+        "denominator": 11,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "employee_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 11,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 13,
+        "At Risk": 1,
+        "Non-Compliant": 78
+      },
+      "obligation_training_status": {
+        "Completed": 12,
+        "Not Completed": 78,
+        "In Progress": 0,
+        "Not Started": 2
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CAA",
+      "active_employees": 78,
+      "obligation_rate": {
+        "numerator": 63,
+        "denominator": 523,
+        "rate": 12.045889101338432,
+        "display": "12.05%"
+      },
+      "training_obligation_rate": {
+        "numerator": 62,
+        "denominator": 522,
+        "rate": 11.877394636015326,
+        "display": "11.88%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "display": "100.00%"
+      },
+      "employee_rate": {
+        "numerator": 8,
+        "denominator": 78,
+        "rate": 10.256410256410255,
+        "display": "10.26%"
+      },
+      "employee_status": {
+        "Compliant": 5,
+        "At Risk": 3,
+        "Non-Compliant": 70,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 44,
+        "At Risk": 19,
+        "Non-Compliant": 460
+      },
+      "obligation_training_status": {
+        "Completed": 19,
+        "Not Completed": 460,
+        "In Progress": 0,
+        "Not Started": 43
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CACEIS",
+      "active_employees": 75,
+      "obligation_rate": {
+        "numerator": 62,
+        "denominator": 665,
+        "rate": 9.323308270676693,
+        "display": "9.32%"
+      },
+      "training_obligation_rate": {
+        "numerator": 52,
+        "denominator": 648,
+        "rate": 8.024691358024691,
+        "display": "8.02%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 10,
+        "denominator": 17,
+        "rate": 58.82352941176471,
+        "display": "58.82%"
+      },
+      "employee_rate": {
+        "numerator": 2,
+        "denominator": 75,
+        "rate": 2.666666666666667,
+        "display": "2.67%"
+      },
+      "employee_status": {
+        "Compliant": 2,
+        "At Risk": 0,
+        "Non-Compliant": 73,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 47,
+        "At Risk": 15,
+        "Non-Compliant": 603
+      },
+      "obligation_training_status": {
+        "Completed": 32,
+        "Not Completed": 596,
+        "In Progress": 1,
+        "Not Started": 19
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CACIB",
+      "active_employees": 183,
+      "obligation_rate": {
+        "numerator": 178,
+        "denominator": 951,
+        "rate": 18.71713985278654,
+        "display": "18.72%"
+      },
+      "training_obligation_rate": {
+        "numerator": 177,
+        "denominator": 949,
+        "rate": 18.651211801896732,
+        "display": "18.65%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 50.0,
+        "display": "50.00%"
+      },
+      "employee_rate": {
+        "numerator": 13,
+        "denominator": 183,
+        "rate": 7.103825136612022,
+        "display": "7.10%"
+      },
+      "employee_status": {
+        "Compliant": 5,
+        "At Risk": 8,
+        "Non-Compliant": 170,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 131,
+        "At Risk": 47,
+        "Non-Compliant": 773
+      },
+      "obligation_training_status": {
+        "Completed": 118,
+        "Not Completed": 772,
+        "In Progress": 1,
+        "Not Started": 58
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CAGIP",
+      "active_employees": 47,
+      "obligation_rate": {
+        "numerator": 3,
+        "denominator": 322,
+        "rate": 0.9316770186335404,
+        "display": "0.93%"
+      },
+      "training_obligation_rate": {
+        "numerator": 3,
+        "denominator": 322,
+        "rate": 0.9316770186335404,
+        "display": "0.93%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_rate": {
+        "numerator": 0,
+        "denominator": 47,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "employee_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 47,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 3,
+        "At Risk": 0,
+        "Non-Compliant": 319
+      },
+      "obligation_training_status": {
+        "Completed": 3,
+        "Not Completed": 319,
+        "In Progress": 0,
+        "Not Started": 0
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CAIWM",
+      "active_employees": 30,
+      "obligation_rate": {
+        "numerator": 1,
+        "denominator": 189,
+        "rate": 0.5291005291005291,
+        "display": "0.53%"
+      },
+      "training_obligation_rate": {
+        "numerator": 1,
+        "denominator": 188,
+        "rate": 0.5319148936170213,
+        "display": "0.53%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "employee_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "employee_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 30,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 0,
+        "At Risk": 1,
+        "Non-Compliant": 188
+      },
+      "obligation_training_status": {
+        "Completed": 0,
+        "Not Completed": 187,
+        "In Progress": 0,
+        "Not Started": 1
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CALF",
+      "active_employees": 107,
+      "obligation_rate": {
+        "numerator": 93,
+        "denominator": 816,
+        "rate": 11.397058823529411,
+        "display": "11.40%"
+      },
+      "training_obligation_rate": {
+        "numerator": 91,
+        "denominator": 814,
+        "rate": 11.179361179361178,
+        "display": "11.18%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 100.0,
+        "display": "100.00%"
+      },
+      "employee_rate": {
+        "numerator": 5,
+        "denominator": 107,
+        "rate": 4.672897196261682,
+        "display": "4.67%"
+      },
+      "employee_status": {
+        "Compliant": 4,
+        "At Risk": 1,
+        "Non-Compliant": 102,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 83,
+        "At Risk": 10,
+        "Non-Compliant": 723
+      },
+      "obligation_training_status": {
+        "Completed": 78,
+        "Not Completed": 723,
+        "In Progress": 0,
+        "Not Started": 13
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CAPF&M",
+      "active_employees": 23,
+      "obligation_rate": {
+        "numerator": 17,
+        "denominator": 175,
+        "rate": 9.714285714285714,
+        "display": "9.71%"
+      },
+      "training_obligation_rate": {
+        "numerator": 16,
+        "denominator": 174,
+        "rate": 9.195402298850574,
+        "display": "9.20%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "display": "100.00%"
+      },
+      "employee_rate": {
+        "numerator": 1,
+        "denominator": 23,
+        "rate": 4.3478260869565215,
+        "display": "4.35%"
+      },
+      "employee_status": {
+        "Compliant": 1,
+        "At Risk": 0,
+        "Non-Compliant": 22,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 17,
+        "At Risk": 0,
+        "Non-Compliant": 158
+      },
+      "obligation_training_status": {
+        "Completed": 14,
+        "Not Completed": 158,
+        "In Progress": 0,
+        "Not Started": 2
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "CAPS",
+      "active_employees": 123,
+      "obligation_rate": {
+        "numerator": 113,
+        "denominator": 920,
+        "rate": 12.282608695652174,
+        "display": "12.28%"
+      },
+      "training_obligation_rate": {
+        "numerator": 111,
+        "denominator": 918,
+        "rate": 12.091503267973856,
+        "display": "12.09%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 100.0,
+        "display": "100.00%"
+      },
+      "employee_rate": {
+        "numerator": 5,
+        "denominator": 123,
+        "rate": 4.0650406504065035,
+        "display": "4.07%"
+      },
+      "employee_status": {
+        "Compliant": 3,
+        "At Risk": 2,
+        "Non-Compliant": 118,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 97,
+        "At Risk": 16,
+        "Non-Compliant": 807
+      },
+      "obligation_training_status": {
+        "Completed": 90,
+        "Not Completed": 807,
+        "In Progress": 0,
+        "Not Started": 21
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "Corporate Services",
+      "active_employees": 67,
+      "obligation_rate": {
+        "numerator": 95,
+        "denominator": 651,
+        "rate": 14.592933947772657,
+        "display": "14.59%"
+      },
+      "training_obligation_rate": {
+        "numerator": 90,
+        "denominator": 645,
+        "rate": 13.953488372093023,
+        "display": "13.95%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 5,
+        "denominator": 6,
+        "rate": 83.33333333333334,
+        "display": "83.33%"
+      },
+      "employee_rate": {
+        "numerator": 4,
+        "denominator": 67,
+        "rate": 5.970149253731343,
+        "display": "5.97%"
+      },
+      "employee_status": {
+        "Compliant": 3,
+        "At Risk": 1,
+        "Non-Compliant": 63,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 90,
+        "At Risk": 5,
+        "Non-Compliant": 556
+      },
+      "obligation_training_status": {
+        "Completed": 60,
+        "Not Completed": 555,
+        "In Progress": 0,
+        "Not Started": 30
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "Doxallia",
+      "active_employees": 4,
+      "obligation_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "training_obligation_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "display": "0.00%"
+      },
+      "employee_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 4,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 24
+      },
+      "obligation_training_status": {
+        "Completed": 0,
+        "Not Completed": 24,
+        "In Progress": 0,
+        "Not Started": 0
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "Expertise Development",
+      "active_employees": 16,
+      "obligation_rate": {
+        "numerator": 9,
+        "denominator": 110,
+        "rate": 8.181818181818182,
+        "display": "8.18%"
+      },
+      "training_obligation_rate": {
+        "numerator": 9,
+        "denominator": 110,
+        "rate": 8.181818181818182,
+        "display": "8.18%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_rate": {
+        "numerator": 1,
+        "denominator": 16,
+        "rate": 6.25,
+        "display": "6.25%"
+      },
+      "employee_status": {
+        "Compliant": 0,
+        "At Risk": 1,
+        "Non-Compliant": 15,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 3,
+        "At Risk": 6,
+        "Non-Compliant": 101
+      },
+      "obligation_training_status": {
+        "Completed": 3,
+        "Not Completed": 101,
+        "In Progress": 0,
+        "Not Started": 6
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "LCL",
+      "active_employees": 75,
+      "obligation_rate": {
+        "numerator": 102,
+        "denominator": 594,
+        "rate": 17.17171717171717,
+        "display": "17.17%"
+      },
+      "training_obligation_rate": {
+        "numerator": 101,
+        "denominator": 592,
+        "rate": 17.06081081081081,
+        "display": "17.06%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 50.0,
+        "display": "50.00%"
+      },
+      "employee_rate": {
+        "numerator": 4,
+        "denominator": 75,
+        "rate": 5.333333333333334,
+        "display": "5.33%"
+      },
+      "employee_status": {
+        "Compliant": 2,
+        "At Risk": 2,
+        "Non-Compliant": 71,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 83,
+        "At Risk": 19,
+        "Non-Compliant": 492
+      },
+      "obligation_training_status": {
+        "Completed": 72,
+        "Not Completed": 491,
+        "In Progress": 2,
+        "Not Started": 27
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "One Shot",
+      "active_employees": 30,
+      "obligation_rate": {
+        "numerator": 18,
+        "denominator": 227,
+        "rate": 7.929515418502203,
+        "display": "7.93%"
+      },
+      "training_obligation_rate": {
+        "numerator": 17,
+        "denominator": 225,
+        "rate": 7.555555555555555,
+        "display": "7.56%"
+      },
+      "certification_obligation_rate": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 50.0,
+        "display": "50.00%"
+      },
+      "employee_rate": {
+        "numerator": 1,
+        "denominator": 30,
+        "rate": 3.3333333333333335,
+        "display": "3.33%"
+      },
+      "employee_status": {
+        "Compliant": 1,
+        "At Risk": 0,
+        "Non-Compliant": 29,
+        "Unresolved": 0,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 15,
+        "At Risk": 3,
+        "Non-Compliant": 209
+      },
+      "obligation_training_status": {
+        "Completed": 5,
+        "Not Completed": 208,
+        "In Progress": 1,
+        "Not Started": 11
+      },
+      "at_risk_included_in_compliant": true
+    },
+    {
+      "bu": "Unknown",
+      "active_employees": 2,
+      "obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "training_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "certification_obligation_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "display": "N/A"
+      },
+      "employee_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 0,
+        "Unresolved": 2,
+        "Not Applicable": 0
+      },
+      "obligation_status": {
+        "Compliant": 0,
+        "At Risk": 0,
+        "Non-Compliant": 0
+      },
+      "obligation_training_status": {
+        "Completed": 0,
+        "Not Completed": 0,
+        "In Progress": 0,
+        "Not Started": 0
+      },
+      "at_risk_included_in_compliant": true
+    }
+  ],
+  "training_level": [
+    {
+      "course_id": "C00001",
+      "title": "Data classification Microsoft 365",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 46,
+      "numerator": 9,
+      "denominator": 55,
+      "rate": 16.363636363636363,
+      "display": "16.36%"
+    },
+    {
+      "course_id": "C00002",
+      "title": "Règlement général de protection des données (RGPD)",
+      "provider": "IFCAM",
+      "at_risk": 5,
+      "non_compliant": 322,
+      "numerator": 55,
+      "denominator": 377,
+      "rate": 14.588859416445624,
+      "display": "14.59%"
+    },
+    {
+      "course_id": "C00003",
+      "title": "Les bases de la cybersécurité (Surfclean)",
+      "provider": "IFCAM",
+      "at_risk": 5,
+      "non_compliant": 337,
+      "numerator": 40,
+      "denominator": 377,
+      "rate": 10.610079575596817,
+      "display": "10.61%"
+    },
+    {
+      "course_id": "C00004",
+      "title": "Lutte contre la fraude / Fight against fraud",
+      "provider": "IFCAM",
+      "at_risk": 14,
+      "non_compliant": 1004,
+      "numerator": 121,
+      "denominator": 1125,
+      "rate": 10.755555555555556,
+      "display": "10.76%"
+    },
+    {
+      "course_id": "C00005",
+      "title": "Sanctions internationales : formation générale",
+      "provider": "IFCAM",
+      "at_risk": 14,
+      "non_compliant": 1014,
+      "numerator": 111,
+      "denominator": 1125,
+      "rate": 9.866666666666667,
+      "display": "9.87%"
+    },
+    {
+      "course_id": "C00006",
+      "title": "SI MOOC SECURITY - PASS",
+      "provider": "IFCAM",
+      "at_risk": 19,
+      "non_compliant": 1128,
+      "numerator": 116,
+      "denominator": 1244,
+      "rate": 9.32475884244373,
+      "display": "9.32%"
+    },
+    {
+      "course_id": "C00007",
+      "title": "Tous acteurs de notre sécurité - Everyone is responsible for our security",
+      "provider": "IFCAM",
+      "at_risk": 5,
+      "non_compliant": 325,
+      "numerator": 52,
+      "denominator": 377,
+      "rate": 13.793103448275861,
+      "display": "13.79%"
+    },
+    {
+      "course_id": "C00008",
+      "title": "Fondamentaux de la Cybersécurité/Fundamentals of cyber security",
+      "provider": "IFCAM",
+      "at_risk": 5,
+      "non_compliant": 324,
+      "numerator": 53,
+      "denominator": 377,
+      "rate": 14.058355437665782,
+      "display": "14.06%"
+    },
+    {
+      "course_id": "C00009",
+      "title": "Lutte contre le blanchiment de capitaux et le financement du terrorisme / Anti-Money Laundering and Counter-Terrorist Financing",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 14,
+      "numerator": 5,
+      "denominator": 19,
+      "rate": 26.31578947368421,
+      "display": "26.32%"
+    },
+    {
+      "course_id": "C00010",
+      "title": "Ethique professionnelle et déontologie / Ethics and professional conduct",
+      "provider": "IFCAM",
+      "at_risk": 19,
+      "non_compliant": 1169,
+      "numerator": 75,
+      "denominator": 1244,
+      "rate": 6.028938906752412,
+      "display": "6.03%"
+    },
+    {
+      "course_id": "C00011",
+      "title": "Lutte contre la corruption/Fight against corruption",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 2,
+      "numerator": 2,
+      "denominator": 4,
+      "rate": 50.0,
+      "display": "50.00%"
+    },
+    {
+      "course_id": "C00012",
+      "title": "L'Ethique & Vous – Ethics & You",
+      "provider": "IFCAM",
+      "at_risk": 11,
+      "non_compliant": 1005,
+      "numerator": 56,
+      "denominator": 1061,
+      "rate": 5.27803958529689,
+      "display": "5.28%"
+    },
+    {
+      "course_id": "C00013",
+      "title": "At the heart of the Societal Project",
+      "provider": "IFCAM",
+      "at_risk": 19,
+      "non_compliant": 1170,
+      "numerator": 74,
+      "denominator": 1244,
+      "rate": 5.94855305466238,
+      "display": "5.95%"
+    },
+    {
+      "course_id": "C00016",
+      "title": "L'IA Générative & le groupe Crédit Agricole",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00019",
+      "title": "La Directive Pay Transparency - Parcours Manager",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00022",
+      "title": "Connaissance du Groupe Crédit Agricole",
+      "provider": "IFCAM",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00025",
+      "title": "Mission Assurance des Accidents de la Vie",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00028",
+      "title": "Enjeux sociétaux et défis pour le Groupe : où en êtes-vous ?",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00031",
+      "title": "Essentiels de la taxonomie européenne",
+      "provider": "IFCAM",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00034",
+      "title": "Lutte contre la corruption - Métiers les plus exposés",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00037",
+      "title": "Réagir face à une attaque terroriste",
+      "provider": "IFCAM",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00040",
+      "title": "Acculturation du réseau à l'IA et l'IA GEN",
+      "provider": "IFCAM",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00043",
+      "title": "Identify the most important project constraint",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00046",
+      "title": "Monitor near-critical paths",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00049",
+      "title": "Tips for writing effective Copilot agent instructions",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00052",
+      "title": "Copilot Agents: Build Your Own AI Assistant in Copilot and Teams (No Code Required)",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00055",
+      "title": "Media update: From text-to-image to 3D and beyond",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00058",
+      "title": "Python for Data Science and Machine Learning Essential Training Part 1",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00061",
+      "title": "Learning Docker",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00064",
+      "title": "30 Practical AI Tips",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00067",
+      "title": "Défi du Learning",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00070",
+      "title": "Introduction to IT Architecture",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00073",
+      "title": "Microsoft Copilot Essentials by Microsoft Press",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00076",
+      "title": "Amplify Your Communication Skills with Generative AI",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00079",
+      "title": "Anthropic Claude Certified Architect Professional (CCAR-P) Cert Prep",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00082",
+      "title": "Ethics in the Age of Generative AI",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00085",
+      "title": "Rep 4: Execute the 30-day workout plan and install your daily reflex",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00088",
+      "title": "Where to learn more about Copilot",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00091",
+      "title": "Prompting best practices for Excel Copilot",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00094",
+      "title": "Resume Rules for 2026 with Jenny Foss",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00097",
+      "title": "Role Play: Prioritizing AI use cases: Value vs. feasibility",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00100",
+      "title": "AI Productivity Hacks to Reimagine Your Workday and Career",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00103",
+      "title": "Putting ITIL® into Practice: Problem Management Techniques",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00106",
+      "title": "Digital Sustainability: How to Reduce Your Digital Footprint",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00109",
+      "title": "Como Melhorar o Foco",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00112",
+      "title": "Learning Challenge",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00115",
+      "title": "Building Modern Projects with React",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00118",
+      "title": "Job Interview Tips for Project Managers",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00121",
+      "title": "Tips for documenting risks and mitigations",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00124",
+      "title": "Welcome on LinkedIn Learning!",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00127",
+      "title": "Resources",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00130",
+      "title": "Introduction to Artificial Intelligence",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00133",
+      "title": "Role Play: Practicing explaining a resource-driven schedule change",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00136",
+      "title": "List of GenAI tools",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00139",
+      "title": "AI-generated project plan",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00142",
+      "title": "The non-technical AI glossary",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00145",
+      "title": "Tips for partnering with Copilot to create PowerPoint slides",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00148",
+      "title": "Anthropic Claude Certified Developer Foundations (CCDV-F) Cert Prep",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00151",
+      "title": "Role Play: Championing the sandwich approach",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00154",
+      "title": "Role Play: Practicing securing allocation of a key expert",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00157",
+      "title": "Keeping up with Copilot in PowerPoint",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00160",
+      "title": "Oser le courage managérial",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00163",
+      "title": "Role Play: Balancing innovation with AI safety",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00166",
+      "title": "Rep 2: Test the prediction engine and master fact grounding",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00169",
+      "title": "Leading Responsible AI in Organizations",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00172",
+      "title": "What Is Copilot? An Overview of Microsoft’s AI Tools",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00175",
+      "title": "Project Management Foundations: Budgets",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00178",
+      "title": "Building AI Products: Security Essentials Professional Certificate by LinkedIn Learning",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00181",
+      "title": "Integrating agile and waterfall in hybrid projects",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00184",
+      "title": "Anthropic Claude Certified Architect Foundations (CCAR-F) Cert Prep",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00187",
+      "title": "Career Essentials in Generative AI by Microsoft and LinkedIn",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00190",
+      "title": "Putting ITIL® into Practice: Incident Management",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00193",
+      "title": "Copilot in PowerPoint: From Prompt to Presentation",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00196",
+      "title": "Welcome to the \"Building AI Products: Security Essentials\" Professional Certificate",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00199",
+      "title": "Project Management Foundations",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00202",
+      "title": "Software Architecture: From Developer to Architect",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00205",
+      "title": "Solution: Dockerize your microservice",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00208",
+      "title": "Agile Product Owner Role: Foundations",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00211",
+      "title": "Scrum: The Basics",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00214",
+      "title": "Solution: Render with map",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00217",
+      "title": "Solution: Connect two microservices",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00220",
+      "title": "Generative AI for Agile and Scrum Teams by Pearson",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00223",
+      "title": "Scrum Master Cert Prep",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00226",
+      "title": "Solution: Add microservice endpoints",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00229",
+      "title": "Challenge: Deploying microservices",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00232",
+      "title": "Agile Product Owner Role: Techniques",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00235",
+      "title": "Solution: JSX syntax to HTML",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00238",
+      "title": "DELETE: What to know before starting this course",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00241",
+      "title": "Project Management with Microsoft Copilot",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00244",
+      "title": "Como Integrar a IA Generativa no Processo Criativo",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00247",
+      "title": "Analista de Dados: 10 Competências Profissionais Essenciais",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00250",
+      "title": "The hybrid project management lifecycle",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00253",
+      "title": "Intelligent Automation for Project Managers",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00256",
+      "title": "Apache Kafka Essential Training: Building Scalable Applications",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00259",
+      "title": "Les fondements de l'ESG et de la finance durable",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00262",
+      "title": "Robot Framework Test Automation: Level 1 (Selenium)",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00265",
+      "title": "SQL for Non-Programmers",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00268",
+      "title": "Local AI: Build a RAG Model from Scratch with Open-Source Tools",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00271",
+      "title": "Artigo: O que é um cluster?",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00274",
+      "title": "Artigo: Validando arquivos YAML",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00277",
+      "title": "Artigo: Instalando o kubectl",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00280",
+      "title": "FAQ LinkedIn Learning",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00283",
+      "title": "Defining and Achieving Professional Goals (2021)",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00286",
+      "title": "The societal and environmental impacts of digital services",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00289",
+      "title": "Using Feedback to Drive Performance",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    },
+    {
+      "course_id": "C00292",
+      "title": "Learning Kubernetes",
+      "provider": "LinkedIn",
+      "at_risk": 1,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00295",
+      "title": "SQL Essential Training",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 0,
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "display": "100.00%"
+    },
+    {
+      "course_id": "C00298",
+      "title": "Mastering Communications as a Leader (2022)",
+      "provider": "LinkedIn",
+      "at_risk": 0,
+      "non_compliant": 1,
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "display": "0.00%"
+    }
+  ]
+}

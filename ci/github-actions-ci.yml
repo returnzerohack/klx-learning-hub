@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    env:
+      KLX_DATA_DIR: ${{ secrets.KLX_DATA_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q app
+      # The participant datasets are not stored in git. Provide them as a CI secret/artifact and set KLX_DATA_DIR
+      # to run the acceptance suite; without data the job stops after the static checks.
+      - name: Acceptance tests AT01-AT17
+        if: env.KLX_DATA_DIR != ''
+        run: python -m pytest tests -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+        env: { NEXT_TELEMETRY_DISABLED: "1" }
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t klx-backend ./backend
+      - run: docker build -t klx-frontend ./frontend

@@ -1,0 +1,44 @@
+# docker compose up --build   ->  UI http://localhost:3000, API http://localhost:8000/docs
+# The participant datasets are mounted read-only from the team folder.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: klx
+      POSTGRES_PASSWORD: klx
+      POSTGRES_DB: klx
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U klx -d klx"]
+      interval: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://klx:klx@db:5432/klx
+      KLX_DATA_DIR: /data
+      KLX_OUTPUTS_DIR: /outputs
+      KLX_SNAPSHOTS_DIR: /outputs/snapshots
+      KLX_SECRET_KEY: ${KLX_SECRET_KEY:-change-me}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+    volumes:
+      - "${KLX_DATA_HOST_DIR:-../KLX_Hackathon_2026_V4.0_Participants_Clarificado 2/Participants}:/data:ro"
+      - ./outputs:/outputs
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build:
+      context: ./frontend
+      args: { BACKEND_URL: "http://backend:8000" }
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports: ["3000:3000"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:

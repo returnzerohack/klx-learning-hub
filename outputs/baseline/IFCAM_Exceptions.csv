@@ -1,0 +1,17 @@
+﻿Code,ExternalId,PersonEmail,Message
+ABSENT_FROM_HR,I9000006,santiago.garcia.02361@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000301,luisa.garcia.02362@example.invalid,no current HR identity and no departure evidence; previous row preserved
+UNKNOWN_BU_EXISTING,I9000617,beatriz.loureiro.01609@example.invalid,primary BU '' missing/unsupported; structure and PIFOR preserved
+ABSENT_FROM_HR,I9000860,rafael.garcia.02363@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000870,margarida.garcia.02364@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000901,gabriel.garcia.02365@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000934,teresa.garcia.02366@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000936,pedro.garcia.luar.02367@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000954,vera.garcia.02368@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000993,diogo.garcia.02369@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9000998,marta.garcia.02370@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9001035,daniel.garcia.02371@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9001146,rita.garcia.02372@example.invalid,no current HR identity and no departure evidence; previous row preserved
+ABSENT_FROM_HR,I9001153,goncalo.garcia.02373@example.invalid,no current HR identity and no departure evidence; previous row preserved
+QUARANTINE_UNKNOWN_BU,NEW-K001057,vera.teixeira.01057@example.invalid,new record with missing/unsupported primary BU '' quarantined
+MANAGER_BLANK,I9000035,pedro.almeida.luar.00030@example.invalid,no HR manager; fallback is self

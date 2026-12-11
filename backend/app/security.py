@@ -1,0 +1,144 @@
+"""Demo sessions and role-based access control (FD 2.15, 3.9).
+
+Each session carries exactly ONE role. Training and Finance may be held by the same
+fictional person, but in separate sessions whose permissions are never combined.
+Access is enforced on data/actions and on the AI tools, not only on navigation.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+from dataclasses import dataclass
+from typing import Iterable
+
+from fastapi import Depends, Header, HTTPException, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from .db.models import ApproverIdentity
+from .db.session import get_db
+from .engine.world import World
+from .settings import settings
+
+ROLES = ("Employee", "Manager", "Training", "Finance")
+
+DEMO_SESSIONS = {
+    "Employee": "adriana.esteves.00279@example.invalid",
+    "Manager": "adriana.ramos.01875@example.invalid",
+    "Training": "pedro.almeida.luar.00030@example.invalid",
+    "Finance": "pedro.almeida.luar.00030@example.invalid",
+}
+
+
+@dataclass(frozen=True)
+class UserSession:
+    email: str
+    role: str
+    person_id: str
+    name: str
+
+    @property
+    def key(self) -> str:
+        return self.email.lower()
+
+
+def _sign(payload: bytes) -> str:
+    return hmac.new(settings.secret_key.encode(), payload, hashlib.sha256).hexdigest()
+
+
+def issue_token(s: UserSession) -> str:
+    payload = json.dumps({"e": s.email, "r": s.role, "p": s.person_id, "n": s.name}, separators=(",", ":")).encode()
+    return base64.urlsafe_b64encode(payload).decode().rstrip("=") + "." + _sign(payload)
+
+
+def parse_token(token: str) -> UserSession:
+    try:
+        body, sig = token.rsplit(".", 1)
+        payload = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid session token") from exc
+    if not hmac.compare_digest(_sign(payload), sig):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid session token")
+    d = json.loads(payload)
+    if d.get("r") not in ROLES:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid role")
+    return UserSession(email=d["e"], role=d["r"], person_id=d["p"], name=d.get("n", ""))
+
+
+def current_user(authorization: str | None = Header(default=None)) -> UserSession:
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "missing session (select a demo role)")
+    return parse_token(authorization.split(" ", 1)[1].strip())
+
+
+def require(*roles: str):
+    def dep(user: UserSession = Depends(current_user)) -> UserSession:
+        if user.role not in roles:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, f"role {user.role} is not allowed to perform this action")
+        return user
+    return dep
+
+
+def approver_emails(db: Session, role: str) -> set[str]:
+    return {a.email.lower() for a in db.scalars(select(ApproverIdentity).where(ApproverIdentity.role == role))}
+
+
+def create_session(db: Session, world: World, role: str, email: str | None) -> UserSession:
+    if role not in ROLES:
+        raise HTTPException(400, f"unknown role {role}")
+    email = (email or DEMO_SESSIONS[role]).strip()
+    p = world.pop.person_by_email(email)
+    if p is None:
+        raise HTTPException(404, "no current HR person for this email")
+    if not p.active_on(world.ref):
+        raise HTTPException(403, "person is not active on the reference date")
+    if role == "Manager" and not world.pop.direct_reports(p.person_id):
+        raise HTTPException(403, "this person has no active direct reports in the current HR hierarchy")
+    if role in ("Training", "Finance") and p.email.lower() not in approver_emails(db, role):
+        raise HTTPException(403, f"{email} is not a configured {role} identity")
+    return UserSession(email=p.email, role=role, person_id=p.person_id, name=p.full_name)
+
+
+# ----------------------------------------------------------------------------------------
+# Data scope
+# ----------------------------------------------------------------------------------------
+
+def learning_scope(world: World, user: UserSession) -> set[str] | None:
+    """Person ids whose learning/compliance data the session may read. None = whole company."""
+    if user.role == "Training":
+        return None
+    if user.role == "Employee":
+        return {user.person_id}
+    if user.role == "Manager":
+        return {p.person_id for p in world.pop.direct_reports(user.person_id)}
+    return set()  # Finance: no learning history
+
+
+def scope_ids(world: World, user: UserSession) -> set[str]:
+    s = learning_scope(world, user)
+    return {p.person_id for p in world.pop.active_persons()} if s is None else s
+
+
+def can_view_person(world: World, user: UserSession, person_id: str) -> bool:
+    s = learning_scope(world, user)
+    return True if s is None else person_id in s
+
+
+def assert_can_view(world: World, user: UserSession, person_id: str) -> None:
+    if not can_view_person(world, user, person_id):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "not authorized for this employee")
+
+
+def is_direct_report(world: World, manager_id: str, person_id: str) -> bool:
+    return any(p.person_id == person_id for p in world.pop.direct_reports(manager_id))
+
+
+def ensure_roles(user: UserSession, roles: Iterable[str]) -> None:
+    if user.role not in roles:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, f"role {user.role} is not allowed")
+
+
+def db_dep():
+    return Depends(get_db)

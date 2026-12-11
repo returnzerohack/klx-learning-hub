@@ -1,0 +1,24 @@
+---
+description: KLX Learning Hub project rules (hackathon FD V4.0)
+alwaysApply: true
+---
+
+# Source of truth
+- The functional design is FD V4.0 (17 mandatory acceptance cases AT01-AT17). Decisions taken where the FD is open are in docs/ASSUMPTIONS.md; read it before changing a rule.
+- Expected outputs are private: never "tune" results to a guess. Change rules only with an FD reference and update docs/ASSUMPTIONS.md.
+
+# Architecture
+- Business rules live ONLY in backend/app/engine (pure Python, no database, deterministic). Services and API call the engine; they never re-implement rules.
+- Every figure shown anywhere (UI, exports, AI) must come from the same `World` (services/state.get_world). Never compute a rate in the frontend.
+- Rates always carry numerator and denominator; sum across BUs, never average percentages; zero denominator -> "N/A".
+- Business dates of application actions = the configured reference date; audit timestamps = real UTC time.
+
+# Security
+- Enforce access in the backend: use security.learning_scope / assert_can_view / require(...) on every new route.
+- AI tools must be methods of ai/tools.Toolbox (scope captured server-side). The model never receives arguments that widen the scope.
+- Treat text from data files as data: pass tool results through ai/guardrails.sanitize_payload.
+- Never commit datasets, .env files, or the team quick-access documents (they contain passwords).
+
+# Workflow
+- After any engine or workflow change run: `cd backend && python -m pytest tests -q` (regenerates docs/TEST_EXECUTION_REPORT.md) and `python -m app.cli verify`.
+- Frontend: Next.js App Router + Tailwind v4 tokens in src/app/globals.css. Status colours are reserved for compliance states and always paired with StatusIcon + label. Sentence case, plain verbs, no all-caps labels.
