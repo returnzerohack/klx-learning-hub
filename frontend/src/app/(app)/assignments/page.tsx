@@ -15,9 +15,10 @@ import { DataTable, type ColumnDef } from "@/components/data/data-table";
 import { ErrorState, MethodNote } from "@/components/data/states";
 import { fmtDate } from "@/lib/format";
 import type { Course } from "@/types/api";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 import { CoursePicker } from "@/features/assignments/CoursePicker";
 
-interface Asg { assignment_id: string; name: string; title: string; type: string; status: string; assigned_date: string | null; target_date: string | null; assigned_by_role: string | null; source: string; batch_ref: string | null }
+interface Asg { assignment_id: string; name: string; course_id: string; title: string; type: string; status: string; assigned_date: string | null; target_date: string | null; assigned_by_role: string | null; source: string; batch_ref: string | null }
 
 export default function AssignmentsPage() {
   const { user, meta, refreshNotifications } = useShell();
@@ -54,7 +55,7 @@ export default function AssignmentsPage() {
 
   const columns: ColumnDef<Asg, unknown>[] = [
     { header: "Employee", accessorKey: "name" },
-    { header: "Course", accessorKey: "title", cell: ({ row: { original: a } }) => <div className="max-w-sm"><p className="text-ink">{a.title}</p><p className="text-2xs text-ink-2">{a.assignment_id}{a.batch_ref ? `, ${a.batch_ref}` : ""}</p></div> },
+    { header: "Course", accessorKey: "title", cell: ({ row: { original: a } }) => <div className="max-w-sm"><p className="text-ink"><CourseLink id={a.course_id}>{a.title}</CourseLink></p><p className="text-2xs text-ink-2">{a.assignment_id}{a.batch_ref ? `, ${a.batch_ref}` : ""}</p></div> },
     { header: "Type", accessorKey: "type", cell: ({ getValue }) => <Badge tone={getValue() === "Mandatory" ? "warn" : "teal"}>{getValue() as string}</Badge> },
     { header: "Status", accessorKey: "status" },
     { header: "Assigned", accessorKey: "assigned_date", cell: ({ getValue }) => <span className="tnum whitespace-nowrap">{fmtDate(getValue() as string)}</span> },

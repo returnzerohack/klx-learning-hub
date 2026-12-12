@@ -47,6 +47,9 @@ STARTED = time.time()
 def baseline():
     from app.services.seed import initialize
 
+    if not os.environ.get("KLX_DATA_DIR") or not Path(os.environ["KLX_DATA_DIR"]).exists():
+        pytest.skip("participant datasets not available (set KLX_DATA_DIR); running the unit tests only")
+
     summary = initialize(write_outputs=True, snapshot_name="baseline")
     dbs.configure().dispose()
     return {"db": TMP / "baseline.db", "summary": summary, "outputs": TMP / "outputs"}

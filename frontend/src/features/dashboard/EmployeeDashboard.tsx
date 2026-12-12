@@ -15,6 +15,7 @@ import { EmptyState, ErrorState, LoadingBlock, MethodNote } from "@/components/d
 import { daysBetween, fmtDate, relDays } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Forecast } from "@/types/api";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 import type { Profile } from "@/features/people/PersonProfile";
 import { assistantHref } from "@/features/assistant/copy";
 import { SplitRow } from "@/components/ui/split-row";
@@ -63,7 +64,7 @@ export function EmployeeDashboard() {
                   {next ? (
                     <>
                       <p className="tnum mt-2 text-2xl font-semibold">{relDays(daysBetween(ref, next.target_date!))}</p>
-                      <p className="mt-1 line-clamp-2 text-xs text-ink">{next.title}</p>
+                      <p className="mt-1 line-clamp-2 text-xs text-ink"><CourseLink id={next.course_id}>{next.title}</CourseLink></p>
                       <p className="tnum mt-1 text-2xs text-ink-2">{fmtDate(next.target_date)}</p>
                     </>
                   ) : <p className="mt-2 text-sm text-ink-2">No upcoming deadline. Overdue items count as Non-Compliant.</p>}
@@ -106,7 +107,7 @@ export function EmployeeDashboard() {
                         {d === null ? "No date" : d < 0 ? `${-d} days late` : d === 0 ? "Today" : `In ${d} days`}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm text-ink">{o.title}</span>
+                        <CourseLink id={o.course_id} className="block w-full truncate text-sm text-ink">{o.title}</CourseLink>
                         <span className="block text-2xs text-ink-2">{o.kind === "certification" ? "Certification renewal" : o.sources.join(", ")}</span>
                       </span>
                       <StatusBadge status={o.compliance} />
@@ -128,7 +129,7 @@ export function EmployeeDashboard() {
                   <li key={`m-${r.course_id}`} className="flex gap-3">
                     <BookOpen className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-ink">{r.title || r.course_id}</p>
+                      <CourseLink id={r.course_id} className="block w-full truncate text-sm font-medium text-ink">{r.title || r.course_id}</CourseLink>
                       <p className="text-2xs text-ink-2">Recommended by your manager, {r.status === "Accepted" ? "accepted" : "awaiting your answer"}</p>
                     </div>
                   </li>
@@ -137,7 +138,7 @@ export function EmployeeDashboard() {
                   <li key={`s-${r.course_id}`} className="flex gap-3">
                     <Sparkles className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-ink">{r.title}</p>
+                      <CourseLink id={r.course_id} className="block w-full truncate text-sm font-medium text-ink">{r.title}</CourseLink>
                       <p className="text-2xs text-ink-2"><Badge tone="neutral" className="mr-1">{r.provider}</Badge>Because of {r.reason}</p>
                     </div>
                   </li>

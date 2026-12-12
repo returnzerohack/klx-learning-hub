@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label } from "@/components/ui/input";
 import { ErrorState, LoadingBlock, MethodNote } from "@/components/data/states";
 import type { Role } from "@/types/api";
+import { AccountsCard } from "@/features/auth/AccountsCard";
 
 const CAN: Record<Role, string[]> = {
   Employee: ["Own profile, obligations and history", "Catalogue, voluntary enrolment and requests", "Register certifications", "Assistant questions about own data"],
@@ -65,6 +66,7 @@ export default function AccessPage() {
           )}
         </CardContent>
       </Card>
+      <AccountsCard />
     </>
   );
 }

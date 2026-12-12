@@ -18,6 +18,7 @@ import { ASSISTANT_PATH } from "@/features/assistant/copy";
 import { UiModeProvider, useUiMode } from "@/features/ui-mode/UiModeProvider";
 import { MascotLayer } from "@/features/mascot/MascotMode";
 import { MiniCompanion } from "@/features/mascot/MiniCompanion";
+import { CourseDrawerProvider } from "@/features/catalogue/CourseDrawer";
 import { useMediaQuery } from "@/hooks/use-api";
 import { playAlertSound, primeAlertSound } from "@/lib/sound";
 
@@ -142,6 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={ctx}>
       <UiModeProvider>
+      <CourseDrawerProvider>
       <AssistantProvider user={user}>
       <ClassicFrame>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-[var(--shadow-pop)]">
@@ -179,6 +181,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <MascotLayer />
       <MiniCompanion left={miniLeft} />
       </AssistantProvider>
+      </CourseDrawerProvider>
       </UiModeProvider>
     </Ctx.Provider>
   );

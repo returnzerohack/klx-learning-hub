@@ -123,6 +123,8 @@ The interface follows `docs/UI_DESIGN_BRIEF.md`. Highlights:
 - **Side panels**: right-hand panels (AI insights, remediation plan, assistant evidence, ...) have a *Hide* button; the choice is remembered per panel.
 - **Assistant actions**: ask the assistant to assign, approve or reject requests, remind someone or approve the remediation plan. It prepares a card for each action, and nothing runs until you press *Confirm*. The usual role and scope checks apply. Attach a CSV or Excel file (📎 or drag and drop) and the assistant profiles it and matches it with hub data in your scope.
 - **Companion on every screen**: in Companion mode, opening a screen shrinks ReturnZero to the bottom-left corner. Click it to go back, jump to any screen, or ask a question. Typing "open compliance" navigates directly.
+- **Security**: password sign-in with role choice, httpOnly revocable sessions, CSRF protection, rate limits, lockout, security headers and a production mode that refuses unsafe settings. Demo roles stay one click away in development. Details and production checklist: [docs/SECURITY.md](docs/SECURITY.md).
+- **Tests**: `pytest` in `backend/`, `npm test` in `frontend/` (Vitest).
 - **WhatsApp**: link a number under Settings → *ReturnZero on WhatsApp* to use the assistant from WhatsApp, with the same role, scope and confirm-before-acting rule. Setup: [docs/WHATSAPP.md](docs/WHATSAPP.md).
 - **Chrome extension**: `extension/` is ReturnZero as a Chrome side panel. See [extension/README.md](extension/README.md).
 - **Deploy**: `.github/workflows/deploy.yml` deploys to a server over SSH on every push to `main`; setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

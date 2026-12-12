@@ -192,7 +192,7 @@ test.describe("password accounts", () => {
 });
 
 test.describe("sign-out", () => {
-  test("sign out returns to the sign-in page and forgets the cached profile", { tag: "@mobile" }, async ({ page, signIn }) => {
+  test("sign out ends the server session, forgets the cached profile and says so", { tag: "@mobile" }, async ({ page, signIn }) => {
     const who = users.roles.Employee;
     await signIn("Employee");
     await page.goto("/dashboard");
@@ -201,8 +201,14 @@ test.describe("sign-out", () => {
 
     await page.getByRole("button", { name: `Account: ${who.name}, Employee session` }).click();
     await page.getByRole("menuitem", { name: "Sign out" }).click();
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/login\?reason=signed-out$/);
     await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(page.getByText("You're signed out.")).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("klx.user"))).toBeNull();
+
+    // The session is ended on the server, not just forgotten by the browser.
+    expect((await page.request.get("/api/auth/me")).status()).toBe(401);
+    await page.goto("/dashboard");
+    await expect(page).toHaveURL(/\/login/);
   });
 });

@@ -20,13 +20,16 @@
       <label>Hub address
         <input id="hub" type="url" required placeholder="http://localhost:3000" />
       </label>
-      <label>Role
-        <select id="role">
-          <option>Employee</option><option>Manager</option><option selected>Training</option><option>Finance</option>
-        </select>
+      <label>Work email
+        <input id="email" type="email" autocomplete="username" />
       </label>
-      <label>Email <span class="muted">(optional, defaults to the demo user of the role)</span>
-        <input id="email" type="email" autocomplete="email" />
+      <label>Password <span class="muted">(leave empty for a demo role, development only)</span>
+        <input id="password" type="password" autocomplete="current-password" />
+      </label>
+      <label>Role <span class="muted">(if you have several)</span>
+        <select id="role">
+          <option value="">Default</option><option>Employee</option><option>Manager</option><option>Training</option><option>Finance</option>
+        </select>
       </label>
       <p id="login-error" class="error" role="alert" hidden></p>
       <button class="primary" type="submit">Sign in</button>

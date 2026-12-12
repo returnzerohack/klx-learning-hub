@@ -9,6 +9,7 @@ import { Sparkline } from "@/components/charts/trend-chart";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { ChatResponse, RateBlock } from "@/types/api";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 
 /* The facts returned by the scope-bound tools are rendered as typed blocks. Every value shown here
    is copied from a tool result; nothing is computed in the browser beyond parsing display strings. */
@@ -81,7 +82,7 @@ function Courses({ items }: { items: { course_id: string; title: string | null; 
         <li key={c.course_id} className="flex gap-2.5 rounded-md border border-line p-2.5">
           <BookOpen className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="line-clamp-2 text-xs font-medium text-ink">{c.title || c.course_id}</p>
+            <p className="line-clamp-2 text-xs font-medium text-ink"><CourseLink id={c.course_id}>{c.title || c.course_id}</CourseLink></p>
             <p className="mt-0.5 text-2xs text-ink-2">{c.provider}{c.extra ? `, ${c.extra}` : ""}</p>
             {c.reason && <p className="mt-1 text-2xs text-teal-800">{c.reason}</p>}
           </div>
@@ -115,7 +116,7 @@ export function ResponseBlocks({ res }: { res: ChatResponse }) {
         {pending.length > 0 && (
           <div className="mt-3">
             <MiniTable head={["Pending mandatory training", "Deadline", "Status"]}
-              rows={pending.slice(0, 6).map((o) => [<span key="t" className="line-clamp-1">{o.title as string}</span>, <span key="d" className="tnum whitespace-nowrap">{fmtDate(o.target_date as string)}</span>, <StatusBadge key="s" status={o.compliance as string} />])} />
+              rows={pending.slice(0, 6).map((o) => [<CourseLink key="t" id={o.course_id as string | null} className="line-clamp-1">{o.title as string}</CourseLink>, <span key="d" className="tnum whitespace-nowrap">{fmtDate(o.target_date as string)}</span>, <StatusBadge key="s" status={o.compliance as string} />])} />
           </div>
         )}
       </Block>,
@@ -159,7 +160,7 @@ export function ResponseBlocks({ res }: { res: ChatResponse }) {
         ]} />
         {obls.length > 0 && (
           <div className="mt-3">
-            <MiniTable head={["Obligation", "Deadline", "Status"]} rows={obls.slice(0, 6).map((o) => [<span key="t" className="line-clamp-1">{o.title as string}</span>, <span key="d" className="tnum">{fmtDate(o.target_date as string)}</span>, <StatusBadge key="s" status={o.compliance as string} />])} />
+            <MiniTable head={["Obligation", "Deadline", "Status"]} rows={obls.slice(0, 6).map((o) => [<CourseLink key="t" id={o.course_id as string | null} className="line-clamp-1">{o.title as string}</CourseLink>, <span key="d" className="tnum">{fmtDate(o.target_date as string)}</span>, <StatusBadge key="s" status={o.compliance as string} />])} />
           </div>
         )}
       </Block>,
@@ -186,7 +187,7 @@ export function ResponseBlocks({ res }: { res: ChatResponse }) {
             <MiniTable head={["Employee", "BU", "First item due", "Deadline"]}
               rows={emps.slice(0, 8).map((x) => {
                 const it = ((x.items as F[]) || [])[0] || {};
-                return [x.name as string, x.bu as string, <span key="t" className="line-clamp-1">{it.title as string}</span>, <span key="d" className="tnum whitespace-nowrap">{fmtDate(it.target_date as string)}</span>];
+                return [x.name as string, x.bu as string, <CourseLink key="t" id={it.course_id as string | null} className="line-clamp-1">{it.title as string}</CourseLink>, <span key="d" className="tnum whitespace-nowrap">{fmtDate(it.target_date as string)}</span>];
               })} />
             {emps.length > 8 && <p className="mt-1.5 text-2xs text-ink-2">{emps.length - 8} more in the Compliance center.</p>}
           </div>

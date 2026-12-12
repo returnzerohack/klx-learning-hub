@@ -17,6 +17,7 @@ import { EmptyState, ErrorState, LoadingBlock, MethodNote } from "@/components/d
 import { daysBetween, fmtDate, fmtNum, initials, relDays } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Obligation, PersonBrief, RateBlock } from "@/types/api";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 import { AssignTrainingDialog } from "@/features/assignments/AssignTrainingDialog";
 
@@ -27,7 +28,7 @@ export interface Profile {
   assignments: { assignment_id: string; course_id: string; title: string; provider: string | null; type: string; status: string; target_date: string | null; assigned_by_role: string | null; url: string | null; course_active: boolean | null }[];
   recommendations: { assignment_id: string; course_id: string; title: string; provider: string | null; status: string; url: string | null; assigned_by: string | null }[];
   certifications: { cert_id: string; name: string; issuer: string; obtained: string | null; expiry: string | null; validation_state: string; role_relevant: boolean; affects_compliance: boolean; renews_cert_id: string | null; obligation: { compliance: string } | null }[];
-  requests: { request_id: string; title: string | null; cost_eur: number; request_date: string | null; state: string; current_stage: string | null }[];
+  requests: { request_id: string; course_id: string | null; title: string | null; cost_eur: number; request_date: string | null; state: string; current_stage: string | null }[];
   platform: { provider: string; association: string; activity_records: number; last_activity: string | null; entitlement: string; entitlement_source: string; renewal_date: string | null }[];
   paths: { path_assignment_id: string; path_name: string; progress_display: string; progress: number | null; status: string; completed_mandatory: number; total_mandatory: number; target_date?: string | null }[];
   activity: { provider: string; title?: string; content_id: string; course_id: string | null; activity_date: string | null; status: string; progress: number | null; hours: number | null; source_file: string; source_row: number }[];
@@ -72,7 +73,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
   const oblColumns: ColumnDef<Obligation, unknown>[] = [
     { header: "Obligation", accessorKey: "title", cell: ({ row: { original: o } }) => (
       <div className="min-w-56 max-w-md">
-        <p className="font-medium text-ink">{o.title}</p>
+        <p className="font-medium text-ink"><CourseLink id={o.course_id}>{o.title}</CourseLink></p>
         <p className="text-2xs text-ink-2">{o.kind === "certification" ? "Certification" : `Course ${o.course_id}`}, {o.sources.join(", ")}</p>
       </div>
     ) },
@@ -97,7 +98,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
 
   const actColumns: ColumnDef<Act, unknown>[] = [
     { header: "Activity", accessorKey: "title", cell: ({ row: { original: a } }) => (
-      <div className="max-w-sm"><p className="text-ink">{a.title || a.content_id}</p><p className="text-2xs text-ink-2">{a.course_id || "Not in the catalogue"}</p></div>
+      <div className="max-w-sm"><p className="text-ink"><CourseLink id={a.course_id}>{a.title || a.content_id}</CourseLink></p><p className="text-2xs text-ink-2">{a.course_id || "Not in the catalogue"}</p></div>
     ) },
     { header: "Provider", accessorKey: "provider" },
     { header: "Date", accessorKey: "activity_date", cell: ({ getValue }) => <span className="tnum whitespace-nowrap">{fmtDate(getValue() as string)}</span> },
@@ -162,7 +163,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
                       <span className={cn("tnum w-16 shrink-0 text-right text-xs font-medium", days !== null && days < 0 ? "text-crit-700" : days !== null && days <= 15 ? "text-warn-700" : "text-ink-2")}>
                         {days === null ? "–" : days < 0 ? `${-days}d late` : days === 0 ? "Today" : `${days}d`}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-xs text-ink" title={o.title}>{o.title}</span>
+                      <CourseLink id={o.course_id} title={o.title} className="min-w-0 flex-1 truncate text-xs text-ink">{o.title}</CourseLink>
                       <StatusBadge status={o.compliance} />
                     </li>
                   );
@@ -225,7 +226,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
                     {data.recommendations.map((r) => (
                       <li key={r.assignment_id} className="flex items-center justify-between gap-3 py-2.5">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-ink">{r.title}</p>
+                          <CourseLink id={r.course_id} className="block w-full truncate text-sm font-medium text-ink">{r.title}</CourseLink>
                           <p className="text-2xs text-ink-2">{r.provider}, {r.status === "Accepted" ? "accepted" : "awaiting your answer"}</p>
                         </div>
                         {self && r.status === "Active" && <Button size="sm" variant="subtle" onClick={() => accept([r.assignment_id])} disabled={act.busy}>Accept</Button>}
@@ -244,7 +245,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
                     {data.assignments.filter((a) => a.type !== "Mandatory").map((a) => (
                       <li key={a.assignment_id} className="flex items-center justify-between gap-3 py-2.5">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-ink">{a.title}</p>
+                          <CourseLink id={a.course_id} className="block w-full truncate text-sm font-medium text-ink">{a.title}</CourseLink>
                           <p className="text-2xs text-ink-2">{a.type}{a.course_active === false ? ", course deactivated" : ""}</p>
                         </div>
                         {a.url && <a href={a.url} target="_blank" rel="noreferrer" className="text-ink-2 hover:text-ink" aria-label={`Open ${a.title}`}><ExternalLink className="size-4" /></a>}
@@ -283,7 +284,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
               caption="Training requests"
               empty="No training requests."
               columns={[
-                { header: "Request", accessorKey: "title", cell: ({ row: { original: r } }) => <div><p className="font-medium text-ink">{r.title || "Untitled"}</p><p className="text-2xs text-ink-2">{r.request_id}</p></div> },
+                { header: "Request", accessorKey: "title", cell: ({ row: { original: r } }) => <div><p className="font-medium text-ink"><CourseLink id={r.course_id}>{r.title || "Untitled"}</CourseLink></p><p className="text-2xs text-ink-2">{r.request_id}</p></div> },
                 { header: "Date", accessorKey: "request_date", cell: ({ getValue }) => <span className="tnum">{fmtDate(getValue() as string)}</span> },
                 { header: "Cost", accessorKey: "cost_eur", meta: { align: "right" }, cell: ({ getValue }) => `${fmtNum(getValue() as number, 2)} EUR` },
                 { header: "State", accessorKey: "state", cell: ({ row: { original: r } }) => <Badge tone={r.state === "Approved" ? "ok" : r.state === "Rejected" ? "crit" : "warn"}>{r.state}{r.state === "Pending" && r.current_stage ? `, ${r.current_stage}` : ""}</Badge> },

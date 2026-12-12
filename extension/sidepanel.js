@@ -74,8 +74,15 @@ $("login-form").addEventListener("submit", async (e) => {
   await saveSettings({ hub, session: null });
   try {
     const email = $("email").value.trim();
-    // client "api": the hub answers with a bearer token instead of setting its browser cookie (see api() in shared.js).
-    const res = await api("/api/auth/login", { body: { role: $("role").value, client: "api", ...(email ? { email } : {}) } });
+    const password = $("password").value;
+    const role = $("role").value || (password ? undefined : "Training");
+    // client "api" returns a bearer token (stored only in this extension), instead of the web app's cookie.
+    let res = await api("/api/auth/login", { body: { client: "api", ...(email ? { email } : {}), ...(password ? { password } : {}), ...(role ? { role } : {}) } });
+    if (res.status === "choose_role") {
+      const pick = res.roles.find((r) => r.role === "Training") || res.roles[0];
+      res = await api("/api/auth/login", { body: { client: "api", email, password, role: pick.role } });
+    }
+    $("password").value = "";
     if (!res.token) throw new Error("The hub did not return a session token. Update the hub and try again.");
     const session = { token: res.token, user: res.user };
     await saveSettings({ session });
@@ -85,7 +92,11 @@ $("login-form").addEventListener("submit", async (e) => {
   }
 });
 
-$("logout").addEventListener("click", async () => { await saveSettings({ session: null }); showLogin(); });
+$("logout").addEventListener("click", async () => {
+  await api("/api/auth/logout", { method: "POST" }).catch(() => null); // end it on the server too
+  await saveSettings({ session: null });
+  showLogin();
+});
 $("new-chat").addEventListener("click", async () => { state = { messages: [] }; await persist(); render(); $("input").focus(); });
 $("open-hub").addEventListener("click", () => openHub("/dashboard"));
 
