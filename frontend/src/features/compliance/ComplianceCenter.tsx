@@ -22,6 +22,7 @@ import { ChartCard } from "@/features/dashboard/shared";
 import { fmtDate, relDays } from "@/lib/format";
 import { cn, qs } from "@/lib/utils";
 import type { Forecast, Page, Plan, RiskRow, Trend } from "@/types/api";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 import { PlanDialog } from "./PlanDialog";
 import { SplitRow } from "@/components/ui/split-row";
 
@@ -74,7 +75,7 @@ export function ComplianceCenter() {
     ) },
     { header: "Department", accessorKey: "bu", enableSorting: false },
     { header: "Mandatory training", accessorKey: "title", enableSorting: false, cell: ({ row: { original: r } }) => (
-      <div className="min-w-48 max-w-xs"><p className="line-clamp-2 text-ink">{r.title}</p><p className="text-2xs text-ink-2">{r.kind === "certification" ? "Certification" : "Training"}, {r.source_type}</p></div>
+      <div className="min-w-48 max-w-xs"><p className="line-clamp-2 text-ink"><CourseLink id={r.kind === "training" ? r.course_id : null}>{r.title}</CourseLink></p><p className="text-2xs text-ink-2">{r.kind === "certification" ? "Certification" : "Training"}, {r.source_type}</p></div>
     ) },
     { header: "Deadline", accessorKey: "target_date", enableSorting: false, cell: ({ row: { original: r } }) => (
       <div className="whitespace-nowrap"><p className="tnum">{fmtDate(r.target_date)}</p><p className={cn("text-2xs", r.days_to_deadline < 0 ? "text-crit-700" : "text-ink-2")}>{relDays(r.days_to_deadline)}</p></div>

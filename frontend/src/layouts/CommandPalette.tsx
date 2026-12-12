@@ -10,6 +10,7 @@ import { useDebounced } from "@/hooks/use-api";
 import { StatusBadge } from "@/components/data/status";
 import type { Course, Page, PersonBrief } from "@/types/api";
 import { navFor } from "./nav";
+import { useCourseDrawer } from "@/features/catalogue/CourseDrawer";
 import { useShell } from "./AppShell";
 import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 
@@ -44,6 +45,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
     };
   }, [dq, canPeople, canCourses]);
 
+  const { openCourse } = useCourseDrawer();
   const go = (href: string) => {
     onOpenChange(false);
     router.push(href);
@@ -85,7 +87,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
               {courses.length > 0 && (
                 <Command.Group heading="Courses" className={group}>
                   {courses.map((c) => (
-                    <Command.Item key={c.course_id} className={item} value={`course:${c.course_id}`} onSelect={() => go(`/catalogue?course=${c.course_id}`)}>
+                    <Command.Item key={c.course_id} className={item} value={`course:${c.course_id}`} onSelect={() => { onOpenChange(false); openCourse(c.course_id); }}>
                       <BookOpen />
                       <span className="min-w-0 flex-1 truncate">{c.title}</span>
                       <span className="text-2xs text-ink-2">{c.provider}</span>

@@ -18,9 +18,10 @@ import { ErrorState, MethodNote } from "@/components/data/states";
 import { KeyValue } from "@/components/data/metric";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 
 interface Req {
-  request_id: string; requester: string; item_type: string; title: string | null; cost_eur: number; duration_hours: number | null;
+  request_id: string; requester: string; item_type: string; course_id: string | null; title: string | null; cost_eur: number; duration_hours: number | null;
   justification: string; cost_centre: string | null; request_date: string | null; paid: boolean; state: string; current_stage: string | null;
   stages: string[]; decided: string[]; decisions: { sequence: number; role: string; decision: string; decision_date: string | null; actor: string; comment: string | null }[]; source: string;
 }
@@ -38,7 +39,7 @@ export default function RequestsPage() {
 
   const counts = (s: string) => (allReqs.data || []).filter((r) => r.state === s).length;
   const columns: ColumnDef<Req, unknown>[] = [
-    { header: "Request", accessorKey: "title", cell: ({ row: { original: r } }) => <div className="max-w-xs"><p className="font-medium text-ink">{r.title || r.request_id}</p><p className="text-2xs text-ink-2">{r.request_id}, {fmtDate(r.request_date)}</p></div> },
+    { header: "Request", accessorKey: "title", cell: ({ row: { original: r } }) => <div className="max-w-xs"><p className="font-medium text-ink"><CourseLink id={r.course_id}>{r.title || r.request_id}</CourseLink></p><p className="text-2xs text-ink-2">{r.request_id}, {fmtDate(r.request_date)}</p></div> },
     ...(approver ? [{ header: "Employee", accessorKey: "requester" } as ColumnDef<Req, unknown>] : []),
     { header: "Cost", accessorKey: "cost_eur", meta: { align: "right" }, cell: ({ getValue }) => `${fmtNum(getValue() as number, 2)} EUR` },
     { header: "Stage", id: "stage", cell: ({ row: { original: r } }) => <Stages r={r} compact /> },
@@ -132,7 +133,7 @@ function RequestSheet({ req, onClose, canDecide, onDecided }: { req: Req | null;
             </SheetHeader>
             <SheetBody className="space-y-5">
               <KeyValue items={[
-                ["Employee", req.requester], ["Training", req.title || "–"], ["Type", req.item_type],
+                ["Employee", req.requester], ["Training", req.title ? <CourseLink key="c" id={req.course_id}>{req.title}</CourseLink> : "–"], ["Type", req.item_type],
                 ["Cost", `${fmtNum(req.cost_eur, 2)} EUR${req.paid ? " (paid: Finance stage applies)" : " (free)"}`],
                 ["Duration", req.duration_hours ? `${fmtNum(req.duration_hours, 1)} h` : "–"], ["Cost centre", req.cost_centre || "–"],
                 ["Business justification", req.justification],

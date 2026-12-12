@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Clock, ExternalLink, Plus, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { Clock, Plus, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { api } from "@/services/http";
 import { useAction, useApi, useDebounced } from "@/hooks/use-api";
 import { useShell } from "@/layouts/AppShell";
@@ -17,19 +17,13 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label, Textarea, FieldError } from "@/components/ui/input";
 import { SimpleSelect } from "@/components/ui/select";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { EmptyState, ErrorState, LoadingBlock, MethodNote } from "@/components/data/states";
 import { StatusBadge } from "@/components/data/status";
-import { KeyValue } from "@/components/data/metric";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { qs } from "@/lib/utils";
 import type { Course, Page } from "@/types/api";
+import { COURSE_CHANGED, RequestDialog, useCourseDrawer, type CatalogueInsights as Insights } from "@/features/catalogue/CourseDrawer";
 
-interface Insights {
-  skills: Record<string, string[]>;
-  mandatory: Record<string, string[]>;
-  my_obligations: Record<string, { compliance: string; training_status: string | null; target_date: string | null }>;
-}
 interface Recs { manager_recommendations: { course_id: string; title: string | null; provider: string | null; status: string }[]; grounded_suggestions: { course_id: string; title: string; provider: string; reason: string }[] }
 
 const PAGE = 24;
@@ -48,25 +42,31 @@ function CataloguePage() {
   const list = useApi<Page<Course>>(`/api/catalogue${qs({ q: dq, provider, category, active, limit: mandatoryOnly ? 500 : PAGE, offset: mandatoryOnly ? 0 : offset })}`);
   const ins = useApi<Insights>("/api/catalogue/insights");
   const recs = useApi<Recs>(user.role === "Employee" ? "/api/recommendations/me" : null);
-  const [detail, setDetail] = React.useState<Course | null>(null);
+  const { openCourse, setEditHandler } = useCourseDrawer();
+  const setDetail = (c: Course) => openCourse(c);
   const [requesting, setRequesting] = React.useState<Course | null>(null);
   const [editing, setEditing] = React.useState<Course | "new" | null>(null);
   const act = useAction();
 
   React.useEffect(() => {
+    setEditHandler((c) => setEditing(c));
+    return () => setEditHandler(null);
+  }, [setEditHandler]);
+  React.useEffect(() => {
+    const reload = () => list.reload();
+    window.addEventListener(COURSE_CHANGED, reload);
+    return () => window.removeEventListener(COURSE_CHANGED, reload);
+  }, [list.reload]);
+  React.useEffect(() => {
     const id = params.get("course");
-    if (id) api<Course>(`/api/courses/${id}`).then(setDetail).catch(() => undefined);
-  }, [params]);
+    if (!id) return;
+    if (params.get("edit") === "1") api<Course>(`/api/courses/${encodeURIComponent(id)}`).then(setEditing).catch(() => undefined);
+    else openCourse(id);
+  }, [params, openCourse]);
 
   const items = (list.data?.items || []).filter((c) => !mandatoryOnly || (ins.data?.mandatory[c.course_id]?.length ?? 0) > 0);
   const enrol = (c: Course) => act.run(() => api("/api/enrolments", { body: { course_id: c.course_id } }).then((r) => { refreshNotifications(); return r; }),
     `Added ${c.title} to your learning plan. Voluntary enrolment needs no approval and does not change compliance.`);
-  const toggle = (c: Course) => act.run(async () => {
-    const r = await api<Course>(`/api/catalogue/${c.course_id}/${c.active ? "deactivate" : "activate"}`, { method: "POST" });
-    list.reload();
-    setDetail(r);
-    return r;
-  }, (r) => (r.active ? `${r.course_id} reactivated.` : `${r.course_id} deactivated. Existing mandatory obligations keep their target dates.`));
 
   return (
     <>
@@ -80,7 +80,7 @@ function CataloguePage() {
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {[...recs.data.manager_recommendations.map((r) => ({ id: r.course_id, title: r.title || r.course_id, provider: r.provider || "", why: "Recommended by your manager" })),
                 ...recs.data.grounded_suggestions.map((r) => ({ id: r.course_id, title: r.title, provider: r.provider, why: `Recommended because of ${r.reason}` }))].slice(0, 6).map((r) => (
-                <button key={r.id} onClick={() => api<Course>(`/api/courses/${r.id}`).then(setDetail)}
+                <button key={r.id} onClick={() => openCourse(r.id)}
                   className="flex gap-3 rounded-[var(--radius-card)] border border-teal-100 bg-teal-50/50 p-4 text-left transition-colors hover:bg-teal-50">
                   <Sparkles className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden />
                   <span className="min-w-0">
@@ -154,90 +154,10 @@ function CataloguePage() {
       )}
       <MethodNote className="mt-6">{"Skills come from LinkedIn Learning activity; the other providers supply none, and the catalogue has no difficulty level. Links are fictional navigation fixtures."}</MethodNote>
 
-      <Sheet open={!!detail} onOpenChange={(o) => !o && setDetail(null)}>
-        <SheetContent>
-          {detail && (
-            <>
-              <SheetHeader>
-                <SheetTitle>{detail.title}</SheetTitle>
-                <SheetDescription>{detail.provider}, {detail.course_id}</SheetDescription>
-              </SheetHeader>
-              <SheetBody className="space-y-4">
-                {detail.description && <p className="text-sm text-ink">{detail.description}</p>}
-                <KeyValue items={[
-                  ["Category", detail.category],
-                  ["Duration", detail.duration_hours === null ? "Unavailable" : `${fmtNum(detail.duration_hours, 2)} hours`],
-                  ["Cost", detail.cost_eur ? `${fmtNum(detail.cost_eur, 2)} EUR` : "Free"],
-                  ["Provider content id", detail.provider_content_id || "–"],
-                  ["Mandatory basis", (ins.data?.mandatory[detail.course_id] || []).join(", ") || "Optional"],
-                  ["Skills", (ins.data?.skills[detail.course_id] || []).join(", ") || "Not supplied"],
-                  ["State", detail.active ? "Active" : "Inactive"],
-                ]} />
-                <div className="flex flex-wrap gap-2">
-                  <Button asChild variant="secondary"><a href={detail.external_url} target="_blank" rel="noreferrer"><ExternalLink /> Open at provider</a></Button>
-                  {user.role === "Employee" && detail.active && <Button variant="primary" onClick={() => { setRequesting(detail); setDetail(null); }}>Request training</Button>}
-                  {user.role === "Employee" && detail.active && !detail.cost_eur && <Button variant="subtle" onClick={() => enrol(detail)}><Plus /> Add to plan</Button>}
-                  {user.role === "Training" && (
-                    <>
-                      <Button variant="secondary" onClick={() => { setEditing(detail); setDetail(null); }}>Edit</Button>
-                      <Button variant={detail.active ? "danger" : "secondary"} onClick={() => toggle(detail)} loading={act.busy}>{detail.active ? "Deactivate" : "Activate"}</Button>
-                    </>
-                  )}
-                </div>
-              </SheetBody>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
 
       <RequestDialog course={requesting} onClose={() => setRequesting(null)} onDone={refreshNotifications} />
       {editing && <CourseDialog course={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={() => list.reload()} />}
     </>
-  );
-}
-
-const requestSchema = z.object({
-  cost_eur: z.coerce.number().min(0, "Cost cannot be negative"),
-  duration_hours: z.union([z.literal(""), z.coerce.number().positive("Duration must be positive")]).optional(),
-  cost_centre: z.string().max(60).optional(),
-  justification: z.string().trim().min(10, "Explain the business need in at least 10 characters").max(1000),
-});
-type RequestForm = z.input<typeof requestSchema>;
-
-function RequestDialog({ course, onClose, onDone }: { course: Course | null; onClose: () => void; onDone: () => void }) {
-  const act = useAction();
-  const form = useForm<RequestForm>({ resolver: zodResolver(requestSchema), values: { cost_eur: course?.cost_eur ?? 0, duration_hours: "", cost_centre: "", justification: "" } });
-  const submit = form.handleSubmit((v) => act.run(async () => {
-    const p = requestSchema.parse(v);
-    const r = await api<{ request_id: string; stages: string[] }>("/api/requests", {
-      body: { course_id: course!.course_id, cost_eur: p.cost_eur, duration_hours: p.duration_hours === "" || p.duration_hours === undefined ? null : p.duration_hours, justification: p.justification, cost_centre: p.cost_centre || null },
-    });
-    onDone();
-    onClose();
-    return r;
-  }, (r) => `Request ${r.request_id} submitted. Approval path: ${r.stages.join(", then ")}.`));
-  const e = form.formState.errors;
-  return (
-    <Dialog open={!!course} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <form onSubmit={submit} noValidate>
-          <DialogHeader>
-            <DialogTitle>Request training</DialogTitle>
-            <DialogDescription>{course?.title}. Your manager decides first, then Training, then Finance when the request costs money.</DialogDescription>
-          </DialogHeader>
-          <DialogBody className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1"><Label htmlFor="cost">Cost (EUR)</Label><Input id="cost" type="number" step="1" {...form.register("cost_eur")} aria-invalid={!!e.cost_eur} /><FieldError>{e.cost_eur?.message}</FieldError></div>
-            <div className="space-y-1"><Label htmlFor="dur">Duration (hours)</Label><Input id="dur" type="number" step="0.5" placeholder={course?.duration_hours?.toString() || ""} {...form.register("duration_hours")} /><FieldError>{e.duration_hours?.message}</FieldError></div>
-            <div className="space-y-1 sm:col-span-2"><Label htmlFor="cc">Cost centre (if known)</Label><Input id="cc" {...form.register("cost_centre")} /></div>
-            <div className="space-y-1 sm:col-span-2"><Label htmlFor="just">Business justification</Label><Textarea id="just" {...form.register("justification")} aria-invalid={!!e.justification} /><FieldError>{e.justification?.message}</FieldError></div>
-          </DialogBody>
-          <DialogFooter>
-            <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
-            <Button type="submit" variant="primary" loading={act.busy}>Submit request</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
   );
 }
 

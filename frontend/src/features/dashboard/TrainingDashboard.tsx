@@ -17,6 +17,7 @@ import { BarListChart, MonthlyBars, SegmentedBar } from "@/components/charts/bar
 import { fmtDate } from "@/lib/format";
 import { qs } from "@/lib/utils";
 import type { Forecast, Highlight, Rates, Trend } from "@/types/api";
+import { CourseLink } from "@/features/catalogue/CourseDrawer";
 import { ChartCard, InsightPanel, KpiStrip, trendStatus } from "./shared";
 import { SplitRow } from "@/components/ui/split-row";
 
@@ -173,7 +174,7 @@ export function TrainingDashboard() {
               {[...company.data.training_level].sort((a, b) => b.non_compliant - a.non_compliant).slice(0, 7).map((c) => (
                 <li key={c.course_id} className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-medium text-ink" title={c.title}>{c.title}</p>
+                    <CourseLink id={c.course_id} title={c.title} className="block w-full truncate text-xs font-medium text-ink">{c.title}</CourseLink>
                     <p className="text-2xs text-ink-2">{c.provider}, compliant {c.display}</p>
                   </div>
                   <span className="tnum text-sm font-semibold text-crit-700">{c.non_compliant.toLocaleString("en-GB")}</span>
