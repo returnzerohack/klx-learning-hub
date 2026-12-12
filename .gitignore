@@ -13,6 +13,7 @@ venv/
 
 # participant data is supplied separately (pseudonymized, not anonymous)
 data/
+!frontend/src/components/data
 *.xlsx
 *.docx
 
