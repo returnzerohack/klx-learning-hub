@@ -16,6 +16,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python -m compileall -q app
+      - name: Security unit tests (no data needed)
+        run: python -m pytest tests/test_security_unit.py -q
       # The participant datasets are not stored in git. Provide them as a CI secret/artifact and set KLX_DATA_DIR
       # to run the acceptance suite; without data the job stops after the static checks.
       - name: Acceptance tests AT01-AT17
@@ -31,6 +33,7 @@ jobs:
         with: { node-version: "22" }
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
         env: { NEXT_TELEMETRY_DISABLED: "1" }
 

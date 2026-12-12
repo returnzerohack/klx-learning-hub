@@ -35,7 +35,12 @@ Put the server-only files in the app folder (they are not in git and the deploy 
   KLX_SECRET_KEY=<a long random string>
   KLX_DATA_HOST_DIR=/opt/klx-data/Participants
   OPENROUTER_API_KEY=<optional>
+  # For real users (see docs/SECURITY.md): HTTPS in front, then
+  # KLX_ENV=production, KLX_PUBLIC_URL / KLX_CORS_ORIGINS = your https address, KLX_DB_PASSWORD
   ```
+
+  With `KLX_ENV=production`, demo sign-in is off. Create the first administrator's password link on the server with
+  `docker compose exec backend python -m app.cli setup-link <email>`.
 
 - the participant datasets, in the folder `KLX_DATA_HOST_DIR` points to.
 
