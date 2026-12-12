@@ -1,6 +1,6 @@
 import {
   BadgeCheck, ChartColumn, ClipboardList, Database, GitCompareArrows, GraduationCap, Inbox, KeyRound, LayoutDashboard,
-  Library, Radar, Route, ScrollText, Send, Settings, Sparkles, Users, type LucideIcon,
+  Dna, Library, Radar, Route, ScrollText, Send, Settings, Sparkles, Users, type LucideIcon,
 } from "lucide-react";
 import type { Role } from "@/types/api";
 import { ASSISTANT_COPY, ASSISTANT_PATH } from "@/features/assistant/copy";
@@ -59,6 +59,7 @@ export const NAV: NavGroup[] = [
     items: [
       { href: ASSISTANT_PATH, label: ASSISTANT_COPY.navLabel, icon: Sparkles, roles: ALL, description: ASSISTANT_COPY.navDescription },
       { href: "/insights", label: "Executive insights", icon: ChartColumn, roles: ["Manager", "Training"], labelFor: { Manager: "Team insights" }, description: "KPI dictionary and AI insights" },
+      { href: "/regulatory-dna", label: "Regulatory DNA", icon: Dna, roles: ["Manager", "Training"], description: "Regulations, roles, competencies and learning" },
       { href: "/ifcam", label: "IFCAM center", icon: GitCompareArrows, roles: ["Training"], description: "Directory reconciliation and change report" },
     ],
   },

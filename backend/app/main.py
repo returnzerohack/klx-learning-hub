@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .api import admin, ai, auth, intelligence, people, whatsapp, workflow
+from .api import admin, ai, auth, intelligence, people, regdna, whatsapp, workflow
 from .db.session import SessionLocal, create_all
 from .hardening import SecurityHeaders, production_problems
 from .services.state import get_state
@@ -28,7 +28,7 @@ app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in settings.co
                    allow_credentials=True, allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
                    allow_headers=["Authorization", "Content-Type", "X-KLX-CSRF"])
 
-for r in (auth.router, people.router, workflow.router, admin.router, ai.router, intelligence.router, whatsapp.router):
+for r in (auth.router, people.router, workflow.router, admin.router, ai.router, intelligence.router, regdna.router, whatsapp.router):
     app.include_router(r)
 
 

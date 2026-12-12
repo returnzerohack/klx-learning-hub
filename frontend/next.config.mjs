@@ -30,6 +30,8 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Regulatory DNA research and the AI assistant can take longer than the 30 s proxy default.
+  experimental: { proxyTimeout: 240_000 },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
   },

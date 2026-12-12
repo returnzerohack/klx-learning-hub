@@ -211,3 +211,37 @@ def _anthropic_loop(system: str, question: str, tools: ToolMap, sanitize: Callab
     except Exception as exc:  # noqa: BLE001
         log.warning("LLM tool loop failed: %s", exc)
         return None, results
+
+
+def research_call(system: str, prompt: str, *, web: bool = False, max_results: int = 3,
+                  max_tokens: int = 7000) -> tuple[str | None, list[dict[str, Any]], str | None]:
+    """One structured call for Regulatory DNA. Returns (text, cited sources, error).
+
+    With web=True the OpenRouter `web` plugin runs a search and the returned annotations carry the
+    cited pages' text, which the caller uses to verify quotes verbatim. Only OpenRouter supports this
+    here; other providers return an explicit error instead of an unsourced answer.
+    """
+    p = provider()
+    if p == "none":
+        return None, [], "No language model is configured."
+    if p != "openrouter":
+        if web:
+            return None, [], "Web research needs the OpenRouter provider."
+        return _anthropic_complete(system, prompt, min(max_tokens, 4000)), [], None
+    body = _or_body(system, [{"role": "user", "content": prompt}], {})
+    body["max_tokens"] = max_tokens
+    body["reasoning"] = {"effort": "low"}   # leave the budget for the answer, not hidden reasoning
+    if web:
+        body["plugins"] = [{"id": "web", "max_results": max_results}]
+    try:
+        data = _or_post(body)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("research call failed: %s", exc)
+        return None, [], str(exc)[:300]
+    msg = (data.get("choices") or [{}])[0].get("message") or {}
+    sources = []
+    for a in msg.get("annotations") or []:
+        c = a.get("url_citation") or {}
+        if c.get("url"):
+            sources.append({"url": c["url"], "title": c.get("title") or c["url"], "content": c.get("content") or ""})
+    return (msg.get("content") or None), sources, None

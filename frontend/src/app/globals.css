@@ -160,3 +160,31 @@ h1, h2, h3 {
   color: var(--color-warn-700);
 }
 .prose-answer a { color: var(--color-teal-700); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+
+/* ---------------------------------------------------------------- Regulatory DNA explorer */
+/* Purposeful motion only: chain highlight (staggered left to right), one amber pulse on a
+   competency with verified gaps, a learning edge drawn from gap to course. Off under reduced motion. */
+.dna-flow .react-flow__node { cursor: pointer; }
+.dna-flow .dna-node,
+.dna-flow .dna-edge {
+  transition: opacity 260ms ease, box-shadow 200ms ease, stroke 200ms ease;
+  transition-delay: calc(var(--dna-order, 0) * 80ms);
+}
+.dna-flow .dna-dim { opacity: 0.16; transition-delay: 0ms; }
+.dna-flow .dna-pulse { animation: dna-pulse 1.2s ease-out 2; animation-delay: calc(var(--dna-order, 0) * 80ms); }
+.dna-flow .dna-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: dna-draw 700ms ease-out forwards;
+  animation-delay: calc(var(--dna-order, 0) * 80ms + 120ms);
+}
+.dna-flow .react-flow__node:focus-visible { outline: 2px solid var(--color-teal-700); outline-offset: 3px; border-radius: 10px; }
+@keyframes dna-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0.55); }
+  100% { box-shadow: 0 0 0 12px rgb(245 158 11 / 0); }
+}
+@keyframes dna-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dna-flow .dna-node, .dna-flow .dna-edge { transition: none; }
+  .dna-flow .dna-pulse, .dna-flow .dna-draw { animation: none; stroke-dashoffset: 0; }
+}

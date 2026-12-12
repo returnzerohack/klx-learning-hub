@@ -51,10 +51,16 @@ def current_url() -> str:
 
 
 def create_all() -> None:
-    Base.metadata.create_all(configure())
+    from . import regdna_models  # noqa: F401  (registers the migration-owned tables)
+    from .migrations import MIGRATED_TABLES, run_migrations
+
+    engine = configure()
+    Base.metadata.create_all(engine, tables=[t for t in Base.metadata.sorted_tables if t.name not in MIGRATED_TABLES])
+    run_migrations(engine)
 
 
 def drop_all() -> None:
+    from . import regdna_models  # noqa: F401
     Base.metadata.drop_all(configure())
 
 

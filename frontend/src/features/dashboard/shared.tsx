@@ -33,9 +33,9 @@ const STATUS_TONE = {
 };
 
 /** One panel with four KPI cells separated by rules, instead of four floating cards. */
-export function KpiStrip({ cells, loading }: { cells: KpiCell[]; loading?: boolean }) {
+export function KpiStrip({ cells, loading, cols = 4 }: { cells: KpiCell[]; loading?: boolean; cols?: 4 | 5 }) {
   return (
-    <Card className="grid overflow-hidden sm:grid-cols-2 xl:grid-cols-4">
+    <Card className={cn("grid overflow-hidden sm:grid-cols-2", cols === 5 ? "xl:grid-cols-5" : "xl:grid-cols-4")}>
       {cells.map((c, i) => {
         const st = c.status ? STATUS_TONE[c.status.tone] : null;
         const StIcon = st?.icon;
