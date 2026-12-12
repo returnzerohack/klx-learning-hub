@@ -33,11 +33,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Backend compiles
+      - name: Backend compiles and unit tests pass
         working-directory: backend
         run: |
           pip install -q -r requirements.txt
           python -m compileall -q app
+          # Dataset-backed acceptance tests skip here (participant data isn't in git).
+          python -m pytest tests -q -p no:cacheprovider
+      - name: Python dependency audit
+        working-directory: backend
+        run: |
+          pip install -q pip-audit
+          pip-audit -r requirements.txt --progress-spinner off
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
       - name: Frontend typechecks
@@ -45,6 +52,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run typecheck
+          npm test
+          npm audit --omit=dev --audit-level=high
 
   deploy:
     name: Deploy over SSH

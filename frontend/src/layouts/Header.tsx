@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, ChevronRight, LogOut, Menu, Repeat, Search, Sparkles, CheckCheck } from "lucide-react";
+import { Bell, ChevronRight, LogOut, Menu, Repeat, Search, ShieldCheck, Sparkles, CheckCheck } from "lucide-react";
+import { toast } from "sonner";
+import { clearLocalUserData, homeFor } from "@/features/auth/lib";
+import type { Role, SessionUser } from "@/types/api";
 import { api, setSession } from "@/services/http";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,14 +21,32 @@ import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 export function Header({ onMenu, crumb }: { onMenu: () => void; crumb: string | null }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, unread, latest, refreshNotifications, openSearch } = useShell();
+  const { user, setUser, unread, latest, refreshNotifications, openSearch } = useShell();
   const found = findNav(pathname, user.role);
   const role = ROLE_INFO[user.role];
 
-  const signOut = () => {
+  const signOut = async (then = "/login?reason=signed-out") => {
+    try {
+      await api("/api/auth/logout", { method: "POST" });
+    } catch {
+      /* already expired: nothing to end on the server */
+    }
     setSession(null);
-    router.replace("/login");
+    clearLocalUserData();
+    router.replace(then);
   };
+
+  const switchTo = async (role: Role) => {
+    try {
+      const r = await api<{ user: SessionUser }>("/api/auth/switch-role", { body: { role } });
+      setUser({ ...user, ...r.user, roles: user.roles });
+      toast.success(`Now working as ${ROLE_INFO[role].label}.`);
+      router.push(homeFor(r.user));
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
+  const otherRoles = (user.roles ?? []).filter((r) => r !== user.role);
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-surface/95 px-3 backdrop-blur sm:px-5">
@@ -131,8 +152,13 @@ export function Header({ onMenu, crumb }: { onMenu: () => void; crumb: string | 
             <span className="mt-1 block">{role.label} session, scope: {role.scope.toLowerCase()}</span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => router.push("/login")}><Repeat /> Switch role</DropdownMenuItem>
-          <DropdownMenuItem onSelect={signOut}><LogOut /> Sign out</DropdownMenuItem>
+          {!user.demo && otherRoles.map((r) => (
+            <DropdownMenuItem key={r} onSelect={() => switchTo(r)}><Repeat /> Switch to {ROLE_INFO[r].label}</DropdownMenuItem>
+          ))}
+          {user.demo && <DropdownMenuItem onSelect={() => signOut("/login")}><Repeat /> Try another demo role</DropdownMenuItem>}
+          <DropdownMenuItem onSelect={() => router.push("/account")}><ShieldCheck /> Account and security</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => signOut()}><LogOut /> Sign out</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

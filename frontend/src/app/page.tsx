@@ -3,9 +3,8 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { api, getSession, setSession } from "@/services/http";
+import { homeFor } from "@/features/auth/lib";
 import type { SessionUser } from "@/types/api";
-
-export const homeFor = (u: SessionUser | null | undefined) => (u?.role === "Finance" ? "/requests" : "/dashboard");
 
 export default function Home() {
   const router = useRouter();
