@@ -34,7 +34,7 @@ Navigation is grouped and filtered by role. Hiding a link is a convenience only:
 | | Certifications (`/certifications`) | register | team | validate | – |
 | Team | Team / Employees (`/people`) | – | direct reports | everyone | – |
 | | Approvals (`/requests`) | – | stage: Manager | stage: Training | paid, stage: Finance |
-| Intelligence | Copilot (`/copilot`) | ✓ | ✓ | ✓ | limited |
+| Intelligence | Assistant (`/assistant`) | ✓ | ✓ | ✓ | limited |
 | | Executive insights (`/insights`) | – | team | company | – |
 | | IFCAM center (`/ifcam`) | – | – | ✓ | – |
 | Administration | Data sources (`/data-sources`) | – | – | ✓ | – |
@@ -44,7 +44,7 @@ Navigation is grouped and filtered by role. Hiding a link is a convenience only:
 
 Old routes (`/overview`, `/assistant`, `/imports`) redirect to the new ones.
 
-Header: breadcrumb, global search (⌘K: pages, people in scope, courses), Copilot shortcut, notifications (unread count and the latest items), role chip showing the session identity, and a switch-role action that returns to role selection. The sidebar footer always shows the reference date, because every status depends on it.
+Header: breadcrumb, global search (⌘K: pages, people in scope, courses), Assistant shortcut, notifications (unread count and the latest items), role chip showing the session identity, and a switch-role action that returns to role selection. The sidebar footer always shows the reference date, because every status depends on it.
 
 ## 2. Design system
 
@@ -86,13 +86,13 @@ Header: breadcrumb, global search (⌘K: pages, people in scope, courses), Copil
 - KPI strip: one panel with four cells.
   - Overall compliance, Employees at risk and Mandatory training completion each show a value, the difference vs 30 days earlier (recomputed), a 12-month sparkline and a status word.
   - Certification expirations shows the next 60 days, plus months as mini bars.
-- Compliance evolution (8 columns) beside AI executive insights (4 columns). Each insight carries its evidence numbers, plus **Investigate** (opens Copilot with the question) and **Remediation plan** (opens the Compliance center plan).
+- Compliance evolution (8 columns) beside AI executive insights (4 columns). Each insight carries its evidence numbers, plus **Investigate** (opens Assistant with the question) and **Remediation plan** (opens the Compliance center plan).
 - Compliance by BU (horizontal bars, lowest first, click to filter) beside Risk distribution (employees and obligations as segmented bars).
 - Training completion trends (monthly, with coverage per provider) beside Most-overdue mandatory trainings.
 
 The Manager and Employee dashboards use the same grid with team or personal content: a team horizon and reminders for the Manager; deadlines, recommendations and requests for the Employee.
 
-**Copilot (flagship).** Three panes.
+**Assistant (flagship).** Three panes.
 - Left: new chat, history and saved analyses, stored on this device per user and role.
 - Centre: messages. Each answer shows the participating agents, the narrative, typed blocks built from the tool facts (rate tiles, risk tables, BU bars, course cards, IFCAM stats), next actions, and a collapsible execution trace.
 - Right: session scope, agent roster with availability for the role, data coverage, and evidence for the selected answer (tools, sources, grounding check, guardrails, timings).
@@ -133,7 +133,7 @@ The Manager and Employee dashboards use the same grid with team or personal cont
 - `components/data`: StatusBadge, RiskBadge, Metric, DeltaChip, DataTable (TanStack: sort, paginate, column visibility), FilterBar, EmptyState, ErrorState, LoadingBlock, KeyValue.
 - `components/charts`: TrendChart, BarListChart, SegmentedBar, Sparkline, MonthlyBars, DeadlineHorizon.
 - `layouts`: AppShell, Sidebar, Header, CommandPalette, NotificationsMenu, PageHeader, `nav.ts` (role config).
-- `features/*`: dashboard, copilot, compliance, catalogue, ifcam, approvals, data-sources, people, paths, assignments, certifications, audit, settings, access.
+- `features/*`: dashboard, assistant, compliance, catalogue, ifcam, approvals, data-sources, people, paths, assignments, certifications, audit, settings, access.
 - `hooks`, `lib`, `services` (one module per API area) and `types`.
 
 ## 5. Grounding rules for every screen
@@ -154,7 +154,7 @@ The Manager and Employee dashboards use the same grid with team or personal cont
 - Tables scroll inside their own container, so the page never overflows horizontally.
 - Charts have a table or summary alternative.
 - Reduced motion is respected.
-- Breakpoints: ≥1280 full; 768–1279 collapsed rail and Copilot context in a sheet; <768 drawer navigation and stacked cards.
+- Breakpoints: ≥1280 full; 768–1279 collapsed rail and Assistant context in a sheet; <768 drawer navigation and stacked cards.
 
 ## 7. Implementation sequence
 
@@ -162,7 +162,7 @@ The Manager and Employee dashboards use the same grid with team or personal cont
 2. Tokens, fonts and primitives.
 3. Shell: sidebar, header, command palette and notifications.
 4. Dashboard.
-5. Copilot.
+5. Assistant.
 6. Compliance center.
 7. Remaining modules.
 8. Loading, empty, error and success states.

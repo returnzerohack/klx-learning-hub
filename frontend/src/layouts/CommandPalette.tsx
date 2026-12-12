@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/data/status";
 import type { Course, Page, PersonBrief } from "@/types/api";
 import { navFor } from "./nav";
 import { useShell } from "./AppShell";
+import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 
 const item = "flex cursor-default select-none items-center gap-3 rounded-md px-3 py-2 text-sm text-ink data-[selected=true]:bg-subtle [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink-2";
 const group = "px-2 pb-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-ink-2";
@@ -62,10 +63,10 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             <Command.List className="max-h-[60vh] overflow-y-auto pb-2">
               <Command.Empty className="px-4 py-8 text-center text-xs text-ink-2">No match in your scope.</Command.Empty>
               {q.trim().length > 2 && user.role !== "Finance" && (
-                <Command.Group heading="Copilot" className={group}>
-                  <Command.Item className={item} value={`ask:${q}`} onSelect={() => go(`/copilot?q=${encodeURIComponent(q.trim())}`)}>
+                <Command.Group heading={ASSISTANT_COPY.paletteGroup} className={group}>
+                  <Command.Item className={item} value={`ask:${q}`} onSelect={() => go(assistantHref(q))}>
                     <Sparkles className="!text-teal-700" />
-                    <span className="truncate">Ask Copilot: “{q.trim()}”</span>
+                    <span className="truncate">{ASSISTANT_COPY.paletteAsk(q.trim())}</span>
                     <CornerDownLeft className="ml-auto" />
                   </Command.Item>
                 </Command.Group>

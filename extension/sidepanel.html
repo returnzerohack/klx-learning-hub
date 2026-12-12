@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReturnZero</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- sign in -->
+  <section id="login" class="screen" hidden>
+    <div class="hero">
+      <img class="mascot big" src="mascot.svg" alt="" />
+      <h1>Hi, I'm ReturnZero</h1>
+      <p class="muted">Your KLX Learning Hub companion. Sign in with the same role you use in the hub.</p>
+    </div>
+    <form id="login-form" class="card">
+      <label>Hub address
+        <input id="hub" type="url" required placeholder="http://localhost:3000" />
+      </label>
+      <label>Role
+        <select id="role">
+          <option>Employee</option><option>Manager</option><option selected>Training</option><option>Finance</option>
+        </select>
+      </label>
+      <label>Email <span class="muted">(optional, defaults to the demo user of the role)</span>
+        <input id="email" type="email" autocomplete="email" />
+      </label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- chat -->
+  <section id="chat" class="screen" hidden>
+    <header class="top">
+      <button id="mascot-btn" class="mascot-btn" aria-label="Show screens and shortcuts" aria-expanded="false">
+        <img class="mascot" src="mascot.svg" alt="" />
+        <span id="dot" class="dot"></span>
+      </button>
+      <div class="who">
+        <strong>ReturnZero</strong>
+        <span id="status" class="muted" aria-live="polite">Ready</span>
+      </div>
+      <button id="new-chat" class="icon" title="New chat" aria-label="New chat">＋</button>
+      <button id="open-hub" class="icon" title="Open the hub" aria-label="Open the hub">↗</button>
+      <button id="logout" class="icon" title="Sign out" aria-label="Sign out">⎋</button>
+    </header>
+
+    <nav id="screens" class="screens" hidden aria-label="Hub screens">
+      <input id="screen-filter" placeholder="Find a screen…" aria-label="Find a screen" />
+      <ul id="screen-list"></ul>
+    </nav>
+
+    <main id="thread" class="thread" aria-live="polite"></main>
+
+    <form id="composer" class="composer">
+      <div id="attachment" class="chip" hidden></div>
+      <div class="row">
+        <input id="file" type="file" accept=".csv,.txt,.xlsx,.xlsm" hidden />
+        <button type="button" id="attach" class="icon" title="Attach a CSV or Excel file" aria-label="Attach a CSV or Excel file">📎</button>
+        <textarea id="input" rows="1" maxlength="2000" placeholder="Ask, assign, approve… or drop a CSV" aria-label="Ask ReturnZero"></textarea>
+        <button id="send" class="send" type="submit" aria-label="Send">↑</button>
+      </div>
+      <p class="hint">Actions run only when you confirm them. Enter to send.</p>
+    </form>
+  </section>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

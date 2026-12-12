@@ -254,6 +254,29 @@ export interface ChatResponse {
   generated_at: string;
   sources: { key: string; file: string | null; records: number | null }[];
   steps: TraceStep[];
+  /** Actions the assistant prepared (assign, approve, remind…); each runs only when the user confirms it. */
+  actions?: AssistantAction[];
+  /** Set when the answer is about an attached CSV / Excel file. */
+  attachment?: { name: string; rows: number; columns: number; provider_export: string | null };
+  preview?: { headers: string[]; rows: string[][] };
+}
+
+export type AssistantActionKind = "assign" | "decide" | "remind" | "plan" | "enrol";
+
+export interface AssistantAction {
+  kind: AssistantActionKind;
+  title: string;
+  detail: string;
+  params: Record<string, unknown>;
+  tone: "default" | "danger";
+  /** Params the user may change before confirming. */
+  editable: ("type" | "target_date" | "comment" | "note")[];
+}
+
+export interface ActionResult {
+  ok: boolean;
+  message: string;
+  href?: string;
 }
 
 export interface AgentInfo {

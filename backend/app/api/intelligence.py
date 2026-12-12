@@ -30,7 +30,7 @@ from ..services import forecast as fc
 from ..services import state
 from ..services import workflows as wfs
 from ..services.audit import audit_user
-from ..services.imports import PROVIDER_FILES, REQUIRED_HEADERS
+from ..services.imports import PROVIDER_FILES, REQUIRED_HEADERS, ImportErrorBadFile, prepare_upload
 from ..services.notify import notify
 from .common import csv_response, page, scoped_filter, world_dep
 
@@ -270,12 +270,13 @@ async def import_preview(provider: str = Form(...), file: UploadFile = File(...)
     data = await file.read()
     world = state.get_world(db)
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / Path(file.filename or "upload.csv").name
-        path.write_bytes(data)
         try:
+            path = prepare_upload(Path(tmp), file.filename, data, provider)
             table = read_csv(path, delimiter=SOURCE_PATTERNS[PROVIDER_FILES[provider]][2])
+        except ImportErrorBadFile as exc:
+            raise HTTPException(400, str(exc)) from exc
         except Exception as exc:  # noqa: BLE001
-            raise HTTPException(400, f"the file could not be read as {provider} CSV: {exc}") from exc
+            raise HTTPException(400, f"the file could not be read as {provider} data: {exc}") from exc
     required = REQUIRED_HEADERS[provider]
     missing = [h for h in required if h not in table.headers]
     res: dict[str, Any] = {"provider": provider, "file_name": table.file_name, "bytes": len(data), "rows": len(table),

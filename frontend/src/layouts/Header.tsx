@@ -12,6 +12,8 @@ import { fmtDateTime, initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { findNav, ROLE_INFO } from "./nav";
 import { useShell } from "./AppShell";
+import { ModeSwitch } from "@/features/ui-mode/ModeSwitch";
+import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 
 export function Header({ onMenu, crumb }: { onMenu: () => void; crumb: string | null }) {
   const pathname = usePathname();
@@ -63,8 +65,10 @@ export function Header({ onMenu, crumb }: { onMenu: () => void; crumb: string | 
         <Search />
       </Button>
 
-      <Button variant="subtle" size="md" onClick={() => router.push("/copilot")} className="hidden sm:inline-flex">
-        <Sparkles /> Ask Copilot
+      <ModeSwitch className="hidden sm:grid" labelClassName="hidden xl:inline" />
+
+      <Button variant="subtle" size="md" onClick={() => router.push(assistantHref())} className="hidden sm:inline-flex">
+        <Sparkles /> {ASSISTANT_COPY.askButton}
       </Button>
 
       <Popover onOpenChange={(o) => o && refreshNotifications()}>

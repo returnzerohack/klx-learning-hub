@@ -52,6 +52,9 @@ class Settings:
     anthropic_api_key: str = os.environ.get("ANTHROPIC_API_KEY", "")
     anthropic_model: str = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
     cors_origins: str = os.environ.get("KLX_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+    # Public address of the web app, used for links in WhatsApp replies (e.g. https://hub.example.com).
+    public_url: str = os.environ.get("KLX_PUBLIC_URL", "http://localhost:3000")
+    # WhatsApp channel (Meta WhatsApp Business Cloud API). Read at call time by app.services.whatsapp.
 
 
 settings = Settings()

@@ -9,6 +9,16 @@ export interface ChatMessage {
   at: string;
   response?: ChatResponse;
   error?: string;
+  /** File attached to a question (the file itself is not kept). */
+  attachment?: { name: string; size: number };
+  /** Outcome of each confirmed or dismissed action card, by card index. */
+  actionState?: Record<number, ActionOutcome>;
+}
+
+export interface ActionOutcome {
+  status: "done" | "dismissed" | "failed";
+  message: string;
+  href?: string;
 }
 
 export interface Conversation {
@@ -27,18 +37,31 @@ export interface SavedAnalysis {
   savedAt: string;
 }
 
-export interface CopilotState {
+export interface AssistantState {
   conversations: Conversation[];
   saved: SavedAnalysis[];
 }
 
-export const EMPTY: CopilotState = { conversations: [], saved: [] };
+export const EMPTY: AssistantState = { conversations: [], saved: [] };
 const MAX_CONVERSATIONS = 15;
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
 export function storageKey(email: string, role: string) {
-  return `klx.copilot.${email.toLowerCase()}.${role}`;
+  return `klx.assistant.${email.toLowerCase()}.${role}`;
+}
+
+/** Moves history saved under the former "copilot" key, so renaming loses no conversations. Run before reading. */
+export function migrateLegacyStorage(email: string, role: string) {
+  try {
+    const legacy = `klx.copilot.${email.toLowerCase()}.${role}`;
+    const old = window.localStorage.getItem(legacy);
+    if (old === null) return;
+    if (window.localStorage.getItem(storageKey(email, role)) === null) window.localStorage.setItem(storageKey(email, role), old);
+    window.localStorage.removeItem(legacy);
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 export function titleFrom(text: string) {
@@ -46,7 +69,7 @@ export function titleFrom(text: string) {
   return t.length > 60 ? `${t.slice(0, 57)}…` : t;
 }
 
-export function upsert(state: CopilotState, conv: Conversation): CopilotState {
+export function upsert(state: AssistantState, conv: Conversation): AssistantState {
   const rest = state.conversations.filter((c) => c.id !== conv.id);
   const conversations = [conv, ...rest].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, MAX_CONVERSATIONS);
   const keep = new Set(conversations.map((c) => c.id));

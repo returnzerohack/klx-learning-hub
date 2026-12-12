@@ -18,6 +18,7 @@ import { fmtDate } from "@/lib/format";
 import { qs } from "@/lib/utils";
 import type { Forecast, Highlight, Rates, Trend } from "@/types/api";
 import { ChartCard, InsightPanel, KpiStrip, trendStatus } from "./shared";
+import { SplitRow } from "@/components/ui/split-row";
 
 interface Company {
   rates: Rates;
@@ -123,8 +124,7 @@ export function TrainingDashboard() {
       />
 
       <div className="mt-6 grid gap-6 xl:grid-cols-12">
-        <ChartCard
-          className="xl:col-span-8"
+        <SplitRow id="dashboard.training.insights" label="AI insights" main={<ChartCard
           title="Compliance evolution"
           description={measure === "obligation" ? "Share of obligations compliant, At Risk included" : "Share of employees with no overdue obligation"}
           actions={<Segmented size="sm" label="Measure" value={measure} onChange={setMeasure} options={[{ value: "obligation", label: "Obligations" }, { value: "employee", label: "Employees" }]} />}
@@ -134,9 +134,8 @@ export function TrainingDashboard() {
             <TrendChart referenceDate={t.reference_date} label={measure === "obligation" ? "Obligation compliance" : "Employee compliance"}
               points={t.points.map((p) => ({ date: p.date, projection: p.projection, rate: measure === "obligation" ? p.obligation_rate : p.employee_rate }))} />
           ) : <LoadingBlock rows={8} />}
-        </ChartCard>
-        <InsightPanel className="xl:col-span-4" highlights={ai.data?.highlights} mode={ai.data?.mode} loading={ai.loading} error={ai.error}
-          referenceDate={ai.data?.reference_date} sources={ai.data?.sources} />
+        </ChartCard>} aside={<InsightPanel highlights={ai.data?.highlights} mode={ai.data?.mode} loading={ai.loading} error={ai.error}
+          referenceDate={ai.data?.reference_date} sources={ai.data?.sources} />} />
 
         <ChartCard className="xl:col-span-6" title="Compliance by business unit" description="Obligations compliant, lowest first. Select a unit to filter the page.">
           {allBu.data ? <BarListChart rows={buRows} selected={bu || null} onSelect={(k) => setBu(bu === k ? "" : k)} /> : <LoadingBlock rows={8} />}
@@ -157,8 +156,7 @@ export function TrainingDashboard() {
           ) : <LoadingBlock rows={6} />}
         </ChartCard>
 
-        <ChartCard
-          className="xl:col-span-8"
+        <SplitRow id="dashboard.training.overdue" label="Most overdue trainings" main={<ChartCard
           title="Training completion trends"
           description="Completions of mandatory training obligations per month"
           footer={t && (
@@ -169,8 +167,7 @@ export function TrainingDashboard() {
           )}
         >
           {t ? <MonthlyBars months={t.completions.months} label="Mandatory training completions per month" /> : <LoadingBlock rows={6} />}
-        </ChartCard>
-        <ChartCard className="xl:col-span-4" title="Most overdue mandatory trainings" description="Obligations past their deadline, by course">
+        </ChartCard>} aside={<ChartCard title="Most overdue mandatory trainings" description="Obligations past their deadline, by course">
           {company.data ? (
             <ol className="space-y-2.5">
               {[...company.data.training_level].sort((a, b) => b.non_compliant - a.non_compliant).slice(0, 7).map((c) => (
@@ -185,7 +182,7 @@ export function TrainingDashboard() {
             </ol>
           ) : <LoadingBlock rows={7} />}
           <Link href="/compliance?view=overdue" className="mt-4 inline-block text-xs font-medium text-teal-700 hover:underline">Open the overdue register</Link>
-        </ChartCard>
+        </ChartCard>} />
       </div>
     </>
   );

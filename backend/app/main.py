@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .api import admin, ai, auth, intelligence, people, workflow
+from .api import admin, ai, auth, intelligence, people, whatsapp, workflow
 from .db.session import SessionLocal, create_all
 from .services.state import get_state
 from .settings import settings
@@ -19,7 +19,7 @@ app = FastAPI(title="KLX Learning Hub API", version="1.0.0",
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
-for r in (auth.router, people.router, workflow.router, admin.router, ai.router, intelligence.router):
+for r in (auth.router, people.router, workflow.router, admin.router, ai.router, intelligence.router, whatsapp.router):
     app.include_router(r)
 
 

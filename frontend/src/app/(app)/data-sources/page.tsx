@@ -47,7 +47,7 @@ export default function DataSourcesPage() {
   return (
     <>
       <PageHeader title="Data integration center" description="Supplied extracts, imports and diagnostics. Rows keep their file and row number; importing the same rows again adds nothing; unmatched people stay in diagnostics instead of being guessed."
-        actions={<><Button variant="secondary" onClick={reimport} loading={act.busy}><RefreshCw /> Re-import provider files</Button><Button variant="primary" onClick={() => setWizard(true)}><Upload /> Upload a file</Button></>} />
+        actions={<><Button variant="secondary" onClick={reimport} loading={act.busy}><RefreshCw /> Re-import provider files</Button><Button variant="primary" onClick={() => setWizard(true)}><Upload /> Upload CSV or Excel</Button></>} />
       <ErrorState error={ov.error} onRetry={ov.reload} className="mb-4" />
       {!ov.data ? <LoadingBlock rows={6} /> : (
         <>
@@ -114,6 +114,10 @@ export default function DataSourcesPage() {
   );
 }
 
+const ACCEPTED = /\.(csv|txt|xlsx|xlsm)$/i;
+const ACCEPT_ATTR = ".csv,.txt,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12";
+const fmtBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`);
+
 function UploadWizard({ open, onOpenChange, required, onDone }: { open: boolean; onOpenChange: (o: boolean) => void; required: Record<string, string[]>; onDone: () => void }) {
   const [provider, setProvider] = React.useState("LinkedIn");
   const [file, setFile] = React.useState<File | null>(null);
@@ -125,6 +129,17 @@ function UploadWizard({ open, onOpenChange, required, onDone }: { open: boolean;
   React.useEffect(() => { if (!open) { setFile(null); setPreview(null); setResult(null); setProgress(null); setError(null); } }, [open]);
   React.useEffect(() => { setPreview(null); setResult(null); }, [provider, file]);
   const step = result ? 4 : preview ? 3 : file ? 2 : 1;
+  const [dragging, setDragging] = React.useState(false);
+
+  /** Accepts CSV and Excel files, and guesses the provider from the file name when it can. */
+  const pick = (f: File | null | undefined) => {
+    if (!f) return;
+    if (!ACCEPTED.test(f.name)) { setError(`“${f.name}” is not a CSV or Excel (.xlsx) file.`); return; }
+    setError(null);
+    setFile(f);
+    const guess = Object.keys(required).find((p) => f.name.toLowerCase().includes(p.toLowerCase()));
+    if (guess) setProvider(guess);
+  };
 
   const form = () => { const fd = new FormData(); fd.set("provider", provider); fd.set("file", file!); return fd; };
   const runPreview = async () => {
@@ -152,14 +167,21 @@ function UploadWizard({ open, onOpenChange, required, onDone }: { open: boolean;
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1"><Label>Provider format</Label><SimpleSelect label="Provider format" value={provider} onChange={setProvider} options={Object.keys(required)} className="w-full" /></div>
             <div className="space-y-1">
-              <Label htmlFor="upload-file">CSV file</Label>
-              <label htmlFor="upload-file" className="flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-dashed border-line-strong px-3 text-sm text-ink-2 hover:border-teal-700">
-                <FileUp className="size-4" aria-hidden /><span className="truncate">{file ? file.name : "Choose a .csv file"}</span>
+              <Label htmlFor="upload-file">CSV or Excel file</Label>
+              <label htmlFor="upload-file"
+                onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files?.[0]); }}
+                className={cn("flex min-h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-dashed px-3 py-1.5 text-sm transition-colors hover:border-teal-700",
+                  dragging ? "border-teal-700 bg-teal-50 text-teal-800" : "border-line-strong text-ink-2")}>
+                <FileUp className="size-4 shrink-0" aria-hidden />
+                <span className="min-w-0 flex-1 truncate">{file ? file.name : dragging ? "Drop the file here" : "Choose or drop a .csv or .xlsx file"}</span>
+                {file && <span className="tnum shrink-0 text-2xs text-ink-3">{fmtBytes(file.size)}</span>}
               </label>
-              <input id="upload-file" type="file" accept=".csv" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+              <input id="upload-file" type="file" accept={ACCEPT_ATTR} className="sr-only" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
             </div>
           </div>
-          <MethodNote>Required headers for {provider}: {(required[provider] || []).join(", ")}. Headers must match the supplied files literally (FD 3.1), so there is no column remapping.</MethodNote>
+          <MethodNote>Required headers for {provider}: {(required[provider] || []).join(", ")}. Headers must match the supplied files literally (FD 3.1), so there is no column remapping. Excel workbooks use their first sheet; CSVs saved with “;” or “,” are both accepted.</MethodNote>
           {progress !== null && <Progress value={progress} label="Upload progress" />}
           <ErrorState error={error} />
           {preview && (

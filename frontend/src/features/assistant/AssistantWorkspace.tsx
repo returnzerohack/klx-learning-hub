@@ -5,10 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight, ArrowUp, Bot, Check, ChevronDown, CircleAlert, CircleCheck, Database, History, LoaderCircle, MessageSquarePlus,
-  PanelRight, Pin, PinOff, Search, ShieldCheck, Sparkles, TriangleAlert, Trash2, Workflow,
+  PanelRight, PanelRightClose, Pin, PinOff, Search, ShieldCheck, Sparkles, TriangleAlert, Trash2, Workflow,
 } from "lucide-react";
-import { api } from "@/services/http";
-import { useApi, useLocalStorage } from "@/hooks/use-api";
 import { useShell } from "@/layouts/AppShell";
 import { ROLE_INFO } from "@/layouts/nav";
 import { Button } from "@/components/ui/button";
@@ -18,11 +16,17 @@ import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from "@/compo
 import { Markdown } from "@/components/Markdown";
 import { fmtDate, fmtDateTime, initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { AgentRoster, ChatResponse, TraceStep } from "@/types/api";
+import type { AgentRoster, TraceStep } from "@/types/api";
 import { ResponseBlocks, nextActions, proposedActions } from "./blocks";
-import { EMPTY, groupByDay, storageKey, titleFrom, uid, upsert, type ChatMessage, type Conversation, type CopilotState } from "./store";
+import { groupByDay, titleFrom, type ChatMessage, type AssistantState } from "./store";
+import { useAssistant } from "./AssistantProvider";
+import { ActionCards } from "./ActionCards";
+import { AttachButton, AttachmentChip, useFileDrop } from "./Attach";
+import { useSidePanel } from "@/components/ui/split-row";
+import { useMediaQuery } from "@/hooks/use-api";
+import { ASSISTANT_COPY as T, ASSISTANT_PATH, ATTACH_COPY } from "./copy";
 
-const AGENT_SHORT: Record<string, string> = {
+export const AGENT_SHORT: Record<string, string> = {
   "Supervisor Agent": "Supervisor",
   "Compliance Intelligence Agent": "Compliance",
   "Learning Recommendation Agent": "Learning",
@@ -30,80 +34,51 @@ const AGENT_SHORT: Record<string, string> = {
   "Executive Insights Agent": "Executive",
 };
 
-export function CopilotWorkspace() {
+export function AssistantWorkspace() {
   const router = useRouter();
   const params = useSearchParams();
   const { user, meta } = useShell();
-  const roster = useApi<AgentRoster>("/api/ai/agents");
-  const [state, setState] = useLocalStorage<CopilotState>(storageKey(user.email, user.role), EMPTY);
-  const [activeId, setActiveId] = React.useState<string | null>(null);
+  const chat = useAssistant({ roster: true });
+  const { state, active, activeId, setActiveId, pending, draft, setDraft, send, isSaved, toggleSave, lastAnswer, attachment, setAttachment } = chat;
+  const roster = { data: chat.roster };
   const [selected, setSelected] = React.useState<string | null>(null);
-  const [pending, setPending] = React.useState<string | null>(null);
-  const [draft, setDraft] = React.useState("");
   const [filter, setFilter] = React.useState("");
   const [historyOpen, setHistoryOpen] = React.useState(false);
   const [contextOpen, setContextOpen] = React.useState(false);
+  const contextPanel = useSidePanel("assistant.context");
+  const wide = useMediaQuery("(min-width: 1280px)");
   const endRef = React.useRef<HTMLDivElement | null>(null);
   const autoSent = React.useRef(false);
 
-  const active = state.conversations.find((c) => c.id === activeId) || null;
   const selectedMsg = active?.messages.find((m) => m.id === selected && m.response) || [...(active?.messages || [])].reverse().find((m) => m.response) || null;
 
   React.useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [active?.messages.length, pending]);
 
-  const send = React.useCallback(async (text: string) => {
-    const q = text.trim();
-    if (!q || pending) return;
-    setDraft("");
-    const now = new Date().toISOString();
-    const userMsg: ChatMessage = { id: uid(), role: "user", text: q, at: now };
-    let conv: Conversation = active ? { ...active, messages: [...active.messages, userMsg], updatedAt: now }
-      : { id: uid(), title: titleFrom(q), createdAt: now, updatedAt: now, messages: [userMsg] };
-    setState((s) => upsert(s, conv));
-    setActiveId(conv.id);
-    setPending(q);
-    try {
-      const res = await api<ChatResponse>("/api/ai/chat", { body: { message: q } });
-      const msg: ChatMessage = { id: uid(), role: "assistant", text: res.answer, at: new Date().toISOString(), response: res };
-      conv = { ...conv, messages: [...conv.messages, msg], updatedAt: msg.at };
-      setSelected(msg.id);
-    } catch (e) {
-      const msg: ChatMessage = { id: uid(), role: "assistant", text: "", at: new Date().toISOString(), error: (e as Error).message };
-      conv = { ...conv, messages: [...conv.messages, msg], updatedAt: msg.at };
-    } finally {
-      setState((s) => upsert(s, conv));
-      setPending(null);
-    }
-  }, [active, pending, setState]);
+  // A fresh answer becomes the selected one, as before the state moved to the provider.
+  React.useEffect(() => {
+    if (lastAnswer && !lastAnswer.error) setSelected(lastAnswer.id);
+  }, [lastAnswer]);
 
   React.useEffect(() => {
     const q = params.get("q");
     if (q && !autoSent.current) {
       autoSent.current = true;
       setActiveId(null);
-      router.replace("/copilot");
+      router.replace(ASSISTANT_PATH);
       setTimeout(() => send(q), 0);
     }
   }, [params, router, send]);
 
   const newChat = () => {
-    setActiveId(null);
+    chat.newChat();
     setSelected(null);
     setHistoryOpen(false);
   };
 
-  const isSaved = (m: ChatMessage) => state.saved.some((s) => s.messageId === m.id);
-  const toggleSave = (m: ChatMessage, question: string) => {
-    if (!active) return;
-    setState((s) => isSaved(m)
-      ? { ...s, saved: s.saved.filter((x) => x.messageId !== m.id) }
-      : { ...s, saved: [{ id: uid(), conversationId: active.id, messageId: m.id, title: titleFrom(question), savedAt: new Date().toISOString() }, ...s.saved] });
-  };
-
   const remove = (id: string) => {
-    setState((s) => ({ conversations: s.conversations.filter((c) => c.id !== id), saved: s.saved.filter((x) => x.conversationId !== id) }));
+    chat.remove(id);
     if (activeId === id) newChat();
   };
 
@@ -128,21 +103,27 @@ export function CopilotWorkspace() {
           <div className="min-w-[14rem] flex-1">
             <h1 className="flex items-center gap-2 text-base font-semibold text-ink">
               <span className="grid size-6 place-items-center rounded-md bg-navy text-cyan"><Sparkles className="size-3.5" aria-hidden /></span>
-              Learning Intelligence Copilot
+              {T.title}
             </h1>
-            <p className="text-xs text-ink-2">Your AI-powered learning and compliance assistant. Answers use only data your {ROLE_INFO[user.role].label} session may see.</p>
+            <p className="text-xs text-ink-2">{T.subtitle(ROLE_INFO[user.role].label)}</p>
           </div>
           <AgentStrip roster={roster.data} running={runningAgents} last={pending ? [] : lastAgents} />
-          <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setContextOpen(true)} aria-label="Context and evidence"><PanelRight /></Button>
+          <Tooltip content={wide ? (contextPanel.open ? "Hide context and evidence" : "Show context and evidence") : "Context and evidence"}>
+            <Button variant="ghost" size="icon" onClick={() => (wide ? contextPanel.toggle() : setContextOpen(true))}
+              aria-label={wide ? (contextPanel.open ? "Hide context and evidence" : "Show context and evidence") : "Context and evidence"}
+              aria-expanded={wide ? contextPanel.open : contextOpen} className={cn(wide && contextPanel.open && "bg-subtle")}>
+              {wide && contextPanel.open ? <PanelRightClose /> : <PanelRight />}
+            </Button>
+          </Tooltip>
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6" aria-live="polite">
           <div className="mx-auto max-w-3xl space-y-6">
-            {!active && !pending && <EmptyCopilot roster={roster.data} onPick={send} />}
+            {!active && !pending && <EmptyAssistant roster={roster.data} onPick={send} />}
             {active?.messages.map((m, idx) => {
               const question = active.messages[idx - 1]?.text || "";
               return m.role === "user" ? (
-                <UserBubble key={m.id} text={m.text} name={user.name} />
+                <UserBubble key={m.id} text={m.text} name={user.name} attachment={m.attachment} />
               ) : (
                 <AssistantMessage key={m.id} msg={m} question={question} selected={selectedMsg?.id === m.id} onSelect={() => setSelected(m.id)}
                   saved={isSaved(m)} onSave={() => toggleSave(m, question)} onRetry={() => send(question)} />
@@ -153,10 +134,11 @@ export function CopilotWorkspace() {
           </div>
         </div>
 
-        <Composer value={draft} onChange={setDraft} onSend={() => send(draft)} busy={!!pending} disabled={user.role === "Finance" && false} />
+        <Composer value={draft} onChange={setDraft} onSend={() => send(draft)} busy={!!pending}
+          attachment={attachment} onAttach={setAttachment} />
       </section>
 
-      <aside className="hidden w-80 shrink-0 overflow-y-auto border-l border-line bg-surface xl:block" aria-label="Context and evidence">{context}</aside>
+      {contextPanel.open && <aside className="hidden w-80 shrink-0 overflow-y-auto border-l border-line bg-surface xl:block" aria-label="Context and evidence">{context}</aside>}
 
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent side="left" className="w-72 p-0" aria-describedby={undefined}>
@@ -176,24 +158,24 @@ export function CopilotWorkspace() {
 
 /* ---------------------------------------------------------------- left rail */
 function ConversationRail({ state, activeId, filter, setFilter, onNew, onOpen, onRemove }: {
-  state: CopilotState; activeId: string | null; filter: string; setFilter: (v: string) => void;
+  state: AssistantState; activeId: string | null; filter: string; setFilter: (v: string) => void;
   onNew: () => void; onOpen: (id: string, msgId?: string) => void; onRemove: (id: string) => void;
 }) {
   const convs = state.conversations.filter((c) => !filter || c.title.toLowerCase().includes(filter.toLowerCase()));
   return (
     <>
       <div className="space-y-2 border-b border-line p-3">
-        <Button variant="primary" className="w-full" onClick={onNew}><MessageSquarePlus /> New conversation</Button>
+        <Button variant="primary" className="w-full" onClick={onNew}><MessageSquarePlus /> {T.newConversation}</Button>
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-3" aria-hidden />
-          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Search conversations" aria-label="Search conversations"
+          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={T.searchConversations} aria-label={T.searchConversations}
             className="h-8 w-full rounded-[var(--radius-control)] border border-line bg-canvas pl-8 pr-2 text-xs outline-none focus:border-teal-700" />
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-2">
         {state.saved.length > 0 && (
           <div className="mb-3">
-            <p className="px-2 pb-1 pt-1 text-2xs font-medium text-ink-2">Saved analyses</p>
+            <p className="px-2 pb-1 pt-1 text-2xs font-medium text-ink-2">{T.savedAnalyses}</p>
             <ul>
               {state.saved.map((s) => (
                 <li key={s.id}>
@@ -226,7 +208,7 @@ function ConversationRail({ state, activeId, filter, setFilter, onNew, onOpen, o
             </ul>
           </div>
         ))}
-        {!state.conversations.length && <p className="px-2 py-6 text-center text-2xs text-ink-2">Conversations are kept on this device for your user and role.</p>}
+        {!state.conversations.length && <p className="px-2 py-6 text-center text-2xs text-ink-2">{T.noConversations}</p>}
       </div>
     </>
   );
@@ -258,13 +240,13 @@ function AgentStrip({ roster, running, last }: { roster: AgentRoster | null; run
 }
 
 /* ---------------------------------------------------------------- messages */
-function EmptyCopilot({ roster, onPick }: { roster: AgentRoster | null; onPick: (q: string) => void }) {
+function EmptyAssistant({ roster, onPick }: { roster: AgentRoster | null; onPick: (q: string) => void }) {
   return (
     <div className="pt-6">
       <div className="mx-auto mb-6 grid size-12 place-items-center rounded-[var(--radius-card)] bg-navy text-cyan"><Sparkles className="size-6" aria-hidden /></div>
-      <h2 className="text-center text-xl font-semibold text-ink">What do you want to know?</h2>
+      <h2 className="text-center text-xl font-semibold text-ink">{T.emptyTitle}</h2>
       <p className="mx-auto mt-1 max-w-lg text-center text-sm text-ink-2">
-        A supervisor routes your question to specialist agents. They call scope-bound tools over the same calculations as the dashboards, and every number is checked against the tool results.
+        {T.emptyBody}
       </p>
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
         {(roster?.examples || []).map((q) => (
@@ -276,33 +258,36 @@ function EmptyCopilot({ roster, onPick }: { roster: AgentRoster | null; onPick: 
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-center text-2xs text-ink-2">Each question is answered on its own from the data; earlier messages are not used as context.</p>
+      <p className="mt-6 text-center text-2xs text-ink-2">{T.emptyFootnote}</p>
     </div>
   );
 }
 
-function UserBubble({ text, name }: { text: string; name: string }) {
+export function UserBubble({ text, name, attachment }: { text: string; name: string; attachment?: ChatMessage["attachment"] }) {
   return (
     <div className="flex justify-end gap-3">
-      <div className="max-w-[85%] rounded-[var(--radius-card)] rounded-tr-sm bg-navy px-4 py-2.5 text-sm text-white">{text}</div>
+      <div className="flex max-w-[85%] flex-col items-end gap-1.5">
+        {attachment && <AttachmentChip name={attachment.name} size={attachment.size} className="bg-surface" />}
+        <div className="rounded-[var(--radius-card)] rounded-tr-sm bg-navy px-4 py-2.5 text-sm text-white">{text}</div>
+      </div>
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-subtle text-2xs font-semibold text-ink-2" aria-hidden>{initials(name)}</span>
     </div>
   );
 }
 
-function Running() {
+export function Running() {
   return (
     <div className="flex gap-3" role="status">
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy text-cyan" aria-hidden><Bot className="size-4" /></span>
       <div className="flex-1 rounded-[var(--radius-card)] border border-line bg-surface px-4 py-3">
-        <p className="flex items-center gap-2 text-sm text-ink"><LoaderCircle className="size-4 animate-spin text-teal-700" aria-hidden /> Working on it</p>
-        <p className="mt-1 text-2xs text-ink-2">Guardrail check, supervisor routing and specialist analysis. The real execution steps appear with the answer.</p>
+        <p className="flex items-center gap-2 text-sm text-ink"><LoaderCircle className="size-4 animate-spin text-teal-700" aria-hidden /> {T.working}</p>
+        <p className="mt-1 text-2xs text-ink-2">{T.workingDetail}</p>
       </div>
     </div>
   );
 }
 
-function AssistantMessage({ msg, question, selected, onSelect, saved, onSave, onRetry }: {
+export function AssistantMessage({ msg, question, selected, onSelect, saved, onSave, onRetry }: {
   msg: ChatMessage; question: string; selected: boolean; onSelect: () => void; saved: boolean; onSave: () => void; onRetry: () => void;
 }) {
   const [trace, setTrace] = React.useState(false);
@@ -312,19 +297,21 @@ function AssistantMessage({ msg, question, selected, onSelect, saved, onSave, on
       <div className="flex gap-3">
         <span className="grid size-8 shrink-0 place-items-center rounded-full bg-crit-50 text-crit-700" aria-hidden><CircleAlert className="size-4" /></span>
         <div className="flex-1 rounded-[var(--radius-card)] border border-crit/25 bg-crit-50 px-4 py-3 text-sm">
-          <p className="font-medium text-crit-700">The question could not be answered</p>
+          <p className="font-medium text-crit-700">{T.failedTitle}</p>
           <p className="text-xs text-ink">{msg.error}</p>
-          <Button size="sm" variant="secondary" className="mt-2" onClick={onRetry}>Try again</Button>
+          <Button size="sm" variant="secondary" className="mt-2" onClick={onRetry}>{T.tryAgain}</Button>
         </div>
       </div>
     );
   }
   const verified = res.grounding.every((g) => g.ok) && !res.mode.includes("rejected");
   const llm = res.mode.includes("llm") && !res.mode.includes("rejected");
-  const acts = nextActions(res);
-  const proposed = proposedActions(res);
+  // An action request (assign, approve…) shows its cards only, not the data of the default question.
+  const isAction = res.intents.some((i) => i.startsWith("action:"));
+  const acts = isAction ? [] : nextActions(res);
+  const proposed = isAction ? [] : proposedActions(res);
   return (
-    <article className="flex gap-3" aria-label="Copilot answer">
+    <article className="flex gap-3" aria-label={T.answerLabel}>
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy text-cyan" aria-hidden><Bot className="size-4" /></span>
       <div className={cn("min-w-0 flex-1 rounded-[var(--radius-card)] border bg-surface shadow-[var(--shadow-card)] transition-colors", selected ? "border-teal-100 ring-2 ring-teal-50" : "border-line")} onClick={onSelect}>
         <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-4 py-2">
@@ -338,7 +325,9 @@ function AssistantMessage({ msg, question, selected, onSelect, saved, onSave, on
         </div>
         <div className="px-4 py-3">
           <Markdown text={res.answer} />
-          <ResponseBlocks res={res} />
+          {res.actions && res.actions.length > 0 && <ActionCards msg={msg} actions={res.actions} />}
+          {res.preview && res.preview.rows.length > 0 && <FilePreview preview={res.preview} />}
+          {!isAction && <ResponseBlocks res={res} />}
           {proposed.length > 0 && (
             <div className="mt-3 rounded-[var(--radius-control)] border border-warn/30 bg-warn-50 px-3 py-2">
               <p className="text-2xs font-semibold text-warn-700">Proposed actions (need approval in the Compliance center)</p>
@@ -422,27 +411,37 @@ export function ExecutionTrace({ steps, question, traceId, orchestrator }: { ste
 }
 
 /* ---------------------------------------------------------------- composer */
-function Composer({ value, onChange, onSend, busy }: { value: string; onChange: (v: string) => void; onSend: () => void; busy: boolean; disabled?: boolean }) {
+function Composer({ value, onChange, onSend, busy, attachment, onAttach }: {
+  value: string; onChange: (v: string) => void; onSend: () => void; busy: boolean; attachment: File | null; onAttach: (f: File | null) => void;
+}) {
   const ref = React.useRef<HTMLTextAreaElement | null>(null);
+  const drop = useFileDrop((f) => { onAttach(f); ref.current?.focus(); });
+  const canSend = (!!value.trim() || !!attachment) && !busy;
   React.useEffect(() => {
     if (!ref.current) return;
     ref.current.style.height = "0px";
     ref.current.style.height = `${Math.min(ref.current.scrollHeight, 160)}px`;
   }, [value]);
   return (
-    <div className="border-t border-line bg-surface px-4 py-3 sm:px-6">
-      <form className="mx-auto flex max-w-3xl items-end gap-2 rounded-[var(--radius-card)] border border-line-strong bg-surface p-2 shadow-[var(--shadow-card)] focus-within:border-teal-700 focus-within:ring-2 focus-within:ring-teal-700/20"
-        onSubmit={(e) => { e.preventDefault(); onSend(); }}>
-        <label htmlFor="copilot-input" className="sr-only">Ask about compliance, learning, IFCAM or KPIs</label>
-        <textarea id="copilot-input" ref={ref} rows={1} value={value} onChange={(e) => onChange(e.target.value)} maxLength={2000}
-          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSend(); } }}
-          placeholder="Ask about compliance, deadlines, learning, IFCAM or KPIs"
+    <div className="border-t border-line bg-surface px-4 py-3 sm:px-6" {...drop.props}>
+      <form className={cn("relative mx-auto max-w-3xl rounded-[var(--radius-card)] border border-line-strong bg-surface p-2 shadow-[var(--shadow-card)] focus-within:border-teal-700 focus-within:ring-2 focus-within:ring-teal-700/20",
+        drop.over && "border-teal-700 ring-2 ring-teal-700/30")}
+        onSubmit={(e) => { e.preventDefault(); if (canSend) onSend(); }}>
+        {drop.over && <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[inherit] bg-teal-50/90 text-xs font-medium text-teal-800">{ATTACH_COPY.dropHint}</div>}
+        {attachment && <div className="px-1 pb-1.5"><AttachmentChip name={attachment.name} size={attachment.size} onRemove={() => onAttach(null)} /></div>}
+        <div className="flex items-end gap-1">
+        <AttachButton onFile={(f) => { onAttach(f); ref.current?.focus(); }} disabled={busy} />
+        <label htmlFor="assistant-input" className="sr-only">{T.inputLabel}</label>
+        <textarea id="assistant-input" ref={ref} rows={1} value={value} onChange={(e) => onChange(e.target.value)} maxLength={2000}
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (canSend) onSend(); } }}
+          placeholder={attachment ? ATTACH_COPY.placeholder : T.inputPlaceholder}
           className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-ink outline-none placeholder:text-ink-3" />
-        <Button type="submit" variant="primary" size="icon" disabled={!value.trim() || busy} aria-label="Send question" loading={busy}>
+        <Button type="submit" variant="primary" size="icon" disabled={!canSend} aria-label={T.sendLabel} loading={busy}>
           {!busy && <ArrowUp />}
         </Button>
+        </div>
       </form>
-      <p className="mx-auto mt-1.5 max-w-3xl text-center text-2xs text-ink-3">Enter to send, Shift+Enter for a new line. The copilot proposes actions; people approve them.</p>
+      <p className="mx-auto mt-1.5 max-w-3xl text-center text-2xs text-ink-3">{T.composerHint}</p>
     </div>
   );
 }
@@ -534,6 +533,24 @@ function ContextPanel({ roster, selected, sources, referenceDate }: {
           ))}
         </ul>
       </section>
+    </div>
+  );
+}
+
+/** First rows of an attached file, as read by the server. */
+function FilePreview({ preview }: { preview: { headers: string[]; rows: string[][] } }) {
+  return (
+    <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-line">
+      <table className="w-full text-2xs">
+        <thead className="bg-subtle text-ink-2">
+          <tr>{preview.headers.map((h, i) => <th key={i} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-medium">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {preview.rows.map((r, i) => (
+            <tr key={i} className="border-t border-line">{r.map((c, j) => <td key={j} className="max-w-48 truncate whitespace-nowrap px-2 py-1 text-ink">{c}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

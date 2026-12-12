@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ReturnZero settings</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+  <style>
+    body { height: auto; } main { max-width: 520px; margin: 40px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .row { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; } .row input { margin-top: 3px; }
+    h1 { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main>
+    <h1><img class="mascot" src="mascot.svg" alt="" /> ReturnZero settings</h1>
+    <form id="form" class="card">
+      <label>Hub address
+        <input id="hub" type="url" required placeholder="http://localhost:3000" />
+      </label>
+      <label class="row">
+        <input id="floating" type="checkbox" />
+        <span><strong>Show ReturnZero on web pages</strong><br />
+          <span class="muted">A small mascot in the bottom-left corner of every page opens the companion. Chrome asks for access to all sites; the extension only adds the button and reads nothing from the page.</span></span>
+      </label>
+      <p id="msg" class="muted" role="status"></p>
+      <button class="primary" type="submit">Save</button>
+    </form>
+    <p class="muted">Shortcut: Alt+Shift+K opens the companion. Select text on any page, right-click and choose “Ask ReturnZero” to ask about it.</p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

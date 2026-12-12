@@ -13,6 +13,11 @@ import { findNav, NAV } from "./nav";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
 import { CommandPalette } from "./CommandPalette";
+import { AssistantProvider } from "@/features/assistant/AssistantProvider";
+import { UiModeProvider, useUiMode } from "@/features/ui-mode/UiModeProvider";
+import { MascotLayer } from "@/features/mascot/MascotMode";
+import { MiniCompanion } from "@/features/mascot/MiniCompanion";
+import { useMediaQuery } from "@/hooks/use-api";
 
 interface ShellCtx {
   user: SessionUser;
@@ -22,6 +27,8 @@ interface ShellCtx {
   refreshNotifications: () => void;
   setCrumb: (label: string | null) => void;
   openSearch: () => void;
+  /** Where the minimised companion sits (screen point), so the companion can shrink into it. */
+  miniOrigin: () => { x: number; y: number };
 }
 
 const Ctx = React.createContext<ShellCtx | null>(null);
@@ -51,6 +58,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [crumb, setCrumb] = React.useState<string | null>(null);
   const [unread, setUnread] = React.useState(0);
   const [latest, setLatest] = React.useState<Notification[]>([]);
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const miniLeft = desktop ? (collapsed ? 64 : 256) + 16 : 16;
+  const miniOrigin = React.useCallback(() => ({ x: miniLeft + 30, y: window.innerHeight - 46 }), [miniLeft]);
 
   React.useEffect(() => {
     const s = getSession();
@@ -102,10 +112,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     refreshNotifications,
     setCrumb,
     openSearch: () => setSearchOpen(true),
+    miniOrigin,
   };
 
   return (
     <Ctx.Provider value={ctx}>
+      <UiModeProvider>
+      <AssistantProvider user={user}>
+      <ClassicFrame>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-[var(--shadow-pop)]">
         Skip to content
       </a>
@@ -135,6 +149,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
       <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
+      </ClassicFrame>
+      <MascotLayer />
+      <MiniCompanion left={miniLeft} />
+      </AssistantProvider>
+      </UiModeProvider>
     </Ctx.Provider>
   );
+}
+
+/** The classic layout stays mounted under the mascot layer (keeping its state) but is inert while hidden. */
+function ClassicFrame({ children }: { children: React.ReactNode }) {
+  const { mode, away } = useUiMode();
+  const hidden = mode === "mascot" && !away;
+  return <div inert={hidden} aria-hidden={hidden || undefined}>{children}</div>;
 }

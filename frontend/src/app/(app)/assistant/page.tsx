@@ -1,6 +1,12 @@
-import { redirect } from "next/navigation";
+"use client";
 
-/** Renamed to /copilot in the UI brief v2; kept so existing links keep working. */
-export default function AssistantRedirect() {
-  redirect("/copilot");
+import { Suspense } from "react";
+import { AssistantWorkspace } from "@/features/assistant/AssistantWorkspace";
+
+export default function AssistantPage() {
+  return (
+    <Suspense fallback={null}>
+      <AssistantWorkspace />
+    </Suspense>
+  );
 }

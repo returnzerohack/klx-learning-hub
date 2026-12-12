@@ -20,6 +20,7 @@ import { TrendChart } from "@/components/charts/trend-chart";
 import { daysBetween, fmtDate } from "@/lib/format";
 import type { Forecast, Highlight, Rates, Trend } from "@/types/api";
 import { ChartCard, InsightPanel, KpiStrip, trendStatus } from "./shared";
+import { SplitRow } from "@/components/ui/split-row";
 
 interface Member {
   person_id: string; name: string; bu: string; job_title: string | null; status: string; next_deadline: string | null;
@@ -108,12 +109,11 @@ export function ManagerDashboard() {
       />
 
       <div className="mt-6 grid gap-6 xl:grid-cols-12">
-        <ChartCard className="xl:col-span-8" title="Team deadline horizon" description="Open obligations by deadline week. Above the line: due soon. Below: recently missed."
+        <SplitRow id="dashboard.manager.insights" label="Team insights" main={<ChartCard title="Team deadline horizon" description="Open obligations by deadline week. Above the line: due soon. Below: recently missed."
           footer={<MethodNote>Risk tiers are deterministic: Critical is overdue, High is due within 15 days, Medium is inside the warning window, Low is due later within 90 days.</MethodNote>}>
           {forecast.data ? <DeadlineHorizon buckets={forecast.data.horizon} referenceDate={forecast.data.reference_date} onSelectWeek={() => router.push("/compliance")} /> : <LoadingBlock rows={8} />}
-        </ChartCard>
-        <InsightPanel className="xl:col-span-4" title="Team insights" highlights={ai.data?.highlights} mode={ai.data?.mode} loading={ai.loading} error={ai.error}
-          referenceDate={ai.data?.reference_date} sources={ai.data?.sources} />
+        </ChartCard>} aside={<InsightPanel title="Team insights" highlights={ai.data?.highlights} mode={ai.data?.mode} loading={ai.loading} error={ai.error}
+          referenceDate={ai.data?.reference_date} sources={ai.data?.sources} />} />
       </div>
 
       <Card className="mt-6 overflow-hidden">

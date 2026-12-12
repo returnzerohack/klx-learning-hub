@@ -11,6 +11,7 @@ import { Input, Label, Textarea } from "@/components/ui/input";
 import { Switch } from "@/components/ui/misc";
 import { ErrorState, LoadingBlock, Notice } from "@/components/data/states";
 import { fmtDateTime } from "@/lib/format";
+import { WhatsAppCard } from "@/features/whatsapp/WhatsAppCard";
 
 interface Settings { values: Record<string, unknown>; editable: { key: string; label: string; type: string }[]; can_edit: boolean; updated_by: string | null; updated_at: string | null }
 
@@ -58,6 +59,7 @@ export default function SettingsPage() {
       {!data.can_edit && <Notice className="mb-4">Read only: only a Training session can change parameters.</Notice>}
       {err && <Notice tone="crit" className="mb-4">{err}</Notice>}
       <p className="mb-4 text-xs text-ink-2">Last changed by {data.updated_by || "system"}{data.updated_at ? ` on ${fmtDateTime(data.updated_at + "Z")}` : ""}. Fixed: approval sequence Manager, Training, Finance (paid only); the 28 IFCAM output columns and their order.</p>
+      <WhatsAppCard className="mb-4" />
       <Card>
         <CardHeader><CardTitle>Dates, windows and defaults</CardTitle></CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">

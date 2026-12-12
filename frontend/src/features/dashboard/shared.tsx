@@ -12,6 +12,7 @@ import { Sparkline } from "@/components/charts/trend-chart";
 import { cn } from "@/lib/utils";
 import { fmtDate } from "@/lib/format";
 import type { Highlight } from "@/types/api";
+import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 
 export interface KpiCell {
   label: string;
@@ -124,7 +125,7 @@ export function InsightPanel({ highlights, mode, loading, error, referenceDate, 
                       className="inline-flex items-center gap-0.5 rounded px-1 text-2xs font-medium text-ink-2 hover:text-ink">
                       Evidence <ChevronDown className={cn("size-3 transition-transform", isOpen && "rotate-180")} aria-hidden />
                     </button>
-                    <Button size="sm" variant="ghost" className="h-6 px-2 text-2xs" onClick={() => router.push(`/copilot?q=${encodeURIComponent(h.prompt)}`)}>
+                    <Button size="sm" variant="ghost" className="h-6 px-2 text-2xs" onClick={() => router.push(assistantHref(h.prompt))}>
                       <Search className="!size-3" /> Investigate
                     </Button>
                     {h.href.startsWith("/compliance") && (
@@ -147,7 +148,7 @@ export function InsightPanel({ highlights, mode, loading, error, referenceDate, 
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-2.5 text-2xs text-ink-2">
         <span>{referenceDate ? `As of ${fmtDate(referenceDate)}` : ""}{sources?.length ? `, from ${sources.length} source files` : ""}</span>
-        <Link href="/copilot" className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline">Open Copilot <ArrowRight className="size-3" /></Link>
+        <Link href={assistantHref()} className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline">{ASSISTANT_COPY.openLink} <ArrowRight className="size-3" /></Link>
       </div>
     </Card>
   );

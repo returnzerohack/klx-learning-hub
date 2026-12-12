@@ -16,6 +16,8 @@ import { daysBetween, fmtDate, relDays } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Forecast } from "@/types/api";
 import type { Profile } from "@/features/people/PersonProfile";
+import { assistantHref } from "@/features/assistant/copy";
+import { SplitRow } from "@/components/ui/split-row";
 
 interface Recs {
   manager_recommendations: { course_id: string; title: string | null; provider: string | null; url: string | null; status: string }[];
@@ -41,11 +43,11 @@ export function EmployeeDashboard() {
   return (
     <>
       <PageHeader title={`Hello, ${user.name.split(" ")[0]}`} description={`Your compliance, deadlines and suggested learning. Data as of ${ref ? fmtDate(ref) : "the reference date"}.`}
-        actions={<Button variant="subtle" onClick={() => router.push("/copilot?q=" + encodeURIComponent("Which of my trainings will become non-compliant in the next 30 days?"))}><Sparkles /> What is due next?</Button>} />
+        actions={<Button variant="subtle" onClick={() => router.push(assistantHref("Which of my trainings will become non-compliant in the next 30 days?"))}><Sparkles /> What is due next?</Button>} />
       <ErrorState error={prof.error} onRetry={prof.reload} className="mb-4" />
 
       <div className="grid gap-6 xl:grid-cols-12">
-        <Card className="xl:col-span-7">
+        <SplitRow id="dashboard.employee.outlook" label="Outlook" mainSpan={7} main={<Card>
           <CardContent className="grid gap-6 pt-5 sm:grid-cols-[1.2fr_1fr]">
             {!p ? <LoadingBlock rows={6} /> : (
               <>
@@ -70,8 +72,7 @@ export function EmployeeDashboard() {
               </>
             )}
           </CardContent>
-        </Card>
-        <Card className="xl:col-span-5">
+        </Card>} aside={<Card>
           <CardHeader><CardTitle>Outlook</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             {!fc.data || !est ? <LoadingBlock rows={4} /> : (
@@ -85,9 +86,9 @@ export function EmployeeDashboard() {
               </>
             )}
           </CardContent>
-        </Card>
+        </Card>} />
 
-        <Card className="xl:col-span-7">
+        <SplitRow id="dashboard.employee.recommended" label="Recommended for you" mainSpan={7} main={<Card>
           <CardHeader>
             <CardTitle>Due next</CardTitle>
             <Link href="/my-learning" className="text-xs font-medium text-teal-700 hover:underline">All obligations</Link>
@@ -115,8 +116,7 @@ export function EmployeeDashboard() {
               </ol>
             )}
           </CardContent>
-        </Card>
-        <Card className="xl:col-span-5">
+        </Card>} aside={<Card>
           <CardHeader>
             <CardTitle>Recommended for you</CardTitle>
             <Link href="/catalogue" className="text-xs font-medium text-teal-700 hover:underline">Catalogue</Link>
@@ -146,7 +146,7 @@ export function EmployeeDashboard() {
               </ul>
             )}
           </CardContent>
-        </Card>
+        </Card>} />
       </div>
     </>
   );

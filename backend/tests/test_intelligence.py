@@ -81,7 +81,7 @@ def test_intel_remediation_requires_approval_role(api):
     assert res["executed"] >= 1
 
 
-def test_intel_copilot_provenance_and_routing(api):
+def test_intel_assistant_provenance_and_routing(api):
     a = api.post("Manager", "/api/ai/chat", json={"message": "Explain the compliance decrease in my team over the last month"}).json()
     assert "compliance_trend" in a["facts"]["compliance"]
     assert a["reference_date"] and a["generated_at"] and a["sources"]
@@ -126,3 +126,54 @@ def test_intel_catalogue_and_recommendations(api):
     assert ci["skills"] and ci["mandatory"] and isinstance(ci["my_obligations"], dict)
     assert api.get("Employee", "/api/recommendations/me").json()["status"] == "ok"
     assert api.get("Manager", "/api/recommendations/me").status_code == 403
+
+
+def test_intel_upload_excel_and_delimiters(api):
+    """Excel workbooks and CSVs saved with another delimiter import exactly like the original export."""
+    import os
+    from datetime import datetime
+    from pathlib import Path
+
+    import openpyxl
+
+    from app.engine.sources import locate
+    from app.engine.util import parse_linkedin_ts
+
+    path = locate(Path(os.environ["KLX_DATA_DIR"]), "linkedin")
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.reader(fh))
+    ts_cols = {i for i, h in enumerate(rows[0]) if h.endswith("(PST/PDT)")}
+
+    # .xlsx with real date cells: preview must see every row as already imported (identical parse)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(rows[0])
+    for r in rows[1:]:
+        cells: list = []
+        for i, v in enumerate(r):
+            ts = parse_linkedin_ts(v) if i in ts_cols else None
+            cells.append(ts if isinstance(ts, datetime) else v)
+        ws.append(cells)
+    buf = io.BytesIO()
+    wb.save(buf)
+    xlsx = buf.getvalue()
+    mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    res = api.post("Training", "/api/imports/preview", files={"file": ("linkedin.xlsx", xlsx, mime)}, data={"provider": "LinkedIn"}).json()
+    assert res["ok"] and res["rows"] == len(rows) - 1
+    assert res["would_insert"] == 0 and res["duplicates"] == res["rows"]
+
+    # semicolon CSV (Excel, FR locale) for a comma provider is rewritten, not refused
+    semi = io.StringIO()
+    csv.writer(semi, delimiter=";").writerows(rows)
+    res = api.post("Training", "/api/imports/preview", files={"file": ("li_semicolon.csv", semi.getvalue().encode(), "text/csv")},
+                   data={"provider": "LinkedIn"}).json()
+    assert res["ok"] and res["duplicates"] == res["rows"]
+
+    # an actual import from Excel is idempotent too
+    up = api.post("Training", "/api/imports/upload", files={"file": ("linkedin.xlsx", xlsx, mime)}, data={"provider": "LinkedIn"})
+    assert up.status_code == 200 and up.json()["rows_inserted"] == 0 and up.json()["file_name"] == "linkedin.xlsx.csv"
+
+    # unsupported formats get a clear message
+    for name in ("old.xls", "notes.pdf"):
+        r = api.post("Training", "/api/imports/preview", files={"file": (name, b"x", "application/octet-stream")}, data={"provider": "LinkedIn"})
+        assert r.status_code == 400 and ("xlsx" in r.json()["detail"])

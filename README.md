@@ -96,9 +96,9 @@ backend/app/services/   database workflows: seed/snapshot, imports, workflows, n
 backend/app/api/        FastAPI routers: auth, people/dashboards/kpis, workflow, admin, ai
 backend/app/ai/         LangGraph supervisor + specialists, scope-bound tools, guardrails, LLM adapter
 backend/tests/          AT01-AT17 acceptance suite + report generator
-frontend/src/app/       Next.js App Router routes (dashboard, copilot, compliance, catalogue, ifcam, data-sources, ...)
+frontend/src/app/       Next.js App Router routes (dashboard, assistant, compliance, catalogue, ifcam, data-sources, ...)
 frontend/src/components shadcn-style primitives (Radix), data components (TanStack Table), charts (Recharts + deadline horizon)
-frontend/src/features/  dashboard, copilot, compliance, people
+frontend/src/features/  dashboard, assistant, compliance, people
 frontend/src/layouts/   app shell: sidebar, header, command palette (Cmd/Ctrl+K), role navigation
 frontend/src/services/  API client; hooks/ lib/ types/
 docs/UI_DESIGN_BRIEF.md improved UI brief v2: decisions, design system, IA, grounding rules
@@ -117,14 +117,22 @@ The interface follows `docs/UI_DESIGN_BRIEF.md`. Highlights:
 
 - **Dashboard** per role (executive / team / personal) with recomputed 30-day comparisons, compliance evolution, BU bars, risk distribution and grounded AI highlights.
 - **Predictive compliance center** (`/compliance`): forecast tiles, outlook chart, deadline horizon, deterministic risk tiers kept separate from the statistical on-time estimate, risk register with filters and CSV export, and an approval-gated remediation plan (`/api/compliance/plan/approve`, audited).
-- **Copilot** (`/copilot`): three panes, conversation history and saved analyses on the device, agent roster, typed answer blocks built from tool results, execution trace, evidence panel.
+- **Uploads**: Data sources → *Upload CSV or Excel* takes `.csv` and `.xlsx` files (drag and drop, provider guessed from the file name), shows a dry-run preview, then imports. CSVs saved with `;` or `,` both work.
+- **Side panels**: right-hand panels (AI insights, remediation plan, assistant evidence, ...) have a *Hide* button; the choice is remembered per panel.
+- **Assistant actions**: ask the assistant to assign, approve or reject requests, remind someone or approve the remediation plan. It prepares a card for each action, and nothing runs until you press *Confirm*. The usual role and scope checks apply. Attach a CSV or Excel file (📎 or drag and drop) and the assistant profiles it and matches it with hub data in your scope.
+- **Companion on every screen**: in Companion mode, opening a screen shrinks ReturnZero to the bottom-left corner. Click it to go back, jump to any screen, or ask a question. Typing "open compliance" navigates directly.
+- **WhatsApp**: link a number under Settings → *ReturnZero on WhatsApp* to use the assistant from WhatsApp, with the same role, scope and confirm-before-acting rule. Setup: [docs/WHATSAPP.md](docs/WHATSAPP.md).
+- **Chrome extension**: `extension/` is ReturnZero as a Chrome side panel. See [extension/README.md](extension/README.md).
+- **Deploy**: `.github/workflows/deploy.yml` deploys to a server over SSH on every push to `main`; setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- **Companion mode**: a Classic/Companion switch in the header swaps the layout for the ReturnZero mascot (cursor-reactive, radial shortcuts, chat that docks when a conversation starts). Both modes share one conversation state. Wording lives in `frontend/src/features/assistant/copy.ts`.
+- **Assistant** (`/assistant`; old `/copilot` links redirect here): three panes, conversation history and saved analyses on the device, agent roster, typed answer blocks built from tool results, execution trace, evidence panel.
 - **IFCAM center**, **data integration center** with dry-run import preview, catalogue marketplace, approvals with timeline.
 
 New API endpoints (additive, scope-enforced, covered by `backend/tests/test_intelligence.py`): `/api/compliance/{trend,forecast,risks,risks.csv,plan,plan/approve}`, `/api/data/sources`, `/api/imports/preview`, `/api/recommendations/me`, `/api/catalogue/insights`, `/api/ai/agents`.
 
 ## AI provider (OpenRouter)
 
-The copilot and the executive insights use OpenRouter's OpenAI-compatible API. In `backend/.env`:
+The assistant and the executive insights use OpenRouter's OpenAI-compatible API. In `backend/.env`:
 
 ```
 OPENROUTER_API_KEY=sk-or-...

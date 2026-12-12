@@ -17,6 +17,7 @@ import { EmptyState, ErrorState, LoadingBlock, MethodNote } from "@/components/d
 import { daysBetween, fmtDate, fmtNum, initials, relDays } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Obligation, PersonBrief, RateBlock } from "@/types/api";
+import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 
 export interface Profile {
   person: PersonBrief & { manager_email?: string; entry_date?: string | null; internalization_date?: string | null };
@@ -133,8 +134,8 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
             <Button size="sm" variant="primary" onClick={remind} loading={act.busy}><BellRing /> Send reminder</Button>
           )}
           {user.role !== "Finance" && (
-            <Button size="sm" variant="secondary" onClick={() => router.push(`/copilot?q=${encodeURIComponent(self ? "Am I compliant?" : `Is ${p.name} compliant?`)}`)}>
-              <Sparkles /> Ask Copilot
+            <Button size="sm" variant="secondary" onClick={() => router.push(assistantHref(self ? "Am I compliant?" : `Is ${p.name} compliant?`))}>
+              <Sparkles /> {ASSISTANT_COPY.askButton}
             </Button>
           )}
           <span className="ml-auto text-2xs text-ink-2">Statuses evaluated on {ref ? fmtDate(ref) : "the reference date"}</span>

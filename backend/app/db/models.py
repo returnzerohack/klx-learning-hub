@@ -288,3 +288,34 @@ class IfcamChange(Base):
     before: Mapped[str] = mapped_column(Text, default="")
     after: Mapped[str] = mapped_column(Text, default="")
     trace: Mapped[Any] = mapped_column(JSON, nullable=True)
+
+
+# ---------------------------------------------------------------------------------------- WhatsApp channel
+class WhatsAppLink(Base):
+    """A WhatsApp number linked to one hub session (one role). Messages from it act as that session."""
+    __tablename__ = "whatsapp_links"
+    phone: Mapped[str] = mapped_column(String(32), primary_key=True)  # digits only, as WhatsApp sends it
+    email: Mapped[str] = mapped_column(String(200), index=True)
+    role: Mapped[str] = mapped_column(String(20))
+    name: Mapped[str] = mapped_column(String(200), default="")
+    linked_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    last_message_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # actions the assistant prepared in the last answer, waiting for "confirm"
+    pending: Mapped[list[Any]] = mapped_column(JSON, default=list)
+
+
+class WhatsAppLinkCode(Base):
+    """Short-lived code a signed-in user sends from WhatsApp ("LINK 123456") to link their number."""
+    __tablename__ = "whatsapp_link_codes"
+    code: Mapped[str] = mapped_column(String(12), primary_key=True)
+    email: Mapped[str] = mapped_column(String(200))
+    role: Mapped[str] = mapped_column(String(20))
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class WhatsAppMessageSeen(Base):
+    """Inbound message ids already handled: WhatsApp retries webhooks, a retry must not run an action twice."""
+    __tablename__ = "whatsapp_messages_seen"
+    message_id: Mapped[str] = mapped_column(String(200), primary_key=True)
+    seen_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

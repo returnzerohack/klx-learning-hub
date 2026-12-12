@@ -15,6 +15,7 @@ import { InsightPanel } from "@/features/dashboard/shared";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { qs } from "@/lib/utils";
 import type { Highlight, RateBlock } from "@/types/api";
+import { SplitRow } from "@/components/ui/split-row";
 
 interface Kpis {
   interval: { start: string; end: string; reference_date: string };
@@ -72,14 +73,13 @@ export default function InsightsPage() {
             ))}
           </Card>
           <div className="mt-6 grid gap-6 xl:grid-cols-12">
-            <Card className="xl:col-span-7">
+            <SplitRow id="insights.ai" label="AI insights" mainSpan={7} main={<Card>
               <CardHeader><CardTitle>Obligation rate by business unit</CardTitle></CardHeader>
               <CardContent>
                 <BarListChart rows={d.compliance_by_bu.map((b) => ({ key: b.bu, label: b.bu, rate: b.obligation_rate, sub: `${b.active_employees} people` }))
                   .sort((a, b) => (a.key === "Unknown" ? 1 : b.key === "Unknown" ? -1 : (a.rate.rate ?? -1) - (b.rate.rate ?? -1)))} />
               </CardContent>
-            </Card>
-            <InsightPanel className="xl:col-span-5" highlights={ai.data?.highlights} mode={ai.data?.mode} loading={ai.loading} error={ai.error} referenceDate={ai.data?.reference_date} sources={ai.data?.sources} />
+            </Card>} aside={<InsightPanel highlights={ai.data?.highlights} mode={ai.data?.mode} loading={ai.loading} error={ai.error} referenceDate={ai.data?.reference_date} sources={ai.data?.sources} />} />
             <Card className="overflow-hidden xl:col-span-5">
               <CardHeader><CardTitle>Compliance rate by unit of measure</CardTitle></CardHeader>
               <TableWrap className="mt-3"><Table><THead><TR><TH>Unit</TH><TH className="num">Compliant</TH><TH className="num">Of</TH><TH className="num">Rate</TH></TR></THead>

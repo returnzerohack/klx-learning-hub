@@ -6,8 +6,11 @@ repeated attempts (different rows) are retained with their source row provenance
 """
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 from collections import Counter
+from datetime import date, datetime, time
 from pathlib import Path
 
 from sqlalchemy import select
@@ -34,6 +37,87 @@ REQUIRED_HEADERS = {
 
 class ImportErrorBadFile(ValueError):
     pass
+
+
+# ----------------------------------------------------------------------------- uploads (CSV or Excel)
+EXCEL_SUFFIXES = {".xlsx", ".xlsm"}
+UPLOAD_SUFFIXES = {".csv", ".txt", *EXCEL_SUFFIXES}
+
+
+def _fmt_cell(value, provider: str) -> str:
+    """Excel cells come back typed; write them the way each provider's own CSV export does,
+    so the regular parsers read an uploaded workbook exactly like the original file."""
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "TRUE" if value else "FALSE"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    if isinstance(value, (datetime, date)):
+        dt = value if isinstance(value, datetime) else datetime.combine(value, time())
+        has_time = dt.time() != time()
+        if provider == "IFCAM":  # dd/MM/yyyy[ HH:MM]
+            return dt.strftime("%d/%m/%Y %H:%M" if has_time else "%d/%m/%Y")
+        if provider == "LinkedIn":  # M/D/YY, h:mm AM
+            return f"{dt.month}/{dt.day}/{dt.strftime('%y')}, {dt.hour % 12 or 12}:{dt.strftime('%M')} {'AM' if dt.hour < 12 else 'PM'}"
+        return dt.strftime("%Y-%m-%d %H:%M:%S" if has_time else "%Y-%m-%d")  # Pluralsight, Supplementary: ISO
+    if isinstance(value, time):
+        return value.strftime("%H:%M:%S")
+    return str(value)
+
+
+def prepare_upload(folder: Path, filename: str | None, data: bytes, provider: str) -> Path:
+    """Writes an uploaded CSV or Excel workbook into `folder` as a CSV the importer can read.
+
+    - .xlsx / .xlsm: the first visible sheet is converted, header row first.
+    - .csv: kept as is, unless it was saved with another delimiter (Excel uses ";" or "," depending
+      on the locale); then it is rewritten with the delimiter this provider's importer expects.
+    """
+    if provider not in PROVIDER_FILES:
+        raise ImportErrorBadFile(f"unknown provider {provider}")
+    name = Path(filename or "upload.csv").name
+    suffix = Path(name).suffix.lower()
+    delim = SOURCE_PATTERNS[PROVIDER_FILES[provider]][2]
+    if suffix == ".xls":
+        raise ImportErrorBadFile("Legacy .xls workbooks are not supported. Save the file as .xlsx or .csv and upload it again.")
+    if suffix not in UPLOAD_SUFFIXES:
+        raise ImportErrorBadFile(f"Unsupported file type '{suffix or 'none'}'. Upload a .csv or an Excel .xlsx file.")
+    # Keep the original name (it is recorded on the import batch); an Excel file becomes "<name>.xlsx.csv".
+    out = folder / (name if suffix == ".csv" else f"{name}.csv")
+
+    if suffix in EXCEL_SUFFIXES:
+        import openpyxl
+
+        try:
+            wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+        except Exception as exc:  # noqa: BLE001 - any parse failure is the user's file
+            raise ImportErrorBadFile(f"The workbook could not be opened: {exc}") from exc
+        sheets = [ws for ws in wb.worksheets if getattr(ws, "sheet_state", "visible") == "visible"] or wb.worksheets
+        rows = [[_fmt_cell(v, provider) for v in row] for row in sheets[0].iter_rows(values_only=True)]
+        wb.close()
+        while rows and not any(c.strip() for c in rows[-1]):  # trailing blank rows
+            rows.pop()
+        if rows:
+            width = max((i + 1 for i, h in enumerate(rows[0]) if h.strip()), default=0)  # drop blank trailing columns
+            rows = [r[:width] + [""] * (width - len(r[:width])) for r in rows]
+        buf = io.StringIO(newline="")
+        csv.writer(buf, delimiter=delim, lineterminator="\n").writerows(rows)
+        out.write_text(buf.getvalue(), encoding="utf-8")
+        return out
+
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1252")  # Excel "CSV" on Windows
+    first = text.split("\n", 1)[0]
+    found = max((",", ";", "\t"), key=first.count)
+    if first.count(delim) == 0 and first.count(found) > 0 and found != delim:
+        rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=found))
+        buf = io.StringIO(newline="")
+        csv.writer(buf, delimiter=delim, lineterminator="\n").writerows(rows)
+        text = buf.getvalue()
+    out.write_text(text, encoding="utf-8")
+    return out
 
 
 def import_provider_file(db: Session, provider: str, path: Path, *, actor_email: str | None = None,

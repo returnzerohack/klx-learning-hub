@@ -17,6 +17,8 @@ import { DataTable, type ColumnDef } from "@/components/data/data-table";
 import { EmptyState, ErrorState, LoadingBlock, MethodNote } from "@/components/data/states";
 import { fmtDate, fmtDateTime } from "@/lib/format";
 import { qs } from "@/lib/utils";
+import { assistantHref } from "@/features/assistant/copy";
+import { SplitRow } from "@/components/ui/split-row";
 
 interface Stats { exported_rows: number; added: number; removed: number; modified_rows: number; unchanged_rows: number; quarantined: number; preserved_absent_from_hr: number; manager_fallbacks: number; previous_rows: number; change_report_rows: number; modified_fields: Record<string, number>; exceptions_by_code: Record<string, number> }
 interface Run { id: number; run_at: string; actor: string; reference_date: string; directory_sha256: string; report_sha256: string; stats: Stats; exceptions?: { code: string; external_id: string; email: string; message: string }[]; identical_to_previous_run?: boolean }
@@ -89,6 +91,7 @@ export default function IfcamPage() {
           </Card>
 
           <div className="mt-6 grid gap-6 xl:grid-cols-12">
+            <SplitRow id="ifcam.downloads" label="Downloads" mainSpan={9} main={<div className="grid gap-6 xl:grid-cols-9">
             <Card className="overflow-hidden border-teal-100 xl:col-span-5">
               <div className="flex items-center gap-2 border-b border-teal-100 bg-teal-50/70 px-5 py-3">
                 <span className="grid size-7 place-items-center rounded-md bg-navy text-cyan"><Sparkles className="size-4" aria-hidden /></span>
@@ -98,7 +101,7 @@ export default function IfcamPage() {
               <CardContent className="space-y-2 pt-4">
                 {explanation.map((t) => <p key={t} className="text-sm leading-relaxed">{t}</p>)}
                 <MethodNote>Generated from the reconciliation statistics, not from a language model. Run {run.id} by {run.actor}, {fmtDateTime(run.run_at + "Z")}, {run.identical_to_previous_run === false ? "output differs from the previous run" : "deterministic output"}.</MethodNote>
-                <Button size="sm" variant="subtle" onClick={() => router.push("/copilot?q=" + encodeURIComponent("What changed in the IFCAM directory and what are the exceptions?"))}><Sparkles /> Ask the IFCAM agent</Button>
+                <Button size="sm" variant="subtle" onClick={() => router.push(assistantHref("What changed in the IFCAM directory and what are the exceptions?"))}><Sparkles /> Ask the IFCAM agent</Button>
               </CardContent>
             </Card>
             <Card className="xl:col-span-4">
@@ -120,7 +123,7 @@ export default function IfcamPage() {
                 </ul>
               </CardContent>
             </Card>
-            <Card className="xl:col-span-3">
+            </div>} aside={<Card>
               <CardHeader><CardTitle>Downloads</CardTitle></CardHeader>
               <CardContent className="flex flex-col gap-2">
                 <Button variant="secondary" className="justify-start" onClick={() => act.run(() => download("/api/ifcam/runs/latest/files/directory", `IFCAM_Directory_${stamp}.csv`))}><Download /> Directory CSV (28 columns)</Button>
@@ -128,7 +131,7 @@ export default function IfcamPage() {
                 <Button variant="secondary" className="justify-start" onClick={() => act.run(() => download("/api/ifcam/runs/latest/files/exceptions", `IFCAM_Exceptions_${stamp}.csv`))}><Download /> Exceptions</Button>
                 <p className="break-all text-2xs text-ink-2">Directory SHA-256 {run.directory_sha256.slice(0, 20)}…</p>
               </CardContent>
-            </Card>
+            </Card>} />
           </div>
 
           <Card className="mt-6 overflow-hidden">

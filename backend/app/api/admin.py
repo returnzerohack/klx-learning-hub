@@ -21,7 +21,7 @@ from ..services import state
 from ..services import workflows as wfs
 from ..services.audit import audit_user
 from ..services.ifcam_service import run_sync
-from ..services.imports import PROVIDER_FILES, ImportErrorBadFile, import_all_from_data_dir, import_provider_file
+from ..services.imports import PROVIDER_FILES, ImportErrorBadFile, import_all_from_data_dir, import_provider_file, prepare_upload
 from ..settings import settings
 from .common import csv_response, emails_of, page, world_dep
 
@@ -82,10 +82,9 @@ async def upload(provider: str = Form(...), file: UploadFile = File(...), user: 
         raise HTTPException(400, f"provider must be one of {list(PROVIDER_FILES)}")
     data = await file.read()
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / (Path(file.filename or "upload.csv").name)
-        path.write_bytes(data)
         world = state.get_world(db)
         try:
+            path = prepare_upload(Path(tmp), file.filename, data, provider)
             b = import_provider_file(db, provider, path, actor_email=user.email, actor_role=user.role,
                                      resolver=lambda e: world.pop.resolve(e).status)
         except ImportErrorBadFile as exc:

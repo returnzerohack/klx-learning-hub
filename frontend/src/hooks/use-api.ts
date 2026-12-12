@@ -76,6 +76,7 @@ export function useMediaQuery(query: string): boolean {
 export function useLocalStorage<T>(key: string | null, initial: T) {
   const [value, setValue] = useState<T>(initial);
   const loaded = useRef<string | null>(null);
+  const skipSave = useRef(false);
   useEffect(() => {
     if (!key) return;
     try {
@@ -85,10 +86,17 @@ export function useLocalStorage<T>(key: string | null, initial: T) {
       setValue(initial);
     }
     loaded.current = key;
+    // The save effect below runs in this same commit with the pre-load value; skipping it keeps
+    // that stale value from overwriting what was just read.
+    skipSave.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   useEffect(() => {
     if (!key || loaded.current !== key) return;
+    if (skipSave.current) {
+      skipSave.current = false;
+      return;
+    }
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {

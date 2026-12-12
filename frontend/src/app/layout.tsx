@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/misc";
 
 export const metadata: Metadata = {
   title: { default: "KLX Learning Hub", template: "%s · KLX Learning Hub" },
-  description: "Learning and compliance intelligence for KLX: training, compliance forecasting, IFCAM directory automation and a role-aware AI copilot.",
+  description: "Learning and compliance intelligence for KLX: training, compliance forecasting, IFCAM directory automation and a role-aware AI assistant.",
 };
 
 export const viewport: Viewport = { themeColor: "#173447" };

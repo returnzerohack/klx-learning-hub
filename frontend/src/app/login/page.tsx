@@ -68,7 +68,7 @@ export default function LoginPage() {
           <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">See who must complete what, by when, before a deadline is missed.</h1>
           <p className="mt-4 text-sm leading-relaxed text-white/75">
             IFCAM, LinkedIn Learning, Pluralsight and HR data in one place. Compliance is worked out from fixed rules, the IFCAM
-            directory stays reconciled, and the copilot answers only from data your role may see.
+            directory stays reconciled, and the assistant answers only from data your role may see.
           </p>
         </div>
         <dl className="grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6">
@@ -92,7 +92,7 @@ export default function LoginPage() {
         <div className="mx-auto w-full max-w-2xl">
           <h2 className="text-xl font-semibold text-ink">Sign in with a demo role</h2>
           <p className="mt-1 text-sm text-ink-2">
-            Each session holds exactly one role. Permissions are never combined, and the API enforces them on every request, including the copilot.
+            Each session holds exactly one role. Permissions are never combined, and the API enforces them on every request, including the assistant.
           </p>
           <ErrorState error={error} className="mt-5" />
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">

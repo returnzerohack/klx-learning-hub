@@ -14,8 +14,8 @@ import { ErrorState, LoadingBlock, MethodNote } from "@/components/data/states";
 import type { Role } from "@/types/api";
 
 const CAN: Record<Role, string[]> = {
-  Employee: ["Own profile, obligations and history", "Catalogue, voluntary enrolment and requests", "Register certifications", "Copilot about own data"],
-  Manager: ["Direct reports only (non-reports are denied)", "Assignments, recommendations and reminders", "Manager-stage approvals", "Team dashboards and Copilot"],
+  Employee: ["Own profile, obligations and history", "Catalogue, voluntary enrolment and requests", "Register certifications", "Assistant questions about own data"],
+  Manager: ["Direct reports only (non-reports are denied)", "Assignments, recommendations and reminders", "Manager-stage approvals", "Team dashboards and the assistant"],
   Training: ["Whole company, all business units", "Catalogue, validation, configuration and IFCAM", "Training-stage approvals and approver identities", "Imports, audit and exports"],
   Finance: ["Paid requests at the Finance stage", "No learning history or compliance data", "Own audit events"],
 };
@@ -36,7 +36,7 @@ export default function AccessPage() {
           </Card>
         ))}
       </div>
-      <MethodNote className="mt-3">Enforced by the API on every request, including Copilot tools; hiding a link is never the control.</MethodNote>
+      <MethodNote className="mt-3">Enforced by the API on every request, including the assistant's tools; hiding a link is never the control.</MethodNote>
       <Card className="mt-6">
         <CardHeader><CardTitle>Approver identities</CardTitle><span className="text-2xs text-ink-2">Only Training can change these</span></CardHeader>
         <CardContent>

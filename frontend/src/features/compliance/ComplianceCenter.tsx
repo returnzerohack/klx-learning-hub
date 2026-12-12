@@ -23,6 +23,7 @@ import { fmtDate, relDays } from "@/lib/format";
 import { cn, qs } from "@/lib/utils";
 import type { Forecast, Page, Plan, RiskRow, Trend } from "@/types/api";
 import { PlanDialog } from "./PlanDialog";
+import { SplitRow } from "@/components/ui/split-row";
 
 type View = "upcoming" | "overdue" | "all";
 interface RiskPage extends Page<RiskRow> {
@@ -141,12 +142,12 @@ export function ComplianceCenter() {
       </Card>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-12">
-        <ChartCard className="xl:col-span-8" title="Compliance outlook" description="Obligation compliance: last 6 months recomputed, next 90 days projected"
+        <SplitRow id="compliance.plan" label="Remediation plan" main={<ChartCard title="Compliance outlook" description="Obligation compliance: last 6 months recomputed, next 90 days projected"
           footer={f && <MethodNote>{f.method.history} {f.method.projection} {f.method.estimate}</MethodNote>}>
           {outline.length && f ? <TrendChart points={outline} referenceDate={f.reference_date} label="Obligation compliance outlook" showEstimate height={240} /> : <LoadingBlock rows={8} />}
-        </ChartCard>
+        </ChartCard>} aside={
 
-        <Card className="flex flex-col overflow-hidden border-teal-100 xl:col-span-4">
+        <Card className="flex flex-col overflow-hidden border-teal-100">
           <div className="flex items-center gap-2 border-b border-teal-100 bg-teal-50/70 px-5 py-3">
             <span className="grid size-7 place-items-center rounded-md bg-navy text-cyan"><Sparkles className="size-4" aria-hidden /></span>
             <h2 className="text-[0.9375rem] font-semibold">AI recommended actions</h2>
@@ -177,13 +178,12 @@ export function ComplianceCenter() {
               <Download /> Export
             </Button>
           </div>
-        </Card>
+        </Card>} />
 
-        <ChartCard className="xl:col-span-8" title="Deadline horizon" description="Open obligations by deadline week. Select a week to filter the register."
+        <SplitRow id="compliance.method" label="How risk is assessed" main={<ChartCard title="Deadline horizon" description="Open obligations by deadline week. Select a week to filter the register."
           footer={<MethodNote>Above the line: due and not completed yet. Below: deadlines missed in recent weeks, now overdue. Counts use one scale.</MethodNote>}>
           {f ? <DeadlineHorizon buckets={f.horizon} referenceDate={f.reference_date} onSelectWeek={(b) => { setView(b.week < 0 ? "overdue" : "upcoming"); setWindowDays(b.week >= 0 ? String((b.week + 1) * 7) : ""); }} /> : <LoadingBlock rows={8} />}
-        </ChartCard>
-        <ChartCard className="xl:col-span-4" title="How risk is assessed" description="Two separate layers, never merged">
+        </ChartCard>} aside={<ChartCard title="How risk is assessed" description="Two separate layers, never merged">
           {f ? (
             <div className="space-y-4 text-xs">
               <div>
@@ -208,7 +208,7 @@ export function ComplianceCenter() {
               </div>
             </div>
           ) : <LoadingBlock rows={8} />}
-        </ChartCard>
+        </ChartCard>} />
       </div>
 
       <Card className="mt-6 overflow-hidden">

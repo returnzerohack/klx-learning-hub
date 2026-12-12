@@ -1,0 +1,158 @@
+# Deploys the app to a remote server over SSH, then rebuilds and restarts it with Docker Compose.
+#
+# Runs on every push to main, or by hand from the Actions tab ("Run workflow").
+# One-time server setup and the secrets to create are described in docs/DEPLOYMENT.md.
+#
+# Repository secrets (Settings > Secrets and variables > Actions), ideally on a "production" environment:
+#   SSH_HOST         server address, e.g. 203.0.113.10 or vm.example.com
+#   SSH_USER         login user on the server (must be able to run docker)
+#   SSH_PRIVATE_KEY  private key whose public half is in that user's ~/.ssh/authorized_keys
+#   SSH_PORT         optional, defaults to 22
+#   SSH_KNOWN_HOSTS  recommended: output of `ssh-keyscan -p <port> <host>`; if empty the host key is fetched on the fly
+#   DEPLOY_PATH      folder on the server holding the app, e.g. /opt/klx-learning-hub
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the running one instead of cancelling it mid-way.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Backend compiles
+        working-directory: backend
+        run: |
+          pip install -q -r requirements.txt
+          python -m compileall -q app
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Frontend typechecks
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+
+  deploy:
+    name: Deploy over SSH
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check configuration
+        env:
+          HAS_KEY: ${{ secrets.SSH_PRIVATE_KEY != '' }}
+        run: |
+          missing=""
+          for v in SSH_HOST SSH_USER DEPLOY_PATH; do [ -n "${!v}" ] || missing="$missing $v"; done
+          [ "$HAS_KEY" = "true" ] || missing="$missing SSH_PRIVATE_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing deploy secrets:$missing. See docs/DEPLOYMENT.md."
+            exit 1
+          fi
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::SSH_KNOWN_HOSTS is not set; trusting the host key seen now. Set it to pin the server's key."
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null
+          fi
+          chmod 600 ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host deploy-target
+            HostName $SSH_HOST
+            User $SSH_USER
+            Port $SSH_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            ServerAliveInterval 30
+          EOF
+          ssh deploy-target 'echo "Connected to $(hostname)"'
+
+      - name: Upload the code
+        # Server-owned files are excluded, so they survive every deploy: secrets (.env), participant
+        # data, generated outputs and local runtime state. --delete removes files deleted from git.
+        # Leading "/" anchors a pattern to the repo root (frontend/src/components/data/ must still be sent).
+        run: |
+          ssh deploy-target "mkdir -p '$DEPLOY_PATH'"
+          rsync -az --delete \
+            --exclude '/.git/' \
+            --exclude '/.github/' \
+            --exclude '/.claude/' \
+            --exclude '/.cursor/' \
+            --exclude '.env' \
+            --exclude '*.env' \
+            --exclude '/backend/var/' \
+            --exclude '/data/' \
+            --exclude '/outputs/' \
+            --exclude '/frontend/node_modules/' \
+            --exclude '/frontend/.next/' \
+            --exclude '__pycache__/' \
+            ./ "deploy-target:$DEPLOY_PATH/"
+          echo "$GITHUB_SHA" | ssh deploy-target "cat > '$DEPLOY_PATH/REVISION'"
+
+      - name: Rebuild and restart
+        run: |
+          ssh deploy-target "DEPLOY_PATH='$DEPLOY_PATH' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$DEPLOY_PATH"
+          if docker compose version >/dev/null 2>&1; then dc="docker compose"; else dc="docker-compose"; fi
+          $dc up -d --build --remove-orphans
+          docker image prune -f >/dev/null
+          $dc ps
+          REMOTE
+
+      - name: Health check
+        run: |
+          ssh deploy-target "DEPLOY_PATH='$DEPLOY_PATH' bash -s" <<'REMOTE'
+          set -u
+          for i in $(seq 1 40); do
+            api=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/meta || true)
+            ui=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/login || true)
+            if [ "$api" = "200" ] && [ "$ui" = "200" ]; then echo "API and UI are up (after ${i} tries)."; exit 0; fi
+            sleep 5
+          done
+          echo "::error::Health check failed: API returned ${api}, UI returned ${ui}."
+          cd "$DEPLOY_PATH" 2>/dev/null || true
+          (docker compose logs --tail 80 || docker-compose logs --tail 80) 2>/dev/null || true
+          exit 1
+          REMOTE
+
+      - name: Summary
+        if: success()
+        run: |
+          echo "### Deployed \`${GITHUB_SHA::7}\` to \`$SSH_HOST:$DEPLOY_PATH\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
