@@ -36,7 +36,7 @@ export const ASSISTANT_COPY = {
   newConversation: "New conversation",
   searchConversations: "Search conversations",
   savedAnalyses: "Saved analyses",
-  noConversations: "Your conversations are saved on this device, for your user and role.",
+  noConversations: "No conversations yet.",
   answerLabel: "Assistant answer",
   working: "Working on it…",
   workingDetail: "Checking your question, choosing the right specialists and gathering the data. The detailed steps appear with the answer.",
@@ -102,7 +102,7 @@ export const MASCOT_COPY = {
   },
 
   historyTitle: "Your conversations",
-  historyEmpty: "No conversations yet. They're saved on this device, for your user and role.",
+  historyEmpty: "No conversations yet.",
   questionCount: (n: number) => `${n} question${n === 1 ? "" : "s"}`,
   deleteLabel: (title: string) => `Delete “${title}”`,
   promptsTitle: "Suggested questions",

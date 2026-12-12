@@ -42,7 +42,7 @@ export function EmployeeDashboard() {
 
   return (
     <>
-      <PageHeader title={`Hello, ${user.name.split(" ")[0]}`} description={`Your compliance, deadlines and suggested learning. Data as of ${ref ? fmtDate(ref) : "the reference date"}.`}
+      <PageHeader title={`Hello, ${user.name.split(" ")[0]}`} description={ref ? `Data as of ${fmtDate(ref)}` : undefined}
         actions={<Button variant="subtle" onClick={() => router.push(assistantHref("Which of my trainings will become non-compliant in the next 30 days?"))}><Sparkles /> What is due next?</Button>} />
       <ErrorState error={prof.error} onRetry={prof.reload} className="mb-4" />
 

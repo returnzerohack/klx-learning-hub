@@ -105,7 +105,6 @@ export function AssistantWorkspace() {
               <span className="grid size-6 place-items-center rounded-md bg-navy text-cyan"><Sparkles className="size-3.5" aria-hidden /></span>
               {T.title}
             </h1>
-            <p className="text-xs text-ink-2">{T.subtitle(ROLE_INFO[user.role].label)}</p>
           </div>
           <AgentStrip roster={roster.data} running={runningAgents} last={pending ? [] : lastAgents} />
           <Tooltip content={wide ? (contextPanel.open ? "Hide context and evidence" : "Show context and evidence") : "Context and evidence"}>
@@ -245,9 +244,6 @@ function EmptyAssistant({ roster, onPick }: { roster: AgentRoster | null; onPick
     <div className="pt-6">
       <div className="mx-auto mb-6 grid size-12 place-items-center rounded-[var(--radius-card)] bg-navy text-cyan"><Sparkles className="size-6" aria-hidden /></div>
       <h2 className="text-center text-xl font-semibold text-ink">{T.emptyTitle}</h2>
-      <p className="mx-auto mt-1 max-w-lg text-center text-sm text-ink-2">
-        {T.emptyBody}
-      </p>
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
         {(roster?.examples || []).map((q) => (
           <li key={q}>
@@ -258,7 +254,6 @@ function EmptyAssistant({ roster, onPick }: { roster: AgentRoster | null; onPick
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-center text-2xs text-ink-2">{T.emptyFootnote}</p>
     </div>
   );
 }
@@ -441,7 +436,6 @@ function Composer({ value, onChange, onSend, busy, attachment, onAttach }: {
         </Button>
         </div>
       </form>
-      <p className="mx-auto mt-1.5 max-w-3xl text-center text-2xs text-ink-3">{T.composerHint}</p>
     </div>
   );
 }

@@ -41,7 +41,7 @@ export default function PeoplePage() {
   ];
   return (
     <>
-      <PageHeader title={user.role === "Manager" ? "My team" : "Employees"} description="Active employees on the reference date and their compliance status. Select a row to open the profile." />
+      <PageHeader title={user.role === "Manager" ? "My team" : "Employees"} />
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 px-5 py-4">
           <div className="relative"><Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-3" aria-hidden /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, email or code" className="w-60 pl-8" aria-label="Search employees" /></div>

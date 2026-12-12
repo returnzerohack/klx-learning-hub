@@ -15,7 +15,8 @@ import { useShell } from "./AppShell";
 import { ModeSwitch } from "@/features/ui-mode/ModeSwitch";
 import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
 
-export function Header({ onMenu, crumb }: { onMenu: () => void; crumb: string | null }) {
+/** `menuAlways`: show the navigation button at every width (pages that hide the sidebar). */
+export function Header({ onMenu, crumb, menuAlways }: { onMenu: () => void; crumb: string | null; menuAlways?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, unread, latest, refreshNotifications, openSearch } = useShell();
@@ -29,7 +30,7 @@ export function Header({ onMenu, crumb }: { onMenu: () => void; crumb: string | 
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-surface/95 px-3 backdrop-blur sm:px-5">
-      <Button variant="ghost" size="icon" className="lg:hidden" onClick={onMenu} aria-label="Open navigation">
+      <Button variant="ghost" size="icon" className={menuAlways ? undefined : "lg:hidden"} onClick={onMenu} aria-label="Open navigation">
         <Menu />
       </Button>
 

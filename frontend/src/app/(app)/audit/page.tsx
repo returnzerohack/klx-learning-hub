@@ -42,7 +42,6 @@ function AuditInner() {
   return (
     <>
       <PageHeader title={user.role === "Training" ? "Audit log and exports" : "History and exports"}
-        description="Every import, movement, synchronisation, assignment, decision, notification, reminder, approval and parameter change, with actor, time, source and before and after values. Recalculation never deletes events."
         actions={user.role !== "Finance" && <>{["employees", "obligations", "learning", "paths"].map((k) => <Button key={k} size="sm" variant="secondary" onClick={() => exp(k)} disabled={act.busy}><Download /> {k[0].toUpperCase() + k.slice(1)}</Button>)}</>} />
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 px-5 py-4">

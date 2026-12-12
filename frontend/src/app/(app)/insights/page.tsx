@@ -55,7 +55,6 @@ export default function InsightsPage() {
   return (
     <>
       <PageHeader title={user.role === "Training" ? "Executive insights" : "Team insights"}
-        description="The FD indicator dictionary with the same population, interval and rules as the dashboards. Hours are observed hours only. Provider extracts cover different partial periods, so no trend is inferred from them."
         actions={user.role === "Training" && <>
           <SimpleSelect label="Business unit" value={bu} onChange={setBu} allLabel="All business units" options={lookups.data?.bus || []} />
           <SimpleSelect label="Internal or external" value={category} onChange={setCategory} allLabel="Internal and external" options={[{ value: "KLx_Int", label: "Internal" }, { value: "KLx_Ext", label: "External" }]} />

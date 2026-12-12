@@ -46,7 +46,7 @@ export default function DataSourcesPage() {
 
   return (
     <>
-      <PageHeader title="Data integration center" description="Supplied extracts, imports and diagnostics. Rows keep their file and row number; importing the same rows again adds nothing; unmatched people stay in diagnostics instead of being guessed."
+      <PageHeader title="Data integration center"
         actions={<><Button variant="secondary" onClick={reimport} loading={act.busy}><RefreshCw /> Re-import provider files</Button><Button variant="primary" onClick={() => setWizard(true)}><Upload /> Upload CSV or Excel</Button></>} />
       <ErrorState error={ov.error} onRetry={ov.reload} className="mb-4" />
       {!ov.data ? <LoadingBlock rows={6} /> : (

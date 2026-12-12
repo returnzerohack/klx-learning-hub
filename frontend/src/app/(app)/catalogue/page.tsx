@@ -70,7 +70,7 @@ function CataloguePage() {
 
   return (
     <>
-      <PageHeader title="Training catalogue" description="Courses from IFCAM, LinkedIn Learning and Pluralsight. Links open the provider; content is not hosted here."
+      <PageHeader title="Training catalogue"
         actions={user.role === "Training" && <Button variant="primary" onClick={() => setEditing("new")}><Plus /> New course</Button>} />
 
       {user.role === "Employee" && (

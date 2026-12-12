@@ -32,7 +32,7 @@ export default function PathsPage() {
   ];
   return (
     <>
-      <PageHeader title="Learning paths" description="Progress is completed mandatory modules divided by all mandatory modules. A module counts once whatever the attempts; optional modules never change the denominator; a path without mandatory modules shows N/A." />
+      <PageHeader title="Learning paths" />
       <ErrorState error={defs.error || prog.error} className="mb-4" />
       {!defs.data ? <LoadingBlock rows={4} /> : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

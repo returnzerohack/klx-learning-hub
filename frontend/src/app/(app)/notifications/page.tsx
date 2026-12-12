@@ -26,7 +26,7 @@ export default function NotificationsPage() {
   const read = (id?: number) => act.run(async () => { await api(id ? `/api/notifications/${id}/read` : "/api/notifications/read-all", { method: "POST" }); list.reload(); refreshNotifications(); return true; });
   return (
     <>
-      <PageHeader title="Notifications" description="In-application notifications for this session's role. The first data load created none; each later event notifies once."
+      <PageHeader title="Notifications"
         actions={list.data && list.data.unread > 0 && <Button variant="secondary" onClick={() => read()}><CheckCheck /> Mark all as read</Button>} />
       <ErrorState error={list.error} className="mb-4" />
       {list.loading && !list.data ? <LoadingBlock rows={6} /> : list.data && (list.data.items.length ? (

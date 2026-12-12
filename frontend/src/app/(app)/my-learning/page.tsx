@@ -8,7 +8,7 @@ export default function MyLearningPage() {
   const { user } = useShell();
   return (
     <>
-      <PageHeader title="My learning" description="Your obligations with their evidence, recommendations, certifications, requests, platform access and learning history." />
+      <PageHeader title="My learning" />
       <PersonProfile personId={user.person_id} self />
     </>
   );

@@ -60,7 +60,7 @@ export function TrainingDashboard() {
     <>
       <PageHeader
         title="Learning intelligence overview"
-        description={`Monitor learning performance, compliance and emerging risks. Data as of ${ref ? fmtDate(ref) : "the reference date"}.`}
+        description={ref ? `Data as of ${fmtDate(ref)}` : undefined}
         actions={
           <>
             <SimpleSelect label="Business unit" value={bu} onChange={setBu} allLabel="All business units" options={lookups.data?.bus || []} />

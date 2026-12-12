@@ -27,7 +27,7 @@ export default function AccessPage() {
   const save = () => edit && act.run(async () => { const r = await api("/api/approvers", { method: "PUT", body: { role: edit.role, emails: edit.emails.split(/[\s,;]+/).filter(Boolean) } }); setEdit(null); ap.reload(); return r; }, "Approver identities saved and audited.");
   return (
     <>
-      <PageHeader title="Access and approvers" description="The four FD roles and what each can see, plus the identities that decide at the Training and Finance stages. A session holds one role; permissions never combine." />
+      <PageHeader title="Access and approvers" />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {(Object.keys(CAN) as Role[]).map((r) => (
           <Card key={r} className="p-4">

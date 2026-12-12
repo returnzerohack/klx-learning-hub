@@ -67,7 +67,7 @@ export default function IfcamPage() {
 
   return (
     <>
-      <PageHeader title="IFCAM intelligence center" description="Full directory synchronisation: the 28-column import file and a field-level change report against the supplied previous directory. Repeating a run gives the same result."
+      <PageHeader title="IFCAM intelligence center"
         actions={<>
           <Button variant="secondary" asChild><Link href="/audit?entity_type=ifcam_run"><History /> Audit history</Link></Button>
           <Button variant="primary" onClick={sync} loading={act.busy}><RefreshCw /> Run synchronisation</Button>

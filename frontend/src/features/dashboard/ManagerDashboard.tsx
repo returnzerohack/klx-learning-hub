@@ -71,7 +71,7 @@ export function ManagerDashboard() {
 
   return (
     <>
-      <PageHeader title="Team overview" description={`Your ${team.data ? `${team.data.team_size} ` : ""}direct reports in the current HR hierarchy. Data as of ${ref ? fmtDate(ref) : "the reference date"}.`}
+      <PageHeader title="Team overview" description={team.data && ref ? `${team.data.team_size} direct reports, data as of ${fmtDate(ref)}` : undefined}
         actions={<Button variant="primary" onClick={() => router.push("/compliance?plan=30")}><BellRing /> Review remediation plan</Button>} />
       <ErrorState error={team.error} onRetry={team.reload} className="mb-4" />
       <KpiStrip

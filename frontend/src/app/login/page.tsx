@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { AuthLayout } from "@/features/auth/AuthLayout";
 import { PasswordField } from "@/features/auth/PasswordField";
 import { homeFor, ROLE_COPY } from "@/features/auth/lib";
+import { resetUiForLogin } from "@/features/ui-mode/UiModeProvider";
 import type { AuthConfig, LoginResult, Role, RoleChoice } from "@/types/api";
 
 const ICON: Record<Role, typeof Users> = { Employee: GraduationCap, Manager: Users, Training: Briefcase, Finance: Landmark };
@@ -58,6 +59,7 @@ function Login() {
 
   function done(r: Extract<LoginResult, { user: unknown }>) {
     setSession({ user: r.user });
+    resetUiForLogin();
     router.replace(safeNext(next, homeFor(r.user)));
   }
 

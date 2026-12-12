@@ -54,7 +54,7 @@ export default function SettingsPage() {
   const json = data.editable.filter((e) => e.type === "json");
   return (
     <>
-      <PageHeader title="Rules and parameters" description="Variable rules applied by every calculation. Defaults are initialization fixtures, not corporate policy. Saving recalculates results without deleting audit events, decisions or notifications."
+      <PageHeader title="Rules and parameters"
         actions={data.can_edit && <><Button variant="secondary" onClick={restore} loading={act.busy}><RotateCcw /> Restore defaults</Button><Button variant="primary" onClick={save} loading={act.busy}><Save /> Save changes</Button></>} />
       {!data.can_edit && <Notice className="mb-4">Read only: only a Training session can change parameters.</Notice>}
       {err && <Notice tone="crit" className="mb-4">{err}</Notice>}

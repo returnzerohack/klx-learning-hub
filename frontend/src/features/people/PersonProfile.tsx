@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BellRing, CalendarClock, ExternalLink, Sparkles } from "lucide-react";
+import { BellRing, CalendarClock, ClipboardPlus, ExternalLink, Sparkles } from "lucide-react";
 import { api } from "@/services/http";
 import { useAction, useApi } from "@/hooks/use-api";
 import { useShell } from "@/layouts/AppShell";
@@ -18,6 +18,7 @@ import { daysBetween, fmtDate, fmtNum, initials, relDays } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Obligation, PersonBrief, RateBlock } from "@/types/api";
 import { ASSISTANT_COPY, assistantHref } from "@/features/assistant/copy";
+import { AssignTrainingDialog } from "@/features/assignments/AssignTrainingDialog";
 
 export interface Profile {
   person: PersonBrief & { manager_email?: string; entry_date?: string | null; internalization_date?: string | null };
@@ -40,6 +41,7 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
   const { user, meta, refreshNotifications } = useShell();
   const { data, error, loading, reload } = useApi<Profile>(`/api/people/${personId}`);
   const act = useAction();
+  const [assignOpen, setAssignOpen] = React.useState(false);
   const ref = meta?.reference_date;
 
   if (loading && !data) return <Card><CardContent className="pt-5"><LoadingBlock rows={8} /></CardContent></Card>;
@@ -131,7 +133,10 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-line bg-subtle/50 px-5 py-2.5">
           {user.role === "Manager" && !self && (
-            <Button size="sm" variant="primary" onClick={remind} loading={act.busy}><BellRing /> Send reminder</Button>
+            <>
+              <Button size="sm" variant="primary" onClick={() => setAssignOpen(true)}><ClipboardPlus /> Assign training</Button>
+              <Button size="sm" variant="secondary" onClick={remind} loading={act.busy}><BellRing /> Send reminder</Button>
+            </>
           )}
           {user.role !== "Finance" && (
             <Button size="sm" variant="secondary" onClick={() => router.push(assistantHref(self ? "Am I compliant?" : `Is ${p.name} compliant?`))}>
@@ -294,6 +299,9 @@ export function PersonProfile({ personId, self }: { personId: string; self?: boo
         </TabsContent>
       </Tabs>
 
+      {user.role === "Manager" && !self && (
+        <AssignTrainingDialog open={assignOpen} onOpenChange={setAssignOpen} person={{ person_id: p.person_id, name: p.name }} onAssigned={reload} />
+      )}
     </div>
   );
 }

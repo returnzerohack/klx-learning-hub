@@ -1,9 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { X } from "lucide-react";
 import { api } from "@/services/http";
-import { useAction, useApi, useDebounced } from "@/hooks/use-api";
+import { useAction, useApi } from "@/hooks/use-api";
 import { useShell } from "@/layouts/AppShell";
 import { PageHeader } from "@/layouts/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,33 +14,10 @@ import { SimpleSelect } from "@/components/ui/select";
 import { DataTable, type ColumnDef } from "@/components/data/data-table";
 import { ErrorState, MethodNote } from "@/components/data/states";
 import { fmtDate } from "@/lib/format";
-import type { Course, Page } from "@/types/api";
+import type { Course } from "@/types/api";
+import { CoursePicker } from "@/features/assignments/CoursePicker";
 
 interface Asg { assignment_id: string; name: string; title: string; type: string; status: string; assigned_date: string | null; target_date: string | null; assigned_by_role: string | null; source: string; batch_ref: string | null }
-
-function CoursePicker({ value, onChange }: { value: Course | null; onChange: (c: Course | null) => void }) {
-  const [q, setQ] = React.useState("");
-  const dq = useDebounced(q, 200);
-  const res = useApi<Page<Course>>(dq.length >= 2 ? `/api/catalogue?active=true&limit=8&q=${encodeURIComponent(dq)}` : null);
-  if (value) return (
-    <div className="flex h-9 items-center justify-between gap-2 rounded-[var(--radius-control)] border border-line-strong px-3 text-sm">
-      <span className="truncate">{value.title} <span className="text-ink-2">({value.course_id})</span></span>
-      <button onClick={() => onChange(null)} aria-label="Clear course" className="text-ink-2 hover:text-ink"><X className="size-4" /></button>
-    </div>
-  );
-  return (
-    <div className="relative">
-      <Input id="course" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search active courses" autoComplete="off" />
-      {dq.length >= 2 && !!res.data?.items.length && (
-        <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-[var(--radius-control)] border border-line bg-surface p-1 shadow-[var(--shadow-pop)]" role="listbox">
-          {res.data.items.map((c) => (
-            <li key={c.course_id}><button className="w-full rounded px-2 py-1.5 text-left text-sm hover:bg-subtle" onClick={() => { onChange(c); setQ(""); }}>{c.title} <span className="text-2xs text-ink-2">{c.provider}, {c.course_id}</span></button></li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 export default function AssignmentsPage() {
   const { user, meta, refreshNotifications } = useShell();
@@ -88,9 +64,7 @@ export default function AssignmentsPage() {
 
   return (
     <>
-      <PageHeader title={user.role === "Training" ? "Assignments" : "Assign and recommend"}
-        description={user.role === "Training" ? "Assign a course to employees, business units, teams or roles. A mandatory assignment needs a target date and creates one obligation per person; a recommendation never affects compliance."
-          : "Recommend optional courses to your direct reports, or assign a mandatory course with a target date."} />
+      <PageHeader title={user.role === "Training" ? "Assignments" : "Assign and recommend"} />
       <Card>
         <CardHeader><CardTitle>New assignment</CardTitle></CardHeader>
         <CardContent className="space-y-4">

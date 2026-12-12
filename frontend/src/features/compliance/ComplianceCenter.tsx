@@ -99,7 +99,6 @@ export function ComplianceCenter() {
     <>
       <PageHeader
         title="Predictive compliance center"
-        description="Identify and prevent compliance risks before deadlines are missed."
         meta={f && <><Badge tone="outline">As of {fmtDate(f.reference_date)}</Badge><Badge tone="neutral">{f.scope.company ? "Whole company" : user.role === "Manager" ? `${f.scope.employees} direct reports` : "Your obligations"}</Badge></>}
         actions={
           <>

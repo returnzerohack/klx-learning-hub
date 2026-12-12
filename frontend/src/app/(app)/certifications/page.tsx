@@ -53,7 +53,6 @@ export default function CertificationsPage() {
   return (
     <>
       <PageHeader title={user.role === "Training" ? "Certification validation" : user.role === "Manager" ? "Team certifications" : "Certifications"}
-        description="Only certifications validated by Training and relevant to the role create an obligation: At Risk in the 60 days before expiry (expiry day included), Non-Compliant after it. A renewal counts once Training validates it."
         actions={user.role === "Employee" && <Button variant="primary" onClick={() => setForm({})}><Plus /> Register a certification</Button>} />
       <Card className="overflow-hidden">
         {user.role === "Training" && <div className="px-5 py-4"><Segmented label="Certification filter" value={tab} onChange={setTab} options={[{ value: "pending", label: "Waiting for validation" }, { value: "all", label: "All" }]} /></div>}

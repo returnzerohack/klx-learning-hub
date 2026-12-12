@@ -49,8 +49,6 @@ export default function RequestsPage() {
     <>
       <PageHeader
         title={user.role === "Employee" ? "Training requests" : user.role === "Finance" ? "Paid approvals" : "Approvals"}
-        description={user.role === "Employee" ? "Your requests and where they are. Every request goes to your manager, then Training, then Finance when it costs money."
-          : user.role === "Finance" ? "Paid requests that reached the Finance stage, after the manager and Training approved." : "Decide requests waiting at your stage: Manager, then Training, then Finance for paid requests. A rejection ends the request."}
         actions={user.role === "Employee" && <Button asChild variant="primary"><Link href="/catalogue"><Library /> Request from the catalogue</Link></Button>}
       />
       <Card className="overflow-hidden">

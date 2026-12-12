@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { useAssistant } from "@/features/assistant/AssistantProvider";
 import { AssistantMessage, Running, UserBubble } from "@/features/assistant/AssistantWorkspace";
 import { groupByDay } from "@/features/assistant/store";
-import { ASSISTANT_COPY, MASCOT_COPY as M, MASCOT_NAME } from "@/features/assistant/copy";
+import { MASCOT_COPY as M, MASCOT_NAME } from "@/features/assistant/copy";
 import { ModeSwitch } from "@/features/ui-mode/ModeSwitch";
 import { useUiMode } from "@/features/ui-mode/UiModeProvider";
 import { AmbientBackground } from "./AmbientBackground";
@@ -245,7 +245,6 @@ function MascotMode() {
             <div className="flex h-full flex-col items-center justify-center px-4 pb-16">
               <motion.div className="text-center" initial={{ opacity: 0, y: 8 }} animate={{ opacity: composerOpen ? 0.7 : 1, y: 0 }} transition={SPRING}>
                 <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{greeting}</h1>
-                <p className="mt-1 text-sm text-ink-2">{M.stageHint}</p>
               </motion.div>
 
               <div
@@ -299,9 +298,6 @@ function MascotMode() {
                       <ArrowRight className="size-3.5 shrink-0 text-teal-700" aria-hidden />
                     </motion.button>
                   )}
-                  {!composerOpen && !active && (
-                    <p className="text-2xs text-ink-3">{M.idleHint}</p>
-                  )}
                 </div>
               </div>
             </div>
@@ -348,7 +344,6 @@ function MascotMode() {
                     onAttach={chat.setAttachment}
                     onFocusChange={setFocused}
                   />
-                  <p className="mt-1.5 text-center text-2xs text-ink-3">{ASSISTANT_COPY.composerHint}</p>
                 </div>
               </div>
             </div>

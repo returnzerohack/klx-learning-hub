@@ -28,12 +28,25 @@ export function useUiMode(): UiModeCtx {
   return c;
 }
 
-/** Reads the saved mode synchronously, so a reload in mascot mode does not flash the classic layout. */
+/** Reads the saved mode synchronously, so a reload in mascot mode does not flash the classic layout.
+ *  With nothing saved, the companion (chat) interface is the default. */
 function readMode(): UiMode {
   try {
-    return window.localStorage.getItem(KEY) === "mascot" ? "mascot" : "classic";
+    return window.localStorage.getItem(KEY) === "classic" ? "classic" : "mascot";
   } catch {
-    return "classic";
+    return "mascot";
+  }
+}
+
+/** Called on every successful sign-in: start in the companion (chat) interface with the sidebar collapsed.
+ *  The user can still switch during the session; the next sign-in resets to this default. */
+export function resetUiForLogin() {
+  try {
+    window.localStorage.setItem(KEY, "mascot");
+    window.localStorage.setItem(AWAY_KEY, "0");
+    window.localStorage.setItem("klx.sidebar.collapsed", "true");
+  } catch {
+    /* storage unavailable: the in-memory defaults already match */
   }
 }
 
