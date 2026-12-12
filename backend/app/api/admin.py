@@ -16,6 +16,7 @@ from ..db.models import (AuditEvent, IfcamChange, IfcamRun, ImportBatch, ImportD
 from ..db.session import get_db
 from ..engine.params import EDITABLE_PARAMS
 from ..engine.world import World
+from ..hardening import read_upload
 from ..security import UserSession, current_user, require
 from ..services import state
 from ..services import workflows as wfs
@@ -80,7 +81,7 @@ async def upload(provider: str = Form(...), file: UploadFile = File(...), user: 
                  db: Session = Depends(get_db)):
     if provider not in PROVIDER_FILES:
         raise HTTPException(400, f"provider must be one of {list(PROVIDER_FILES)}")
-    data = await file.read()
+    data = await read_upload(file, allowed=())
     with tempfile.TemporaryDirectory() as tmp:
         world = state.get_world(db)
         try:

@@ -41,6 +41,19 @@ class Settings:
     outputs_dir: Path = Path(os.environ.get("KLX_OUTPUTS_DIR", str(PROJECT_DIR / "outputs")))
     snapshots_dir: Path = Path(os.environ.get("KLX_SNAPSHOTS_DIR", str(BACKEND_DIR / "var" / "snapshots")))
     secret_key: str = os.environ.get("KLX_SECRET_KEY", "dev-only-change-me")
+    # development | production. Production refuses weak secrets, hides the API docs, sends HSTS and secure cookies.
+    env: str = os.environ.get("KLX_ENV", "development").strip().lower()
+    # One-click demo sessions (no password). On by default in development only; never enable it on real data.
+    demo_login: bool = os.environ.get("KLX_DEMO_LOGIN", "").strip().lower() in ("1", "true", "yes") or (
+        os.environ.get("KLX_DEMO_LOGIN", "").strip() == "" and os.environ.get("KLX_ENV", "development").strip().lower() != "production")
+    session_hours: int = int(os.environ.get("KLX_SESSION_HOURS", "12"))  # absolute lifetime of a session
+    session_idle_minutes: int = int(os.environ.get("KLX_SESSION_IDLE_MINUTES", "120"))  # signed out after this much inactivity
+    cookie_secure: bool = os.environ.get("KLX_COOKIE_SECURE", "").strip().lower() in ("1", "true", "yes") or (
+        os.environ.get("KLX_COOKIE_SECURE", "").strip() == "" and os.environ.get("KLX_ENV", "development").strip().lower() == "production")
+    max_upload_mb: int = int(os.environ.get("KLX_MAX_UPLOAD_MB", "10"))
+    # Requests per minute. Login is limited per IP and per account; AI per user.
+    rate_login_per_min: int = int(os.environ.get("KLX_RATE_LOGIN_PER_MIN", "10"))
+    rate_ai_per_min: int = int(os.environ.get("KLX_RATE_AI_PER_MIN", "30"))
     # AI provider. auto = OpenRouter when OPENROUTER_API_KEY is set, else Anthropic when its key is set, else none.
     llm_provider: str = os.environ.get("LLM_PROVIDER", "auto")  # auto | openrouter | anthropic | none
     openrouter_api_key: str = os.environ.get("OPENROUTER_API_KEY", "")

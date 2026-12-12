@@ -24,7 +24,7 @@ router = APIRouter(prefix="/api", tags=["people"])
 
 
 @router.get("/meta")
-def meta(world: World = Depends(world_dep), db: Session = Depends(get_db)):
+def meta(user: UserSession = Depends(current_user), world: World = Depends(world_dep), db: Session = Depends(get_db)):
     from ..ai.llm import llm_status
     from ..services.state import get_state
 
@@ -35,7 +35,7 @@ def meta(world: World = Depends(world_dep), db: Session = Depends(get_db)):
 
 
 @router.get("/lookups")
-def lookups(world: World = Depends(world_dep)):
+def lookups(user: UserSession = Depends(current_user), world: World = Depends(world_dep)):
     bus = sorted({p.primary_bu for p in world.pop.active_persons() if p.bu_supported})
     teams = sorted({str(p.get("Team")) for p in world.pop.active_persons() if p.get("Team")})
     roles = sorted({p.role for p in world.pop.active_persons() if p.role})

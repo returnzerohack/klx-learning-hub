@@ -88,7 +88,10 @@ def prepare_upload(folder: Path, filename: str | None, data: bytes, provider: st
     if suffix in EXCEL_SUFFIXES:
         import openpyxl
 
+        from ..hardening import check_workbook
+
         try:
+            check_workbook(data)
             wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
         except Exception as exc:  # noqa: BLE001 - any parse failure is the user's file
             raise ImportErrorBadFile(f"The workbook could not be opened: {exc}") from exc

@@ -1,6 +1,6 @@
 # Test execution report - KLX Learning Hub
 
-Generated 2026-12-12 03:35:43 UTC by `pytest tests/` (duration 55 s). Each case ran on an isolated copy of the initialized baseline (FD 4.1); baseline outputs were not edited.
+Generated 2026-12-12 03:56:17 UTC by `pytest tests/` (duration 57 s). Each case ran on an isolated copy of the initialized baseline (FD 4.1); baseline outputs were not edited.
 
 **Result: 17 / 17 cases passed.**
 
@@ -63,7 +63,7 @@ Result: **PASS**
       "provider": "IFCAM",
       "file_name": "20261118_Extract_IFCAM - Copia.csv",
       "sha256": "a7c1064946f5a8b0",
-      "started_at": "2026-12-12T03:34:56.231394",
+      "started_at": "2026-12-12T03:55:28.600054",
       "actor": "pedro.almeida.luar.00030@example.invalid",
       "rows_read": 3870,
       "rows_inserted": 0,
@@ -75,7 +75,7 @@ Result: **PASS**
       "provider": "LinkedIn",
       "file_name": "LinkedIn_LearnerDetail_30Sep2026-31Oct2026.csv",
       "sha256": "b518d81487d84ef6",
-      "started_at": "2026-12-12T03:34:56.293023",
+      "started_at": "2026-12-12T03:55:28.661320",
       "actor": "pedro.almeida.luar.00030@example.invalid",
       "rows_read": 603,
       "rows_inserted": 0,
@@ -87,7 +87,7 @@ Result: **PASS**
       "provider": "Pluralsight",
       "file_name": "Pluralsight_CourseSummary_202610.csv",
       "sha256": "d5f65aec92d107b2",
-      "started_at": "2026-12-12T03:34:56.298668",
+      "started_at": "2026-12-12T03:55:28.666915",
       "actor": "pedro.almeida.luar.00030@example.invalid",
       "rows_read": 67,
       "rows_inserted": 0,
@@ -99,7 +99,7 @@ Result: **PASS**
       "provider": "Supplementary",
       "file_name": "Supplementary_Learning_Activity.csv",
       "sha256": "864bce042b9ec911",
-      "started_at": "2026-12-12T03:34:56.300276",
+      "started_at": "2026-12-12T03:55:28.668688",
       "actor": "pedro.almeida.luar.00030@example.invalid",
       "rows_read": 190,
       "rows_inserted": 0,
@@ -335,7 +335,7 @@ Result: **PASS**
 {
   "audit_config_event": {
     "id": 125,
-    "ts": "2026-12-12T03:35:05.714742",
+    "ts": "2026-12-12T03:55:38.126413",
     "actor": "pedro.almeida.luar.00030@example.invalid",
     "actor_role": "Training",
     "action": "config.updated",
@@ -452,7 +452,7 @@ Result: **PASS**
     {
       "course_id": "C00386",
       "title": "AT10 Data Privacy Essentials",
-      "url": "https://learning.example.invalid/test/5063153337672187665"
+      "url": "https://learning.example.invalid/test/6330997106208623213"
     },
     {
       "course_id": "C00105",
@@ -602,9 +602,9 @@ Result: **PASS**
 ```json
 {
   "distribution": {
+    "In Progress": 18,
     "Not Started": 6,
-    "Completed": 6,
-    "In Progress": 18
+    "Completed": 6
   }
 }
 ```

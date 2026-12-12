@@ -5,6 +5,41 @@ export interface SessionUser {
   role: Role;
   person_id: string;
   name: string;
+  /** Every role this person may switch to (from /api/auth/me). */
+  roles?: Role[];
+  /** One-click demo session (development only). */
+  demo?: boolean;
+  has_password?: boolean;
+  expires_at?: string;
+  session_id?: string;
+}
+
+export interface AuthConfig {
+  demo_login: boolean;
+  password_min: number;
+  session_hours: number;
+  idle_minutes: number;
+}
+
+export interface RoleChoice {
+  role: Role;
+  scope: string;
+}
+
+export type LoginResult =
+  | { status: "choose_role"; name: string; roles: RoleChoice[] }
+  | { user: SessionUser; expires_at: string; session_id: string; status?: undefined };
+
+export interface AuthSessionInfo {
+  id: string;
+  role: Role;
+  client: "web" | "api";
+  created_at: string;
+  last_seen_at: string;
+  expires_at: string;
+  ip: string;
+  user_agent: string;
+  current: boolean;
 }
 
 export interface RateBlock {

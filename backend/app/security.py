@@ -6,14 +6,10 @@ Access is enforced on data/actions and on the AI tools, not only on navigation.
 """
 from __future__ import annotations
 
-import base64
-import hashlib
-import hmac
-import json
 from dataclasses import dataclass
 from typing import Iterable
 
-from fastapi import Depends, Header, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -44,33 +40,42 @@ class UserSession:
         return self.email.lower()
 
 
-def _sign(payload: bytes) -> str:
-    return hmac.new(settings.secret_key.encode(), payload, hashlib.sha256).hexdigest()
+COOKIE = "klx_session"
+CSRF_HEADER = "x-klx-csrf"
+SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 
-def issue_token(s: UserSession) -> str:
-    payload = json.dumps({"e": s.email, "r": s.role, "p": s.person_id, "n": s.name}, separators=(",", ":")).encode()
-    return base64.urlsafe_b64encode(payload).decode().rstrip("=") + "." + _sign(payload)
+def _token_from(request: Request) -> tuple[str | None, str]:
+    """(token, transport). Bearer wins (extension, scripts); the web app uses the httpOnly cookie."""
+    auth = request.headers.get("authorization") or ""
+    if auth.lower().startswith("bearer "):
+        return auth.split(" ", 1)[1].strip(), "bearer"
+    return request.cookies.get(COOKIE), "cookie"
 
 
-def parse_token(token: str) -> UserSession:
+def current_user(request: Request, db: Session = Depends(get_db)) -> UserSession:
+    """Resolve the session on every request, then re-check the role against today's HR and approver data,
+    so leaving the company, losing direct reports or approver rights ends access straight away."""
+    from .services import accounts, state  # local: avoids import cycles
+
+    token, transport = _token_from(request)
+    if not token:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not signed in.")
+    row = accounts.resolve_session(db, token)
+    if row is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Your session has expired. Sign in again.")
+    # Cookies are sent by the browser automatically: unsafe requests must also carry a header that
+    # a cross-site page cannot set without a CORS preflight (which our CORS policy refuses).
+    if transport == "cookie" and request.method not in SAFE_METHODS and request.headers.get(CSRF_HEADER) != "1":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Missing CSRF header.")
     try:
-        body, sig = token.rsplit(".", 1)
-        payload = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid session token") from exc
-    if not hmac.compare_digest(_sign(payload), sig):
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid session token")
-    d = json.loads(payload)
-    if d.get("r") not in ROLES:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid role")
-    return UserSession(email=d["e"], role=d["r"], person_id=d["p"], name=d.get("n", ""))
-
-
-def current_user(authorization: str | None = Header(default=None)) -> UserSession:
-    if not authorization or not authorization.lower().startswith("bearer "):
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "missing session (select a demo role)")
-    return parse_token(authorization.split(" ", 1)[1].strip())
+        user = create_session(db, state.get_world(db), row.role, row.email)
+    except HTTPException:
+        accounts.revoke(db, row)
+        db.commit()
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, f"Your {row.role} access is no longer valid. Sign in again.")
+    request.state.auth_session = row
+    return user
 
 
 def require(*roles: str):

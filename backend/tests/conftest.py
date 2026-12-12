@@ -28,6 +28,10 @@ os.environ["DATABASE_URL"] = f"sqlite:///{(TMP / 'baseline.db').as_posix()}"
 os.environ["KLX_OUTPUTS_DIR"] = str(TMP / "outputs")
 os.environ["KLX_SNAPSHOTS_DIR"] = str(TMP / "snapshots")
 os.environ["LLM_PROVIDER"] = os.environ.get("KLX_TEST_LLM", "none")  # deterministic by default
+os.environ["KLX_ENV"] = "development"
+os.environ["KLX_DEMO_LOGIN"] = "1"  # the acceptance cases use one-click role sessions
+os.environ["KLX_RATE_LOGIN_PER_MIN"] = "100000"  # rate limits are tested on their own (test_security.py)
+os.environ["KLX_RATE_AI_PER_MIN"] = "100000"
 sys.path.insert(0, str(BACKEND))
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -63,8 +67,10 @@ def client(baseline):
     dst.close()
     dbs.configure(f"sqlite:///{path.as_posix()}")
     state.invalidate()
+    from app.hardening import limiter
     from app.main import app
 
+    limiter.reset()
     with TestClient(app) as c:
         yield c
     dbs.configure().dispose()
@@ -77,7 +83,7 @@ class Api:
         self.sessions: dict[str, dict] = {}
 
     def login(self, role: str, email: str | None = None) -> dict:
-        r = self.c.post("/api/auth/login", json={"role": role, **({"email": email} if email else {})})
+        r = self.c.post("/api/auth/login", json={"role": role, "client": "api", **({"email": email} if email else {})})
         assert r.status_code == 200, r.text
         d = r.json()
         d["headers"] = {"Authorization": f"Bearer {d['token']}"}

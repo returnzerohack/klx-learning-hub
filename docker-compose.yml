@@ -5,9 +5,11 @@ services:
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_USER: klx
-      POSTGRES_PASSWORD: klx
+      # Set KLX_DB_PASSWORD in the server's .env (next to this file). The default only suits a laptop.
+      POSTGRES_PASSWORD: ${KLX_DB_PASSWORD:-klx}
       POSTGRES_DB: klx
-    ports: ["5432:5432"]
+    # Only reachable from this machine; the backend uses the internal network.
+    ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U klx -d klx"]
@@ -20,11 +22,16 @@ services:
       - path: ./backend/.env
         required: false
     environment:
-      DATABASE_URL: postgresql+psycopg://klx:klx@db:5432/klx
+      DATABASE_URL: postgresql+psycopg://klx:${KLX_DB_PASSWORD:-klx}@db:5432/klx
       KLX_DATA_DIR: /data
       KLX_OUTPUTS_DIR: /outputs
       KLX_SNAPSHOTS_DIR: /outputs/snapshots
       KLX_SECRET_KEY: ${KLX_SECRET_KEY:-change-me}
+      # production = secure cookies, HSTS, no API docs, no demo sign-in, refuses weak secrets.
+      KLX_ENV: ${KLX_ENV:-development}
+      KLX_DEMO_LOGIN: ${KLX_DEMO_LOGIN:-}
+      KLX_PUBLIC_URL: ${KLX_PUBLIC_URL:-http://localhost:3000}
+      KLX_CORS_ORIGINS: ${KLX_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-meta/muse-ember-1.1:free}
       OPENROUTER_PROVIDER_ONLY: ${OPENROUTER_PROVIDER_ONLY:-meta}
@@ -35,7 +42,11 @@ services:
     volumes:
       - "${KLX_DATA_HOST_DIR:-../KLX_Hackathon_2026_V4.0_Participants_Clarificado 2/Participants}:/data:ro"
       - ./outputs:/outputs
-    ports: ["8000:8000"]
+    # The web app proxies /api to the backend over the internal network; 8000 is for local use only.
+    ports: ["127.0.0.1:8000:8000"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
     depends_on:
       db: { condition: service_healthy }
 
@@ -46,6 +57,7 @@ services:
     environment:
       BACKEND_URL: http://backend:8000
     ports: ["3000:3000"]
+    security_opt: ["no-new-privileges:true"]
     depends_on: [backend]
 
 volumes:

@@ -25,6 +25,7 @@ from ..engine.kpis import provider_coverage
 from ..engine.sources import PROVIDER_SOURCES, SOURCE_PATTERNS
 from ..engine.util import clean, csv_text, read_csv, row_fingerprint
 from ..engine.world import World
+from ..hardening import read_upload
 from ..security import UserSession, current_user, learning_scope, require
 from ..services import forecast as fc
 from ..services import state
@@ -267,7 +268,7 @@ async def import_preview(provider: str = Form(...), file: UploadFile = File(...)
     """Parses the file with the import code path and reports what an import would do. Writes nothing."""
     if provider not in PROVIDER_FILES:
         raise HTTPException(400, f"provider must be one of {list(PROVIDER_FILES)}")
-    data = await file.read()
+    data = await read_upload(file, allowed=())
     world = state.get_world(db)
     with tempfile.TemporaryDirectory() as tmp:
         try:

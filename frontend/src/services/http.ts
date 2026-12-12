@@ -2,24 +2,32 @@
 
 import type { SessionUser } from "@/types/api";
 
-const KEY = "klx.session";
+/** The session itself is an httpOnly cookie that page scripts can't read (so XSS can't steal it).
+ *  Only the signed-in person's display profile is cached here, to render the shell instantly. */
+const KEY = "klx.user";
+const LEGACY = "klx.session"; // held a bearer token before; removed on sight
 
-export function getSession(): { token: string; user: SessionUser } | null {
+export interface StoredSession {
+  user: SessionUser;
+}
+
+export function getSession(): StoredSession | null {
   if (typeof window === "undefined") return null;
   try {
+    window.localStorage.removeItem(LEGACY);
     const raw = window.localStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : null;
+    return raw ? { user: JSON.parse(raw) as SessionUser } : null;
   } catch {
     return null;
   }
 }
 
-export function setSession(s: { token: string; user: SessionUser } | null) {
+export function setSession(s: StoredSession | null) {
   try {
-    if (s) window.localStorage.setItem(KEY, JSON.stringify(s));
+    if (s) window.localStorage.setItem(KEY, JSON.stringify(s.user));
     else window.localStorage.removeItem(KEY);
   } catch {
-    /* storage unavailable: the session lives for this page only */
+    /* storage unavailable: the profile is fetched again from /api/auth/me */
   }
 }
 
@@ -40,16 +48,35 @@ function detail(body: unknown, fallback: string): string {
   return fallback;
 }
 
+/** Sent on every call. Cross-site pages can't add custom headers without a CORS preflight, which the
+ *  API refuses, so this header proves the request came from this app (CSRF protection for the cookie). */
 function authHeaders(): Record<string, string> {
-  const s = getSession();
-  return s ? { Authorization: `Bearer ${s.token}` } : {};
+  return { "X-KLX-CSRF": "1" };
 }
 
-function onUnauthorized(status: number) {
-  if (status === 401 && typeof window !== "undefined") {
-    setSession(null);
-    window.location.href = "/login";
-  }
+/** Paths where a 401 is an answer for the form (wrong password), not an expired session. */
+const AUTH_FORMS = ["/api/auth/login", "/api/auth/setup", "/api/auth/password"];
+
+export function loginUrl(reason?: "expired" | "signed-out"): string {
+  const here = typeof window === "undefined" ? "/" : window.location.pathname + window.location.search;
+  const q = new URLSearchParams();
+  if (here && here !== "/" && !here.startsWith("/login")) q.set("next", here);
+  if (reason) q.set("reason", reason);
+  const qs = q.toString();
+  return `/login${qs ? `?${qs}` : ""}`;
+}
+
+function onUnauthorized(status: number, path: string) {
+  if (status !== 401 || typeof window === "undefined" || AUTH_FORMS.some((p) => path.startsWith(p))) return;
+  if (window.location.pathname.startsWith("/login") || window.location.pathname.startsWith("/setup-password")) return;
+  setSession(null);
+  window.location.href = loginUrl("expired");
+}
+
+/** Only same-site paths are accepted as a post-login destination (no open redirect). */
+export function safeNext(next: string | null | undefined, fallback: string): string {
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\") || next.startsWith("/login")) return fallback;
+  return next;
 }
 
 export async function api<T = unknown>(path: string, opts: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {
@@ -60,7 +87,7 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(opts.body);
   }
-  const res = await fetch(path, { method: opts.method || (body ? "POST" : "GET"), headers, body });
+  const res = await fetch(path, { method: opts.method || (body ? "POST" : "GET"), headers, body, credentials: "same-origin" });
   const text = await res.text();
   let parsed: unknown = null;
   try {
@@ -69,7 +96,7 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
     parsed = text;
   }
   if (!res.ok) {
-    onUnauthorized(res.status);
+    onUnauthorized(res.status, path);
     throw new ApiError(res.status, detail(parsed, `${res.status} ${res.statusText}`));
   }
   return parsed as T;
@@ -91,7 +118,7 @@ export function upload<T = unknown>(path: string, form: FormData, onProgress?: (
       }
       if (xhr.status >= 200 && xhr.status < 300) resolve(parsed as T);
       else {
-        onUnauthorized(xhr.status);
+        onUnauthorized(xhr.status, path);
         reject(new ApiError(xhr.status, detail(parsed, `${xhr.status} ${xhr.statusText}`)));
       }
     };
@@ -101,7 +128,7 @@ export function upload<T = unknown>(path: string, form: FormData, onProgress?: (
 }
 
 export async function download(path: string, filename: string) {
-  const res = await fetch(path, { headers: authHeaders() });
+  const res = await fetch(path, { headers: authHeaders(), credentials: "same-origin" });
   if (!res.ok) throw new ApiError(res.status, `Download failed (${res.status})`);
   const blob = await res.blob();
   const url = URL.createObjectURL(blob);

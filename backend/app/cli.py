@@ -7,6 +7,8 @@
   python -m app.cli verify          # recalculate and compare with saved baseline outputs
   python -m app.cli files-only      # compute baseline outputs straight from the files (no database)
   python -m app.cli serve           # run the API on :8000
+  python -m app.cli setup-link EMAIL  # one-time link for a person to set their password (48 h)
+  python -m app.cli set-password EMAIL  # set a password from the terminal (asked twice, not echoed)
 """
 from __future__ import annotations
 
@@ -115,6 +117,63 @@ def cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def _account_target(email: str):
+    from .db.session import SessionLocal
+    from .services import accounts, state
+
+    db = SessionLocal()
+    person, roles = accounts.available_roles(db, state.get_world(db), email)
+    if person is None:
+        db.close()
+        print(f"No active HR person with the email {email}.", file=sys.stderr)
+        return None, None
+    return db, roles
+
+
+def cmd_setup_link(args: argparse.Namespace) -> int:
+    from .services import accounts
+    from .services.audit import audit
+
+    db, roles = _account_target(args.email)
+    if db is None:
+        return 1
+    token, expires = accounts.create_setup_token(db, args.email, "cli")
+    audit(db, actor_email="cli", actor_role="-", action="password.link_created", entity_type="account", entity_id=args.email.lower())
+    db.commit()
+    db.close()
+    print(f"Roles: {', '.join(roles)}. Link valid until {expires:%Y-%m-%d %H:%M} UTC, once:")
+    print(f"{settings.public_url.rstrip('/')}/setup-password?token={token}")
+    return 0
+
+
+def cmd_set_password(args: argparse.Namespace) -> int:
+    import getpass
+
+    from fastapi import HTTPException
+
+    from .services import accounts
+    from .services.audit import audit
+
+    db, roles = _account_target(args.email)
+    if db is None:
+        return 1
+    pw = getpass.getpass("New password: ")
+    if pw != getpass.getpass("Repeat it: "):
+        print("The passwords don't match.", file=sys.stderr)
+        return 1
+    try:
+        accounts.set_password(db, args.email, pw)
+    except HTTPException as exc:
+        print(exc.detail, file=sys.stderr)
+        return 1
+    accounts.revoke_all(db, args.email)
+    audit(db, actor_email="cli", actor_role="-", action="password.set", entity_type="account", entity_id=args.email.lower())
+    db.commit()
+    db.close()
+    print(f"Password set. Roles: {', '.join(roles)}.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="klx")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -134,6 +193,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--host", default="0.0.0.0")
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(fn=cmd_serve)
+    p = sub.add_parser("setup-link")
+    p.add_argument("email")
+    p.set_defaults(fn=cmd_setup_link)
+    p = sub.add_parser("set-password")
+    p.add_argument("email")
+    p.set_defaults(fn=cmd_set_password)
     args = ap.parse_args(argv)
     return args.fn(args)
 

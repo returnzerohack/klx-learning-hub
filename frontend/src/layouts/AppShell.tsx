@@ -3,7 +3,7 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ShieldAlert } from "lucide-react";
-import { api, getSession } from "@/services/http";
+import { api, getSession, setSession } from "@/services/http";
 import { useApi, useLocalStorage } from "@/hooks/use-api";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { EmptyState } from "@/components/data/states";
@@ -21,6 +21,7 @@ import { useMediaQuery } from "@/hooks/use-api";
 
 interface ShellCtx {
   user: SessionUser;
+  setUser: (u: SessionUser) => void;
   meta: Meta | null;
   unread: number;
   latest: Notification[];
@@ -62,10 +63,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const miniLeft = desktop ? (collapsed ? 64 : 256) + 16 : 16;
   const miniOrigin = React.useCallback(() => ({ x: miniLeft + 30, y: window.innerHeight - 46 }), [miniLeft]);
 
+  // Render at once from the cached profile, then confirm with the server: the cookie is the source of truth.
   React.useEffect(() => {
     const s = getSession();
-    if (!s) router.replace("/login");
-    else setUser(s.user);
+    if (s) setUser(s.user);
+    api<SessionUser>("/api/auth/me")
+      .then((me) => {
+        setSession({ user: me });
+        setUser(me);
+      })
+      .catch(() => {
+        if (!s) router.replace("/login");
+      });
   }, [router]);
 
   const meta = useApi<Meta>(user ? "/api/meta" : null);
@@ -106,6 +115,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const ctx: ShellCtx = {
     user,
+    setUser: (u) => {
+      setSession({ user: u });
+      setUser(u);
+    },
     meta: meta.data,
     unread,
     latest,

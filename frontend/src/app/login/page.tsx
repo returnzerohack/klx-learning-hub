@@ -1,139 +1,214 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { ArrowRight, Briefcase, ChevronDown, GraduationCap, Landmark, ShieldCheck, Users } from "lucide-react";
-import { api, setSession } from "@/services/http";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, ArrowRight, Briefcase, ChevronDown, GraduationCap, Landmark, Users } from "lucide-react";
+import { api, ApiError, safeNext, setSession } from "@/services/http";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { ErrorState } from "@/components/data/states";
-import { fmtDate } from "@/lib/format";
+import { Checkbox } from "@/components/ui/misc";
+import { Notice } from "@/components/data/states";
 import { cn } from "@/lib/utils";
-import type { Role, SessionUser } from "@/types/api";
+import { AuthLayout } from "@/features/auth/AuthLayout";
+import { PasswordField } from "@/features/auth/PasswordField";
+import { homeFor, ROLE_COPY } from "@/features/auth/lib";
+import type { AuthConfig, LoginResult, Role, RoleChoice } from "@/types/api";
 
-interface Demo {
-  role: Role;
-  email: string;
-  name: string | null;
-  note: string;
-}
+const ICON: Record<Role, typeof Users> = { Employee: GraduationCap, Manager: Users, Training: Briefcase, Finance: Landmark };
 
-const ROLE_UI: Record<Role, { icon: typeof Users; title: string; sees: string }> = {
-  Employee: { icon: GraduationCap, title: "Employee", sees: "Your obligations, deadlines, learning history, requests and certifications." },
-  Manager: { icon: Users, title: "Manager", sees: "Your direct reports only: risks, deadlines, reminders and approvals at the Manager stage." },
-  Training: { icon: Briefcase, title: "Training", sees: "The whole company: compliance, KPIs, IFCAM reconciliation, catalogue and configuration." },
-  Finance: { icon: Landmark, title: "Finance", sees: "Paid training requests waiting for the Finance stage. No learning history." },
-};
+interface Demo { role: Role; email: string; name: string | null }
 
 export default function LoginPage() {
+  return (
+    <Suspense>
+      <Login />
+    </Suspense>
+  );
+}
+
+function Login() {
   const router = useRouter();
+  const params = useSearchParams();
+  const reason = params.get("reason");
+  const next = params.get("next");
+
+  const [config, setConfig] = useState<AuthConfig | null>(null);
   const [demos, setDemos] = useState<Demo[]>([]);
-  const [meta, setMeta] = useState<{ reference_date: string; active_employees: number } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<Role | null>(null);
-  const [custom, setCustom] = useState<Partial<Record<Role, string>>>({});
-  const [open, setOpen] = useState<Role | null>(null);
+  const [email, setEmail] = useState(params.get("email") ?? "");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
+  const [error, setError] = useState<{ text: string; tone: "crit" | "warn" } | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [choice, setChoice] = useState<{ name: string; roles: RoleChoice[] } | null>(null);
+  const [role, setRole] = useState<Role | null>(null);
+  const [forgot, setForgot] = useState(false);
+  const [demoEmail, setDemoEmail] = useState("");
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    api<Demo[]>("/api/auth/demo-sessions").then(setDemos).catch((e) => setError(e.message));
-    api<{ reference_date: string; active_employees: number }>("/api/meta").then(setMeta).catch(() => null);
+    api<AuthConfig>("/api/auth/config").then((c) => {
+      setConfig(c);
+      if (c.demo_login) api<Demo[]>("/api/auth/demo-sessions").then(setDemos).catch(() => undefined);
+    }).catch(() => setError({ text: "The server can't be reached right now. Try again in a moment.", tone: "warn" }));
   }, []);
 
-  async function start(role: Role) {
-    setBusy(role);
+  useEffect(() => {
+    if (params.get("email")) passwordRef.current?.focus();
+  }, [params]);
+
+  function done(r: Extract<LoginResult, { user: unknown }>) {
+    setSession({ user: r.user });
+    router.replace(safeNext(next, homeFor(r.user)));
+  }
+
+  function fail(e: unknown) {
+    const err = e as ApiError;
+    setError({ text: err.message, tone: err.status === 423 || err.status === 429 ? "warn" : "crit" });
+  }
+
+  async function submit(e?: React.FormEvent, chosen?: Role) {
+    e?.preventDefault();
     setError(null);
+    if (!email.trim() || !password) {
+      setError({ text: !email.trim() ? "Enter your work email." : "Enter your password.", tone: "crit" });
+      return;
+    }
+    setBusy("password");
     try {
-      const r = await api<{ token: string; user: SessionUser }>("/api/auth/login", { body: { role, email: custom[role] || undefined } });
-      setSession(r);
-      router.push(role === "Finance" ? "/requests" : "/dashboard");
-    } catch (e) {
-      setError((e as Error).message);
+      const r = await api<LoginResult>("/api/auth/login", { body: { email: email.trim(), password, remember, ...(chosen ? { role: chosen } : {}) } });
+      if (r.status === "choose_role") {
+        setChoice({ name: r.name, roles: r.roles });
+        setRole(r.roles.find((x) => x.role === "Training")?.role ?? r.roles[0].role);
+      } else done(r);
+    } catch (err) {
+      fail(err);
+      if (chosen) setChoice(null);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function demo(r: Role) {
+    setError(null);
+    setBusy(`demo-${r}`);
+    try {
+      done(await api<Extract<LoginResult, { user: unknown }>>("/api/auth/login", { body: { role: r, ...(demoEmail.trim() ? { email: demoEmail.trim() } : {}) } }));
+    } catch (err) {
+      fail(err);
     } finally {
       setBusy(null);
     }
   }
 
   return (
-    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <section className="relative flex flex-col justify-between overflow-hidden bg-navy px-8 py-10 text-white sm:px-12 lg:py-14">
-        <div className="flex items-center gap-2.5">
-          <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-            <rect width="32" height="32" rx="8" fill="#008A98" />
-            <path d="M9 22V10m0 6 7-6m-4.2 3.6L19 22" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            <circle cx="23" cy="10.5" r="2.6" fill="#16B8C5" stroke="#fff" strokeWidth="1.4" />
-          </svg>
-          <span className="text-sm font-semibold">KLX Learning Hub</span>
-        </div>
-        <div className="my-12 max-w-md">
-          <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">See who must complete what, by when, before a deadline is missed.</h1>
-          <p className="mt-4 text-sm leading-relaxed text-white/75">
-            IFCAM, LinkedIn Learning, Pluralsight and HR data in one place. Compliance is worked out from fixed rules, the IFCAM
-            directory stays reconciled, and the assistant answers only from data your role may see.
-          </p>
-        </div>
-        <dl className="grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6">
-          <div>
-            <dt className="text-2xs text-white/60">Reference date</dt>
-            <dd className="tnum mt-1 text-lg font-semibold">{meta ? fmtDate(meta.reference_date) : "Loading"}</dd>
-          </div>
-          <div>
-            <dt className="text-2xs text-white/60">Active employees</dt>
-            <dd className="tnum mt-1 text-lg font-semibold">{meta ? meta.active_employees.toLocaleString("en-GB") : "Loading"}</dd>
-          </div>
-        </dl>
-        <svg className="pointer-events-none absolute -right-24 -top-24 size-96 opacity-[0.07]" viewBox="0 0 200 200" aria-hidden>
-          <circle cx="100" cy="100" r="98" stroke="#16B8C5" strokeWidth="1" fill="none" />
-          <circle cx="100" cy="100" r="70" stroke="#16B8C5" strokeWidth="1" fill="none" />
-          <circle cx="100" cy="100" r="42" stroke="#16B8C5" strokeWidth="1" fill="none" />
-        </svg>
-      </section>
-
-      <section className="flex items-center px-5 py-10 sm:px-10 lg:px-16">
-        <div className="mx-auto w-full max-w-2xl">
-          <h2 className="text-xl font-semibold text-ink">Sign in with a demo role</h2>
-          <p className="mt-1 text-sm text-ink-2">
-            Each session holds exactly one role. Permissions are never combined, and the API enforces them on every request, including the assistant.
-          </p>
-          <ErrorState error={error} className="mt-5" />
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {(demos.length ? demos : (["Employee", "Manager", "Training", "Finance"] as Role[]).map((r) => ({ role: r, email: "", name: null, note: "" }))).map((d) => {
-              const ui = ROLE_UI[d.role];
-              const Icon = ui.icon;
+    <AuthLayout>
+      {choice ? (
+        <div>
+          <button type="button" onClick={() => { setChoice(null); setPassword(""); }} className="mb-6 inline-flex items-center gap-1 text-xs font-medium text-ink-2 hover:text-ink">
+            <ArrowLeft className="size-3.5" aria-hidden /> Use a different account
+          </button>
+          <h2 className="text-2xl font-semibold text-ink">Welcome back, {choice.name.split(" ")[0]}</h2>
+          <p className="mt-1.5 text-sm text-ink-2">You have more than one role. Choose how you want to work now; you can switch later from your account menu.</p>
+          {error && <Notice tone={error.tone} className="mt-5">{error.text}</Notice>}
+          <div role="radiogroup" aria-label="Role for this session" className="mt-6 space-y-2.5">
+            {choice.roles.map((c) => {
+              const Icon = ICON[c.role];
+              const on = role === c.role;
               return (
-                <li key={d.role} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-surface p-4 shadow-[var(--shadow-card)] transition-colors hover:border-line-strong">
-                  <div className="flex items-start gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-teal-50 text-teal-800">
-                      <Icon className="size-[18px]" aria-hidden />
+                <button key={c.role} type="button" role="radio" aria-checked={on} onClick={() => setRole(c.role)}
+                  onDoubleClick={() => submit(undefined, c.role)}
+                  className={cn("flex w-full items-start gap-3 rounded-[var(--radius-card)] border bg-surface p-4 text-left transition-colors",
+                    on ? "border-teal-700 ring-2 ring-teal-700/20" : "border-line hover:border-line-strong")}>
+                  <span className={cn("grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)]", on ? "bg-teal-700 text-white" : "bg-teal-50 text-teal-800")}>
+                    <Icon className="size-[18px]" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-ink">{ROLE_COPY[c.role].title}</span>
+                      <span className="text-2xs text-ink-2">{c.scope}</span>
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-ink">{ui.title}</p>
-                      <p className="truncate text-xs text-ink-2">{d.name ? `as ${d.name}` : "Loading identity"}</p>
-                    </div>
-                  </div>
-                  <p className="mt-3 flex-1 text-xs leading-relaxed text-ink-2">{ui.sees}</p>
-                  <button type="button" onClick={() => setOpen(open === d.role ? null : d.role)}
-                    className="mt-3 inline-flex w-fit items-center gap-1 text-2xs font-medium text-ink-2 hover:text-ink" aria-expanded={open === d.role}>
-                    Use another identity <ChevronDown className={cn("size-3 transition-transform", open === d.role && "rotate-180")} aria-hidden />
-                  </button>
-                  {open === d.role && (
-                    <div className="mt-2 space-y-1">
-                      <Label htmlFor={`email-${d.role}`} className="sr-only">Email for the {d.role} session</Label>
-                      <Input id={`email-${d.role}`} placeholder={d.email} value={custom[d.role] || ""} onChange={(e) => setCustom({ ...custom, [d.role]: e.target.value })} className="h-8 text-xs" />
-                    </div>
-                  )}
-                  <Button variant={d.role === "Training" ? "primary" : "secondary"} className="mt-3 w-full justify-between" onClick={() => start(d.role)} loading={busy === d.role} disabled={!!busy && busy !== d.role}>
-                    Continue as {ui.title} <ArrowRight aria-hidden />
-                  </Button>
-                </li>
+                    <span className="mt-1 block text-xs leading-relaxed text-ink-2">{ROLE_COPY[c.role].sees}</span>
+                  </span>
+                </button>
               );
             })}
-          </ul>
-          <p className="mt-6 flex items-start gap-2 text-2xs leading-relaxed text-ink-2">
-            <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-teal-700" aria-hidden />
-            The data set is pseudonymized hackathon data. Emails end in example.invalid and course links are fictional navigation fixtures.
-          </p>
+          </div>
+          <Button variant="primary" size="lg" className="mt-6 w-full" onClick={() => role && submit(undefined, role)} loading={busy === "password"} disabled={!role}>
+            Continue as {role ? ROLE_COPY[role].title : "…"} <ArrowRight aria-hidden />
+          </Button>
         </div>
-      </section>
-    </main>
+      ) : (
+        <div>
+          <h2 className="text-2xl font-semibold text-ink">Sign in</h2>
+          <p className="mt-1.5 text-sm text-ink-2">Use your work email and password.</p>
+
+          {reason === "expired" && !error && <Notice className="mt-5">Your session ended. Sign in again to pick up where you left off.</Notice>}
+          {reason === "signed-out" && !error && <Notice tone="ok" className="mt-5">You&apos;re signed out. Data kept in this browser for your account was removed.</Notice>}
+          {error && <div role="alert"><Notice tone={error.tone} className="mt-5">{error.text}</Notice></div>}
+
+          <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+            <div className="space-y-1.5">
+              <Label htmlFor="email">Work email</Label>
+              <Input id="email" type="email" inputMode="email" autoComplete="username" autoFocus={!params.get("email")} className="h-10"
+                value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" aria-invalid={error?.tone === "crit" && !email.trim()} />
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password">Password</Label>
+                <button type="button" onClick={() => setForgot((f) => !f)} aria-expanded={forgot} className="text-2xs font-medium text-teal-700 hover:underline">
+                  Forgot password?
+                </button>
+              </div>
+              <PasswordField id="password" ref={passwordRef} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+              {forgot && (
+                <p className="rounded-[var(--radius-control)] bg-subtle px-3 py-2 text-2xs leading-relaxed text-ink-2">
+                  Ask a Training administrator for a reset link (Access and approvers → Sign-in accounts). The link works once, for 48 hours.
+                  For safety, too many wrong attempts pause sign-in for 15 minutes.
+                </p>
+              )}
+            </div>
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-ink-2">
+              <Checkbox checked={remember} onCheckedChange={(v) => setRemember(v === true)} aria-label="Keep me signed in for 7 days" />
+              Keep me signed in for 7 days <span className="text-ink-3">(only on your own device)</span>
+            </label>
+            <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy === "password"} disabled={!!busy && busy !== "password"}>
+              Sign in
+            </Button>
+          </form>
+
+          {config?.demo_login && (
+            <div className="mt-8">
+              <div className="flex items-center gap-3 text-2xs font-medium uppercase tracking-wide text-ink-3">
+                <span className="h-px flex-1 bg-line" /> or explore with demo data <span className="h-px flex-1 bg-line" />
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {(["Employee", "Manager", "Training", "Finance"] as Role[]).map((r) => {
+                  const Icon = ICON[r];
+                  const d = demos.find((x) => x.role === r);
+                  return (
+                    <Button key={r} variant="secondary" className="h-auto justify-start gap-2.5 px-3 py-2.5 text-left" onClick={() => demo(r)}
+                      loading={busy === `demo-${r}`} disabled={!!busy && busy !== `demo-${r}`}>
+                      <Icon className="size-4 text-teal-700" aria-hidden />
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold text-ink">{r}</span>
+                        <span className="block truncate text-2xs font-normal text-ink-2">{d?.name ?? "Demo identity"}</span>
+                      </span>
+                    </Button>
+                  );
+                })}
+              </div>
+              <details className="group mt-3">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-2xs font-medium text-ink-2 hover:text-ink">
+                  Demo as someone else <ChevronDown className="size-3 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <Label htmlFor="demo-email" className="sr-only">Email for the demo session</Label>
+                <Input id="demo-email" className="mt-2 h-8 text-xs" placeholder="someone@example.invalid, then pick a role" value={demoEmail} onChange={(e) => setDemoEmail(e.target.value)} />
+              </details>
+              <p className="mt-3 text-2xs text-ink-3">Demo sign-in is for development only and is turned off in production.</p>
+            </div>
+          )}
+        </div>
+      )}
+    </AuthLayout>
   );
 }

@@ -17,6 +17,8 @@ from ..ai.llm import llm_status
 from ..ai.tools import Toolbox
 from ..db.session import get_db
 from ..engine.world import World
+from ..hardening import limit, read_upload
+from ..settings import settings
 from ..security import UserSession, current_user, require
 from ..services.audit import audit_user
 from .common import world_dep
@@ -25,11 +27,11 @@ router = APIRouter(prefix="/api/ai", tags=["ai"])
 
 
 class ChatIn(BaseModel):
-    message: str
+    message: str = Field(max_length=4000)
 
 
 @router.get("/status")
-def status():
+def status(user: UserSession = Depends(current_user)):
     return llm_status()
 
 
@@ -44,6 +46,7 @@ def agents(user: UserSession = Depends(current_user)):
 def chat(body: ChatIn, user: UserSession = Depends(current_user), world: World = Depends(world_dep), db: Session = Depends(get_db)):
     if not body.message.strip():
         raise HTTPException(400, "empty message")
+    limit(f"ai:{user.key}", settings.rate_ai_per_min)
     res = ask(world, user, body.message)
     # Assign / approve / remind requests get action cards: nothing changes until the user confirms one.
     prop = ai_actions.propose(db, world, user, body.message)
@@ -80,8 +83,9 @@ def execute_action(body: ActionIn, user: UserSession = Depends(current_user), db
 async def analyze_file(file: UploadFile = File(...), message: str = Form(""), user: UserSession = Depends(current_user),
                        world: World = Depends(world_dep), db: Session = Depends(get_db)):
     """Answers a question about an attached CSV or Excel file. The file is read in memory and not stored."""
+    limit(f"ai:{user.key}", settings.rate_ai_per_min)
     t0 = time.perf_counter()
-    data = await file.read()
+    data = await read_upload(file, allowed=())  # ai_files explains unsupported types
     try:
         out = ai_files.analyze(world, user, file.filename or "upload.csv", data, message)
     except ai_files.BadFile as exc:
