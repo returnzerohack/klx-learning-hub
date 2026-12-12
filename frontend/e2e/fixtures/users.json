@@ -1,0 +1,65 @@
+{
+  "$comment": "Identities from the participant HR dataset (pseudonymized, example.invalid). Demo sessions map one role to one person; see backend/app/security.py DEMO_SESSIONS.",
+  "roles": {
+    "Employee": {
+      "email": "adriana.esteves.00279@example.invalid",
+      "name": "Adriana Esteves",
+      "personId": "HR00280",
+      "home": "/dashboard",
+      "homeHeading": "My overview",
+      "scope": "Your own records"
+    },
+    "Manager": {
+      "email": "adriana.ramos.01875@example.invalid",
+      "name": "Adriana Ramos",
+      "personId": "HR01876",
+      "home": "/dashboard",
+      "homeHeading": "Team overview",
+      "scope": "Your direct reports",
+      "teamSize": 56
+    },
+    "Training": {
+      "email": "pedro.almeida.luar.00030@example.invalid",
+      "name": "Pedro Almeida Luar",
+      "personId": "HR00031",
+      "home": "/dashboard",
+      "homeHeading": "Learning intelligence overview",
+      "scope": "Whole company"
+    },
+    "Finance": {
+      "email": "pedro.almeida.luar.00030@example.invalid",
+      "name": "Pedro Almeida Luar",
+      "personId": "HR00031",
+      "home": "/requests",
+      "homeHeading": "Paid approvals",
+      "scope": "Paid approvals only"
+    }
+  },
+  "navigation": {
+    "$comment": "Links each role must and must not see in the sidebar (frontend/src/layouts/nav.ts).",
+    "Employee": { "visible": ["My overview", "Catalogue", "My learning", "Training requests", "Audit log"], "hidden": ["IFCAM center", "Data sources", "Approvals", "My team"] },
+    "Manager": { "visible": ["Team overview", "My team", "Approvals", "Assignments"], "hidden": ["IFCAM center", "Data sources", "My learning"] },
+    "Training": { "visible": ["Learning intelligence", "Employees", "IFCAM center", "Data sources", "Access & approvers"], "hidden": ["My learning", "Training requests"] },
+    "Finance": { "visible": ["Approvals", "Audit log", "Settings"], "hidden": ["Catalogue", "Employees", "Compliance center", "IFCAM center"] }
+  },
+  "forbiddenPages": {
+    "$comment": "Pages a role must not open: the UI shows a role notice and the API answers 403.",
+    "Employee": { "page": "/ifcam", "api": "/api/ifcam/runs" },
+    "Manager": { "page": "/data-sources", "api": "/api/dashboard/company" },
+    "Finance": { "page": "/people", "api": "/api/kpis" }
+  },
+  "nonReportOfManager": { "personId": "HR00031", "name": "Pedro Almeida Luar" },
+  "firstRunEmployee": {
+    "$comment": "Active employee with no training request and no workflow history in the baseline.",
+    "email": "adriana.amaral.02103@example.invalid",
+    "name": "Adriana Amaral",
+    "personId": "HR02104"
+  },
+  "multiRoleAccount": {
+    "$comment": "Holds every role (employee with reports, Training and Finance approver), so password sign-in asks which role to use; Training is preselected.",
+    "email": "pedro.almeida.luar.00030@example.invalid",
+    "firstName": "Pedro",
+    "roles": ["Employee", "Manager", "Training", "Finance"]
+  },
+  "unknownEmail": "nobody.here.99999@example.invalid"
+}

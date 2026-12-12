@@ -23,3 +23,8 @@ frontend/.next/
 frontend/out/
 frontend/next-env.d.ts
 *.tsbuildinfo
+
+# end-to-end test artefacts (state lives in backend/var/e2e, already ignored above)
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/

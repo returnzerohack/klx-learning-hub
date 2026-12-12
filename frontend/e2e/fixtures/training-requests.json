@@ -1,0 +1,33 @@
+{
+  "$comment": "Inputs for the catalogue 'Request training' dialog. Client rules live in src/app/(app)/catalogue/page.tsx (requestSchema); the API enforces cost >= 0.",
+  "course": {
+    "$comment": "Active, free IFCAM course; any cost typed in the form makes the request paid (adds the Finance stage).",
+    "id": "C00001",
+    "title": "Data classification Microsoft 365"
+  },
+  "paid": {
+    "cost": "480",
+    "duration": "12",
+    "costCentre": "CC-E2E-42",
+    "justification": "Needed to lead the Microsoft 365 data classification rollout for our business unit next quarter."
+  },
+  "free": {
+    "cost": "0",
+    "justification": "Refresher before the annual audit of our team's data handling practices."
+  },
+  "invalid": [
+    { "name": "negative cost", "cost": "-1", "justification": "A perfectly reasonable justification text.", "error": "Cost cannot be negative" },
+    { "name": "justification one character short", "cost": "0", "justification": "Too short", "error": "Explain the business need in at least 10 characters" },
+    { "name": "blank justification", "cost": "0", "justification": "          ", "error": "Explain the business need in at least 10 characters" },
+    { "name": "zero duration", "cost": "0", "duration": "0", "justification": "A perfectly reasonable justification text.", "error": "Duration must be positive" }
+  ],
+  "boundary": {
+    "$comment": "Exactly 10 non-blank characters is the shortest accepted justification.",
+    "justificationMinLength": "Ten chars!"
+  },
+  "rejection": {
+    "tooShortComment": "no",
+    "comment": "Budget for external courses is frozen until the next quarter."
+  },
+  "approvalComment": "Approved: aligned with the team's 2027 objectives."
+}

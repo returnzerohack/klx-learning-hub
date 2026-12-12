@@ -1,0 +1,6 @@
+{
+  "$comment": "Business-rule edits for the Rules and parameters page. Defaults come from the baseline (FD V4.0).",
+  "warningWindowLong": { "label": "Warning window - long courses (days)", "key": "warning_window_long_days", "default": "30", "changed": "45" },
+  "warningWindowShort": { "label": "Warning window - short courses (days)", "key": "warning_window_short_days", "default": "15", "boundaryZero": "0", "negative": "-1", "negativeError": "warning_window_short_days must be >= 0" },
+  "invalidJson": { "label": "BU aliases (source -> canonical)", "value": "{ \"broken\": " }
+}

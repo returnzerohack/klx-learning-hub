@@ -1,0 +1,23 @@
+{
+  "$comment": "Catalogue search and course-editor samples.",
+  "activeCourseCount": 385,
+  "search": {
+    "match": { "term": "cybersécurité", "expectTitle": "Les bases de la cybersécurité (Surfclean)" },
+    "noMatch": "zz-no-such-course-e2e"
+  },
+  "freeCourseToEnrol": { "id": "C00002", "title": "Règlement général de protection des données (RGPD)" },
+  "newCourse": {
+    "title": "E2E Sustainable finance fundamentals",
+    "provider": "LinkedIn",
+    "category": "Strategic",
+    "externalUrl": "https://learning.example.invalid/e2e/sustainable-finance",
+    "duration": "1.5",
+    "cost": "0",
+    "description": "Created by the end-to-end suite."
+  },
+  "invalidCourse": {
+    "title": "ab",
+    "externalUrl": "ftp://learning.example.invalid/x",
+    "errors": ["Title is required", "Use an http or https URL"]
+  }
+}

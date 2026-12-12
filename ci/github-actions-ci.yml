@@ -34,6 +34,47 @@ jobs:
       - run: npm run build
         env: { NEXT_TELEMETRY_DISABLED: "1" }
 
+  e2e:
+    # Browser journeys against the production build and an isolated backend. See docs/E2E_TESTING.md.
+    # Needs the participant datasets (not in git), like the acceptance tests: without KLX_DATA_DIR the job is skipped.
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    timeout-minutes: 30
+    env:
+      KLX_DATA_DIR: ${{ secrets.KLX_DATA_DIR }}
+      E2E_PYTHON: python
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        if: env.KLX_DATA_DIR != ''
+      - uses: actions/setup-python@v5
+        if: env.KLX_DATA_DIR != ''
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        if: env.KLX_DATA_DIR != ''
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Backend requirements
+        if: env.KLX_DATA_DIR != ''
+        run: pip install -r backend/requirements.txt
+      - name: Frontend dependencies and Chromium
+        if: env.KLX_DATA_DIR != ''
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: E2E suite (desktop + mobile)
+        if: env.KLX_DATA_DIR != ''
+        working-directory: frontend
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always() && env.KLX_DATA_DIR != ''
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 14
+
   docker:
     runs-on: ubuntu-latest
     needs: [backend, frontend]

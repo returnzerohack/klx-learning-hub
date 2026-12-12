@@ -1,0 +1,29 @@
+{
+  "$comment": "Provider files for the Data sources upload wizard (files live in ./uploads). The 'supplementary' prefix lets the wizard guess the provider from the file name.",
+  "valid": {
+    "file": "uploads/supplementary_e2e_valid.csv",
+    "provider": "Supplementary",
+    "rows": 3,
+    "wouldInsert": 3,
+    "identity": { "matched": 2, "unmatched": 1 },
+    "previewMessage": "3 new row(s) would be added and 0 already-loaded row(s) skipped.",
+    "reimportMessage": "Nothing new: every row is already loaded (re-imports are idempotent)."
+  },
+  "missingHeaders": {
+    "file": "uploads/supplementary_e2e_missing_headers.csv",
+    "provider": "Supplementary",
+    "missing": ["CompletionDate", "ActivityDate", "Hours", "RequestID"],
+    "previewMessage": "The import would be refused: required headers are missing"
+  },
+  "headersOnly": {
+    "file": "uploads/supplementary_e2e_headers_only.csv",
+    "provider": "Supplementary",
+    "rows": 0,
+    "previewMessage": "Nothing new: every row is already loaded"
+  },
+  "wrongType": {
+    "file": "uploads/training_notes_e2e.pdf",
+    "clientError": "is not a CSV or Excel (.xlsx) file.",
+    "apiError": "Unsupported file type '.pdf'"
+  }
+}

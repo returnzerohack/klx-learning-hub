@@ -55,6 +55,7 @@ The backend container initializes the database on its first start (`python -m ap
 | `python -m app.cli restore` | Restore the initialized snapshot after demos or tests |
 | `python -m app.cli files-only` | Compute every baseline output straight from the files, without a database |
 | `python -m pytest tests -q` | Run AT01–AT17 on isolated copies and write `docs/TEST_EXECUTION_REPORT.md` |
+| `cd frontend && npm run test:e2e` | Browser end-to-end suite (Playwright, desktop + mobile) on an isolated backend and database; setup in [docs/E2E_TESTING.md](docs/E2E_TESTING.md) |
 | `mkdir -p .github/workflows && cp ci/github-actions-ci.yml .github/workflows/ci.yml` | Enable the GitHub Actions pipeline (lint/compile, acceptance tests when data is provided, frontend build, Docker images) |
 
 ## Demo sessions
@@ -96,6 +97,7 @@ backend/app/services/   database workflows: seed/snapshot, imports, workflows, n
 backend/app/api/        FastAPI routers: auth, people/dashboards/kpis, workflow, admin, ai
 backend/app/ai/         LangGraph supervisor + specialists, scope-bound tools, guardrails, LLM adapter
 backend/tests/          AT01-AT17 acceptance suite + report generator
+frontend/e2e/           Playwright end-to-end journeys, fixtures (e2e/fixtures) and helpers (docs/E2E_TESTING.md)
 frontend/src/app/       Next.js App Router routes (dashboard, assistant, compliance, catalogue, ifcam, data-sources, ...)
 frontend/src/components shadcn-style primitives (Radix), data components (TanStack Table), charts (Recharts + deadline horizon)
 frontend/src/features/  dashboard, assistant, compliance, people

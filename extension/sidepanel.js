@@ -74,7 +74,9 @@ $("login-form").addEventListener("submit", async (e) => {
   await saveSettings({ hub, session: null });
   try {
     const email = $("email").value.trim();
-    const res = await api("/api/auth/login", { body: { role: $("role").value, ...(email ? { email } : {}) } });
+    // client "api": the hub answers with a bearer token instead of setting its browser cookie (see api() in shared.js).
+    const res = await api("/api/auth/login", { body: { role: $("role").value, client: "api", ...(email ? { email } : {}) } });
+    if (!res.token) throw new Error("The hub did not return a session token. Update the hub and try again.");
     const session = { token: res.token, user: res.user };
     await saveSettings({ session });
     showChat(session);

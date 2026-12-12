@@ -1,0 +1,4 @@
+ActivityID,EmployeeEmail,Provider,ProviderContentID,CourseID,ProgressPercent,CompletionDate,ActivityDate,Hours,Provenance,RequestID
+SAE2E01,adriana.esteves.00279@example.invalid,LinkedIn,127628121,C00043,100,2026-12-01,2026-12-01,0.5,"E2E fixture, synthetic",
+SAE2E02,adriana.amaral.02103@example.invalid,LinkedIn,774893,C00044,40,,2026-12-02,0.25,"E2E fixture, synthetic",
+SAE2E03,nobody.here.99999@example.invalid,LinkedIn,774893,C00044,100,2026-12-03,2026-12-03,0.25,"E2E fixture, unknown identity",

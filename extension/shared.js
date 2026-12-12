@@ -30,7 +30,8 @@ export async function api(path, { method, body, form } = {}) {
   else if (body !== undefined) { headers["Content-Type"] = "application/json"; payload = JSON.stringify(body); }
   let res;
   try {
-    res = await fetch(`${hub}${path}`, { method: method || (payload ? "POST" : "GET"), headers, body: payload });
+    // Bearer token only: never ride on the hub's own cookie (the API refuses cookie POSTs without its CSRF header).
+    res = await fetch(`${hub}${path}`, { method: method || (payload ? "POST" : "GET"), headers, body: payload, credentials: "omit" });
   } catch {
     throw new ApiError(0, `Can't reach ${hub}. Check the hub address in the settings.`);
   }
