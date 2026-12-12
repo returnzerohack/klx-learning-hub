@@ -25,7 +25,7 @@ cd ~/klxhack/klxhack/klx-learning-hub
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env              # optional: ANTHROPIC_API_KEY to let Claude write the answers
+cp .env.example .env              # optional: OPENROUTER_API_KEY to let the LLM write the answers
 python -m app.cli init            # load all datasets, apply movements, baseline outputs + snapshot (about 5 s)
 python -m app.cli serve           # http://localhost:8000/docs
 
@@ -44,7 +44,7 @@ The datasets are found automatically at `../KLX_Hackathon_2026_V4.0_Participants
 docker compose up --build         # UI :3000, API :8000, PostgreSQL :5432
 ```
 
-The backend container initializes the database on its first start (`python -m app.cli bootstrap`). Set `ANTHROPIC_API_KEY` in the shell to enable Claude.
+The backend container initializes the database on its first start (`python -m app.cli bootstrap`). Set `OPENROUTER_API_KEY` in the shell (and optionally `OPENROUTER_MODEL`) to enable the LLM.
 
 ### Useful commands
 
@@ -96,7 +96,12 @@ backend/app/services/   database workflows: seed/snapshot, imports, workflows, n
 backend/app/api/        FastAPI routers: auth, people/dashboards/kpis, workflow, admin, ai
 backend/app/ai/         LangGraph supervisor + specialists, scope-bound tools, guardrails, LLM adapter
 backend/tests/          AT01-AT17 acceptance suite + report generator
-frontend/src/           Next.js App Router UI (role views, deadline rail, status bars, assistant)
+frontend/src/app/       Next.js App Router routes (dashboard, copilot, compliance, catalogue, ifcam, data-sources, ...)
+frontend/src/components shadcn-style primitives (Radix), data components (TanStack Table), charts (Recharts + deadline horizon)
+frontend/src/features/  dashboard, copilot, compliance, people
+frontend/src/layouts/   app shell: sidebar, header, command palette (Cmd/Ctrl+K), role navigation
+frontend/src/services/  API client; hooks/ lib/ types/
+docs/UI_DESIGN_BRIEF.md improved UI brief v2: decisions, design system, IA, grounding rules
 docs/                   ASSUMPTIONS, ARCHITECTURE, TEST_EXECUTION_REPORT
 ```
 
@@ -105,3 +110,28 @@ docs/                   ASSUMPTIONS, ARCHITECTURE, TEST_EXECUTION_REPORT
 - The datasets are pseudonymized, not anonymous, and are **not** committed (see `.gitignore`).
 - The team quick-access document and the VM spreadsheet in the parent folder contain passwords. Never add them to git; the parent folder's `.gitignore` excludes them.
 - Demo sessions are signed tokens for a PoC, not production authentication. Set `KLX_SECRET_KEY` outside local runs.
+
+## UI (brief v2)
+
+The interface follows `docs/UI_DESIGN_BRIEF.md`. Highlights:
+
+- **Dashboard** per role (executive / team / personal) with recomputed 30-day comparisons, compliance evolution, BU bars, risk distribution and grounded AI highlights.
+- **Predictive compliance center** (`/compliance`): forecast tiles, outlook chart, deadline horizon, deterministic risk tiers kept separate from the statistical on-time estimate, risk register with filters and CSV export, and an approval-gated remediation plan (`/api/compliance/plan/approve`, audited).
+- **Copilot** (`/copilot`): three panes, conversation history and saved analyses on the device, agent roster, typed answer blocks built from tool results, execution trace, evidence panel.
+- **IFCAM center**, **data integration center** with dry-run import preview, catalogue marketplace, approvals with timeline.
+
+New API endpoints (additive, scope-enforced, covered by `backend/tests/test_intelligence.py`): `/api/compliance/{trend,forecast,risks,risks.csv,plan,plan/approve}`, `/api/data/sources`, `/api/imports/preview`, `/api/recommendations/me`, `/api/catalogue/insights`, `/api/ai/agents`.
+
+## AI provider (OpenRouter)
+
+The copilot and the executive insights use OpenRouter's OpenAI-compatible API. In `backend/.env`:
+
+```
+OPENROUTER_API_KEY=sk-or-...
+OPENROUTER_MODEL=meta/muse-ember-1.1:free
+OPENROUTER_PROVIDER_ONLY=meta          # route only to this provider, no fallbacks
+OPENROUTER_REASONING_EFFORT=medium     # reasoning shares the output budget
+OPENROUTER_MAX_TOKENS=2500             # keep >= 2000 so the answer is not cut off
+```
+
+Restart the backend and check `GET /api/ai/status` (`"provider": "openrouter"`). Scope-bound tools, source-data neutralisation and the grounding check still apply: a narrative containing a number absent from tool results is replaced by the deterministic template. If the model does not support tool calling, the adapter answers from the facts already retrieved; if the API fails, the template is used. `LLM_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` switches back to Claude.

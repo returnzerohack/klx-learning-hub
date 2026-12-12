@@ -1,125 +1,162 @@
 @import "tailwindcss";
 
-/* KLX Learning Hub design tokens.
-   Palette taken from KLX's own solution diagrams (deep slate ink + KLX teal) on a cool paper.
-   Status colours are reserved for compliance states and always ship with an icon + label. */
+/* KLX Learning Hub design tokens (UI brief v2, section 2).
+   Brand palette from the brief, contrast-corrected: KLX Teal #008A98 is 4.13:1 on white, so text,
+   links and button fills use teal-700. Cyan is decorative or sits on navy. Status colours are
+   reserved for compliance states and always ship with an icon and a label. */
 @theme {
-  --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Geist Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  --color-ink: #17324a;
-  --color-ink-2: #2b4a63;
-  --color-paper: #f3f7f8;
+  --color-navy: #173447;
+  --color-navy-800: #1f4259;
+  --color-navy-900: #10283a;
+  --color-teal: #008a98;
+  --color-teal-700: #007582;
+  --color-teal-800: #006e7a;
+  --color-teal-100: #d2edef;
+  --color-teal-50: #e8f5f6;
+  --color-cyan: #16b8c5;
+
+  --color-canvas: #f7f9fc;
   --color-surface: #ffffff;
-  --color-rule: #d3e0e5;
-  --color-rule-strong: #b7cad2;
-  --color-muted: #5b7083;
-  --color-teal: #007c8a;
-  --color-teal-dark: #00616c;
-  --color-teal-soft: #e3f1f3;
-  --color-mark: #008ba3;
-  --color-mark-track: #d7ecf0;
+  --color-subtle: #f1f4f8;
+  --color-line: #e5eaf0;
+  --color-line-strong: #cbd5e1;
+  --color-ink: #183247;
+  --color-ink-2: #64748b;
+  --color-ink-3: #94a3b8;
 
-  --color-ok: #0aac23;
-  --color-warn: #fbb315;
-  --color-crit: #dc3c3d;
-  --color-unres: #5b7083;
-  --color-na: #b8c4cc;
+  --color-ok: #16a34a;
+  --color-ok-700: #15803d;
+  --color-ok-50: #ebf7ef;
+  --color-warn: #f59e0b;
+  --color-warn-600: #d97706;
+  --color-warn-700: #b45309;
+  --color-warn-50: #fef6e7;
+  --color-crit: #dc2626;
+  --color-crit-700: #b91c1c;
+  --color-crit-50: #fdeded;
+  --color-info: #2563eb;
+  --color-info-50: #eef3fe;
+  --color-unres: #64748b;
+  --color-unres-50: #eef2f6;
+  --color-na: #cbd5e1;
 
   --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
   --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
   --text-sm: 0.875rem;
-  --text-base: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.25rem;
-  --text-hero: 3rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.75rem;
 
-  --radius-panel: 10px;
-  --radius-control: 6px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-badge: 6px;
+
+  --shadow-card: 0 1px 2px rgb(23 52 71 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(23 52 71 / 0.12), 0 1px 2px rgb(23 52 71 / 0.08);
+
+  --animate-pop: pop-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade-in 140ms ease-out;
+  --animate-sheet-right: sheet-right 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-sheet-left: sheet-left 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-step: step-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet-right {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes sheet-left {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  @keyframes step-in {
+    from { opacity: 0; transform: translateX(-4px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 html {
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Schibsted Grotesk's tabular figures widen punctuation ("9 . 77"), so figures stay proportional. */
+h1, h2, h3 {
+  letter-spacing: -0.012em;
+}
+
+/* Figures line up in tables, metrics and charts. */
 .tnum {
-  font-variant-numeric: lining-nums proportional-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid var(--color-teal-700);
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-teal-100);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* Data tables: the primary reading surface of the app */
-.ledger {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm);
-}
-.ledger th {
-  text-align: left;
-  font-weight: 600;
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--color-rule-strong);
-  white-space: nowrap;
-}
-.ledger td {
-  padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid var(--color-rule);
-  vertical-align: top;
-}
-.ledger tbody tr:hover {
-  background: #f8fbfc;
-}
-.ledger .num {
-  text-align: right;
-  font-variant-numeric: lining-nums proportional-nums;
-  white-space: nowrap;
+/* Recharts: keep focus rings on the chart wrapper, not on every svg node. */
+.recharts-wrapper *:focus {
+  outline: none;
 }
 
-/* Markdown-ish rendering of AI answers */
-.answer p {
-  margin: 0.4rem 0;
-}
-.answer ul {
-  margin: 0.25rem 0 0.5rem 1.1rem;
-  list-style: disc;
-}
-.answer li {
-  margin: 0.15rem 0;
-}
-.answer blockquote {
+/* Markdown answers from the assistant */
+.prose-answer p { margin: 0 0 0.5rem; }
+.prose-answer ul { margin: 0.25rem 0 0.75rem; padding-left: 1.1rem; list-style: disc; }
+.prose-answer li { margin: 0.15rem 0; }
+.prose-answer li::marker { color: var(--color-ink-3); }
+.prose-answer strong { font-weight: 600; }
+.prose-answer blockquote {
+  margin: 0 0 0.75rem;
   border-left: 3px solid var(--color-warn);
-  background: #fff8e6;
-  padding: 0.4rem 0.75rem;
-  margin: 0.25rem 0 0.6rem;
-  border-radius: 4px;
+  background: var(--color-warn-50);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--color-warn-700);
 }
-.answer a {
-  color: var(--color-teal-dark);
-  text-decoration: underline;
-}
+.prose-answer a { color: var(--color-teal-700); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }

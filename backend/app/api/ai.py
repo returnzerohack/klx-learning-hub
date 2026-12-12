@@ -26,6 +26,13 @@ def status():
     return llm_status()
 
 
+@router.get("/agents")
+def agents(user: UserSession = Depends(current_user)):
+    from ..ai.agents import agent_roster
+
+    return agent_roster(user.role)
+
+
 @router.post("/chat")
 def chat(body: ChatIn, user: UserSession = Depends(current_user), world: World = Depends(world_dep), db: Session = Depends(get_db)):
     if not body.message.strip():

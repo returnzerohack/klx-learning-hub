@@ -1,60 +1,56 @@
 "use client";
 
-import { useApi } from "@/lib/hooks";
-import { useShell } from "@/components/Shell";
-import { Empty, ErrorText, Loading, PageHeader, Panel } from "@/components/ui";
+import { useApi } from "@/hooks/use-api";
+import { useShell } from "@/layouts/AppShell";
+import { PageHeader, SectionTitle } from "@/layouts/PageHeader";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress, Tooltip } from "@/components/ui/misc";
+import { DataTable, type ColumnDef } from "@/components/data/data-table";
+import { ErrorState, LoadingBlock } from "@/components/data/states";
+import { cn } from "@/lib/utils";
 
 interface Def { path_id: string; name: string; mandatory_modules: number; valid: boolean; validation_error: string | null; modules: { module_id: string; course_id: string; mandatory: boolean; sequence: number; title: string | null }[] }
-interface Prog { path_assignment_id: string; name?: string; email: string; path_id: string; path_name: string; completed_mandatory: number; total_mandatory: number; progress: number | null; progress_display: string; status: string; validation_error: string | null; target_date: string | null; modules: { module_id: string; status: string; mandatory: boolean; evidence: { provider: string; source_file: string; source_row: number } | null }[] }
+interface Prog { path_assignment_id: string; name?: string; email: string; path_name: string; completed_mandatory: number; total_mandatory: number; progress: number | null; progress_display: string; status: string; validation_error: string | null; modules: { module_id: string; status: string; mandatory: boolean; evidence: { provider: string; source_file: string; source_row: number } | null }[] }
 
-export default function Paths() {
+export default function PathsPage() {
   const { user } = useShell();
   const defs = useApi<Def[]>("/api/paths");
   const prog = useApi<Prog[]>("/api/paths/progress");
+  const columns: ColumnDef<Prog, unknown>[] = [
+    ...(user.role !== "Employee" ? [{ header: "Employee", id: "who", cell: ({ row: { original: r } }) => r.name || r.email } as ColumnDef<Prog, unknown>] : []),
+    { header: "Path", accessorKey: "path_name", cell: ({ row: { original: r } }) => <div><p className="font-medium">{r.path_name}</p><p className="text-2xs text-ink-2">{r.path_assignment_id}</p></div> },
+    { header: "Modules", id: "mods", enableSorting: false, cell: ({ row: { original: r } }) => (
+      <div className="flex gap-1">{r.modules.map((m) => (
+        <Tooltip key={m.module_id} content={`${m.module_id}: ${m.status}${m.mandatory ? "" : ", optional"}${m.evidence ? ` (${m.evidence.provider}, ${m.evidence.source_file} row ${m.evidence.source_row})` : ""}`}>
+          <span tabIndex={0} className={cn("h-2.5 w-6 rounded-[3px]", m.status === "Completed" ? "bg-teal" : m.status === "In Progress" ? "bg-teal/40" : "bg-line-strong", !m.mandatory && "opacity-50")} aria-label={`${m.module_id} ${m.status}`} />
+        </Tooltip>
+      ))}</div>
+    ) },
+    { header: "Progress", accessorKey: "progress", cell: ({ row: { original: r } }) => <div className="w-40"><div className="flex justify-between text-2xs"><span>{r.completed_mandatory} of {r.total_mandatory}</span><span className="tnum font-semibold">{r.progress_display}</span></div><Progress className="mt-1" value={r.progress} label={`${r.path_name} progress`} /></div> },
+    { header: "Status", accessorKey: "status", cell: ({ row: { original: r } }) => <div>{r.status}{r.validation_error && <p className="text-2xs text-crit-700">{r.validation_error}</p>}</div> },
+  ];
   return (
     <>
-      <PageHeader title="Learning paths" intro="Progress = completed mandatory modules divided by all mandatory modules. A module counts once whatever the number of attempts; optional modules never change the denominator; a path without mandatory modules shows N/A." />
-      <ErrorText error={defs.error || prog.error} />
-      {!defs.data ? <Loading /> : (
-        <div className="mb-5 grid gap-5 md:grid-cols-2">
+      <PageHeader title="Learning paths" description="Progress is completed mandatory modules divided by all mandatory modules. A module counts once whatever the attempts; optional modules never change the denominator; a path without mandatory modules shows N/A." />
+      <ErrorState error={defs.error || prog.error} className="mb-4" />
+      {!defs.data ? <LoadingBlock rows={4} /> : (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {defs.data.map((d) => (
-            <Panel key={d.path_id} title={`${d.name} (${d.path_id})`}>
-              {d.validation_error && <p className="mb-2 text-sm text-crit">{d.validation_error}</p>}
-              <ol className="list-decimal pl-5 text-sm">
-                {d.modules.map((m) => <li key={m.module_id}>{m.title || m.course_id} <span className="text-xs text-muted">{m.course_id}{m.mandatory ? "" : ", optional"}</span></li>)}
-              </ol>
-            </Panel>
+            <Card key={d.path_id}>
+              <CardHeader><CardTitle>{d.name}</CardTitle><Badge tone={d.valid ? "teal" : "crit"}>{d.valid ? `${d.mandatory_modules} mandatory` : "Invalid"}</Badge></CardHeader>
+              <CardContent>
+                {d.validation_error && <p className="mb-2 text-xs text-crit-700">{d.validation_error}</p>}
+                <ol className="space-y-1.5">{d.modules.map((m) => (
+                  <li key={m.module_id} className="flex gap-2 text-xs"><span className="tnum grid size-5 shrink-0 place-items-center rounded-full bg-subtle text-2xs">{m.sequence}</span><span className="min-w-0">{m.title || m.course_id}<span className="ml-1 text-ink-2">{m.mandatory ? "" : "(optional)"}</span></span></li>
+                ))}</ol>
+              </CardContent>
+            </Card>
           ))}
         </div>
       )}
-      {prog.data && (
-        prog.data.length ? (
-          <div className="overflow-x-auto rounded-[10px] border border-rule bg-surface">
-            <table className="ledger">
-              <thead><tr>{user.role !== "Employee" && <th>Employee</th>}<th>Path</th><th>Modules</th><th className="num">Mandatory done</th><th className="num">Progress</th><th>Status</th></tr></thead>
-              <tbody>
-                {prog.data.map((r) => (
-                  <tr key={r.path_assignment_id}>
-                    {user.role !== "Employee" && <td>{r.name || r.email}</td>}
-                    <td>{r.path_name}<div className="text-xs text-muted">{r.path_assignment_id}</div></td>
-                    <td>
-                      <div className="flex gap-1" aria-label="Module status">
-                        {r.modules.map((m) => (
-                          <span key={m.module_id} title={`${m.module_id}: ${m.status}${m.evidence ? ` (${m.evidence.provider}, ${m.evidence.source_file} row ${m.evidence.source_row})` : ""}${m.mandatory ? "" : ", optional"}`}
-                            className={`h-2.5 w-6 rounded-[3px] ${m.status === "Completed" ? "bg-mark" : m.status === "In Progress" ? "bg-mark/40" : "bg-rule"} ${m.mandatory ? "" : "opacity-50"}`} />
-                        ))}
-                      </div>
-                    </td>
-                    <td className="num">{r.completed_mandatory} of {r.total_mandatory}</td>
-                    <td className="num font-semibold">{r.progress_display}</td>
-                    <td>{r.status}{r.validation_error && <div className="text-xs text-crit">{r.validation_error}</div>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <Empty>No learning path assigned in your scope.</Empty>
-      )}
+      <SectionTitle>Progress</SectionTitle>
+      <Card className="overflow-hidden"><DataTable columns={columns} data={prog.data || []} loading={prog.loading} rowKey={(r) => r.path_assignment_id} empty="No learning path assigned in your scope." caption="Path progress" /></Card>
     </>
   );
 }

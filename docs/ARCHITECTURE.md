@@ -19,7 +19,7 @@
 | Persistence | `db/models.py` (SQLite by default, PostgreSQL in Docker), `services/seed.py` (init, logical snapshots portable across both databases) |
 | Workflows | `services/workflows.py` (assignments, enrolment, requests and approvals, certifications, catalogue, parameters, reminders), `services/notify.py`, `services/audit.py`, `services/imports.py` |
 | API | `api/auth.py`, `api/people.py`, `api/workflow.py`, `api/admin.py`, `api/ai.py` |
-| AI | `ai/agents.py` (LangGraph: guard → supervisor → parallel specialists → consolidate), `ai/tools.py`, `ai/guardrails.py` (injection detection, source-data neutralisation, grounding verifier), `ai/llm.py` (Claude tool-use loop, deterministic fallback) |
+| AI | `ai/agents.py` (LangGraph: guard → supervisor → parallel specialists → consolidate), `ai/tools.py`, `ai/guardrails.py` (injection detection, source-data neutralisation, grounding verifier), `ai/llm.py` (OpenRouter chat-completions tool loop by default, optional Anthropic, deterministic fallback) |
 | UI | `frontend/src/app/(app)/*` pages, `components/charts.tsx` (status bar, BU bars, deadline rail), `components/PersonProfile.tsx` |
 
 ## Acceptance case → implementation

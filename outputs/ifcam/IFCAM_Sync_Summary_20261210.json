@@ -1,0 +1,591 @@
+{
+  "stats": {
+    "reference_date": "2026-12-10",
+    "previous_rows": 1155,
+    "exported_rows": 1258,
+    "existing_survivors": 1117,
+    "preserved_absent_from_hr": 13,
+    "modified_rows": 1116,
+    "unchanged_rows": 14,
+    "removed": 25,
+    "added": 128,
+    "quarantined": 1,
+    "manager_fallbacks": 761,
+    "modified_fields": {
+      "Category": 3,
+      "Code": 3,
+      "JobStartedOn#": 77,
+      "Login": 1,
+      "Mail": 1,
+      "ManagerExternalId#": 1107,
+      "OptionalField4#": 152,
+      "PositionTitle": 1099,
+      "Structures.Structure.ExternalId": 51
+    },
+    "change_report_rows": 2647,
+    "exceptions_by_code": {
+      "ABSENT_FROM_HR": 13,
+      "MANAGER_BLANK": 1,
+      "QUARANTINE_UNKNOWN_BU": 1,
+      "UNKNOWN_BU_EXISTING": 1
+    }
+  },
+  "normalization": {
+    "rows": 1155,
+    "renamed_headers": {
+      "ExternalID": "ExternalId",
+      "Email": "Mail",
+      "JobStartedOn": "JobStartedOn#",
+      "ManagerExternalId": "ManagerExternalId#",
+      "DomainStartedOn": "DomainStartedOn#",
+      "StartedOn": "StartedOn#",
+      "FinishedOn": "FinishedOn#",
+      "OptionalEnumField42": "OptionalEnumField4#"
+    },
+    "ignored_trailing_empty_headers": 1,
+    "unknown_headers": [],
+    "added_columns": [
+      "OptionalField5",
+      "ImportName"
+    ],
+    "trimmed_values": 0,
+    "password_cleared": 0,
+    "optionalfield5_cleared": 0,
+    "importname_defaulted": 1155,
+    "language_defaulted": 0,
+    "pifor_token_normalized": 1153
+  },
+  "quarantined": [
+    {
+      "person_id": "HR01058",
+      "email": "vera.teixeira.01057@example.invalid",
+      "reason": "unknown primary BU ''"
+    }
+  ],
+  "manager_fallbacks_sample": [
+    {
+      "external_id": "I9000001",
+      "email": "margarida.domingos.01395@example.invalid",
+      "reason": "HR manager reference sofia.lemos.02399@example.invalid unmatched (external/unresolved)",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000004",
+      "email": "duarte.horta.01543@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000005",
+      "email": "salvador.teixeira.01048@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000007",
+      "email": "alice.horta.01556@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000008",
+      "email": "teresa.barros.00086@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000009",
+      "email": "joao.barros.00075@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000011",
+      "email": "salvador.barros.00079@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000012",
+      "email": "diana.barros.00078@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000014",
+      "email": "santiago.barros.00081@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000015",
+      "email": "eva.gomes.00365@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000016",
+      "email": "eva.faria.00308@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000017",
+      "email": "eva.barros.00080@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000019",
+      "email": "marta.cardoso.luar.00147@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000026",
+      "email": "duarte.iglesias.00460@example.invalid",
+      "reason": "HR manager reference manuel.garcia.02377@example.invalid unmatched (external/unresolved)",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000028",
+      "email": "miguel.almeida.luar.00012@example.invalid",
+      "reason": "HR manager reference isabel.garcia.02376@example.invalid unmatched (external/unresolved)",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000029",
+      "email": "ricardo.henriques.00455@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000030",
+      "email": "goncalo.almeida.00036@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000031",
+      "email": "bruno.henriques.00451@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000033",
+      "email": "isabel.henriques.00438@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    },
+    {
+      "external_id": "I9000040",
+      "email": "sara.almeida.00047@example.invalid",
+      "reason": "no HR manager",
+      "fallback": "I9000035"
+    }
+  ],
+  "removed": [
+    {
+      "index": 145,
+      "external_id": "I9000146",
+      "person_id": "HR00003",
+      "reason": "Departure movement M001 effective 2026-12-02"
+    },
+    {
+      "index": 223,
+      "external_id": "I9000224",
+      "person_id": "HR00985",
+      "reason": "Dated departure (Leave Date 2026-11-30)"
+    },
+    {
+      "index": 275,
+      "external_id": "I9000276",
+      "person_id": "HR01076",
+      "reason": "Dated departure (Leave Date 2025-12-31)"
+    },
+    {
+      "index": 457,
+      "external_id": "I9000458",
+      "person_id": "HR01409",
+      "reason": "Dated departure (Leave Date 2026-11-19)"
+    },
+    {
+      "index": 536,
+      "external_id": "I9000537",
+      "person_id": "HR01519",
+      "reason": "Dated departure (Leave Date 2026-09-02)"
+    },
+    {
+      "index": 662,
+      "external_id": "I9000663",
+      "person_id": "HR01683",
+      "reason": "Dated departure (Leave Date 2026-11-20)"
+    },
+    {
+      "index": 663,
+      "external_id": "I9000664",
+      "person_id": "HR01687",
+      "reason": "Dated departure (Leave Date 2026-09-11)"
+    },
+    {
+      "index": 682,
+      "external_id": "I9000683",
+      "person_id": "HR01717",
+      "reason": "Dated departure (Leave Date 2019-10-29)"
+    },
+    {
+      "index": 715,
+      "external_id": "I9000716",
+      "person_id": "HR01787",
+      "reason": "Dated departure (Leave Date 2026-07-21)"
+    },
+    {
+      "index": 730,
+      "external_id": "I9000731",
+      "person_id": "HR01491",
+      "reason": "Dated departure (Leave Date 2026-11-15)"
+    },
+    {
+      "index": 763,
+      "external_id": "I9000764",
+      "person_id": "HR00441",
+      "reason": "Dated departure (Leave Date 2021-06-18)"
+    },
+    {
+      "index": 811,
+      "external_id": "I9000812",
+      "person_id": "HR01943",
+      "reason": "Dated departure (Leave Date 2026-07-31)"
+    },
+    {
+      "index": 857,
+      "external_id": "I9000858",
+      "person_id": "HR02016",
+      "reason": "Dated departure (Leave Date 2026-07-10)"
+    },
+    {
+      "index": 928,
+      "external_id": "I9000930",
+      "person_id": "HR02116",
+      "reason": "Dated departure (Leave Date 2026-12-04)"
+    },
+    {
+      "index": 931,
+      "external_id": "I9000933",
+      "person_id": "HR01872",
+      "reason": "Dated departure (Leave Date 2026-12-09)"
+    },
+    {
+      "index": 933,
+      "external_id": "I9000935",
+      "person_id": "HR02074",
+      "reason": "Dated departure (Leave Date 2026-10-12)"
+    },
+    {
+      "index": 945,
+      "external_id": "I9000947",
+      "person_id": "HR02143",
+      "reason": "Dated departure (Leave Date 2026-08-04)"
+    },
+    {
+      "index": 963,
+      "external_id": "I9000965",
+      "person_id": "HR02093",
+      "reason": "Dated departure (Leave Date 2026-11-27)"
+    },
+    {
+      "index": 1019,
+      "external_id": "I9001021",
+      "person_id": "HR02239",
+      "reason": "Dated departure (Leave Date 2026-09-02)"
+    },
+    {
+      "index": 1030,
+      "external_id": "I9001032",
+      "person_id": "HR01225",
+      "reason": "Dated departure (Leave Date 2025-03-06)"
+    },
+    {
+      "index": 1071,
+      "external_id": "I9001073",
+      "person_id": "HR02280",
+      "reason": "Dated departure (Leave Date 2026-11-27)"
+    },
+    {
+      "index": 1087,
+      "external_id": "I9001089",
+      "person_id": "HR02229",
+      "reason": "Dated departure (Leave Date 2026-08-25)"
+    },
+    {
+      "index": 1090,
+      "external_id": "I9001092",
+      "person_id": "HR01598",
+      "reason": "Dated departure (Leave Date 2026-02-13)"
+    },
+    {
+      "index": 1121,
+      "external_id": "I9001123",
+      "person_id": "HR02222",
+      "reason": "Dated departure (Leave Date 2026-11-20)"
+    },
+    {
+      "index": 1148,
+      "external_id": "I9001150",
+      "person_id": "HR00145",
+      "reason": "Dated departure (Leave Date 2026-05-29)"
+    }
+  ],
+  "movements": [
+    {
+      "movement_id": "M000",
+      "scenario": "New Joiner",
+      "effective_date": "2026-12-02",
+      "source_row": 2,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": null,
+      "email_before": null,
+      "status": "applied",
+      "person_id": "MV-M000",
+      "before": {},
+      "after": {
+        "Full Name": "Aurora Vale",
+        "Short Name": "Aurora Vale",
+        "Employee Type": "Internal",
+        "Internal KLx": "K999999",
+        "External KLx": null,
+        "Business Unit": "AZQORE",
+        "Team": "Synthetic Joiners",
+        "Email K Lx": "aurora.vale.99999@example.invalid",
+        "Manager": "Pedro Almeida Luar",
+        "Manager Email": "pedro.almeida.luar.00030@example.invalid",
+        "Entry Date": "2026-12-02",
+        "Internalization Date": null,
+        "Leave Date": null,
+        "Is Active": true,
+        "Job Title": "Synthetic Analyst",
+        "Role": "Consultant",
+        "Gender": "Female",
+        "Date Of Birth": "1990-01-01",
+        "Organization": "KLx"
+      },
+      "changes": [
+        "Business Unit",
+        "Date Of Birth",
+        "Email K Lx",
+        "Employee Type",
+        "Entry Date",
+        "External KLx",
+        "Full Name",
+        "Gender",
+        "Internal KLx",
+        "Internalization Date",
+        "Is Active",
+        "Job Title",
+        "Leave Date",
+        "Manager",
+        "Manager Email",
+        "Organization",
+        "Role",
+        "Short Name",
+        "Team"
+      ]
+    },
+    {
+      "movement_id": "M001",
+      "scenario": "Departure",
+      "effective_date": "2026-12-02",
+      "source_row": 3,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000146",
+      "email_before": "tiago.almeida.00002@example.invalid",
+      "status": "applied",
+      "person_id": "HR00003",
+      "before": {
+        "Is Active": true,
+        "Leave Date": null
+      },
+      "after": {
+        "Is Active": false,
+        "Leave Date": "2026-12-02"
+      },
+      "changes": [
+        "Is Active",
+        "Leave Date"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M002",
+      "scenario": "Internalization",
+      "effective_date": "2026-12-02",
+      "source_row": 4,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000278",
+      "email_before": "catarina.almeida.00045@example.invalid",
+      "status": "applied",
+      "person_id": "HR00046",
+      "before": {
+        "Employee Type": "External",
+        "Internal KLx": null,
+        "External KLx": "X000045",
+        "Email K Lx": "catarina.almeida.00045@example.invalid",
+        "Internalization Date": null,
+        "Entry Date": "2024-01-15 00:00:00"
+      },
+      "after": {
+        "Employee Type": "Internal",
+        "Internal KLx": "K000045",
+        "External KLx": null,
+        "Email K Lx": "catarina.almeida.00045.int@example.invalid",
+        "Internalization Date": "2026-12-02",
+        "Entry Date": "2024-01-15 00:00:00"
+      },
+      "changes": [
+        "Employee Type",
+        "Internal KLx",
+        "External KLx",
+        "Email K Lx",
+        "Internalization Date"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M003",
+      "scenario": "Manager Change",
+      "effective_date": "2026-12-02",
+      "source_row": 5,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000100",
+      "email_before": "afonso.almeida.00008@example.invalid",
+      "status": "applied",
+      "person_id": "HR00009",
+      "before": {
+        "Manager": "Ricardo Henriques",
+        "Manager Email": "ricardo.henriques.00455@example.invalid"
+      },
+      "after": {
+        "Manager": "Pedro Almeida Luar",
+        "Manager Email": "pedro.almeida.luar.00030@example.invalid"
+      },
+      "changes": [
+        "Manager",
+        "Manager Email"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M004",
+      "scenario": "BU Change",
+      "effective_date": "2026-12-02",
+      "source_row": 6,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000021",
+      "email_before": "tomas.almeida.00010@example.invalid",
+      "status": "applied",
+      "person_id": "HR00011",
+      "before": {
+        "Business Unit": "LCL"
+      },
+      "after": {
+        "Business Unit": "CACIB"
+      },
+      "changes": [
+        "Business Unit"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M005",
+      "scenario": "Employee Data Change",
+      "effective_date": "2026-12-02",
+      "source_row": 7,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000028",
+      "email_before": "miguel.almeida.luar.00012@example.invalid",
+      "status": "applied",
+      "person_id": "HR00013",
+      "before": {
+        "Job Title": "Project Manager"
+      },
+      "after": {
+        "Job Title": "Senior Synthetic Specialist"
+      },
+      "changes": [
+        "Job Title"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M006",
+      "scenario": "Internal Mobility",
+      "effective_date": "2026-12-02",
+      "source_row": 8,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000027",
+      "email_before": "beatriz.almeida.00013@example.invalid",
+      "status": "applied",
+      "person_id": "HR00014",
+      "before": {
+        "Business Unit": "AZQORE",
+        "Team": "Corporate Functions, CRM/CLM, Management",
+        "Manager": "Diogo Iglesias",
+        "Manager Email": "diogo.iglesias.00488@example.invalid",
+        "Job Title": "Run Manager"
+      },
+      "after": {
+        "Business Unit": "CACIB",
+        "Team": "Synthetic Mobility Team",
+        "Manager": "Pedro Almeida Luar",
+        "Manager Email": "pedro.almeida.luar.00030@example.invalid",
+        "Job Title": "Synthetic Mobility Lead"
+      },
+      "changes": [
+        "Business Unit",
+        "Team",
+        "Manager",
+        "Manager Email",
+        "Job Title"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M007",
+      "scenario": "PIFOR Recalculation",
+      "effective_date": "2026-12-02",
+      "source_row": 9,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000037",
+      "email_before": "mariana.almeida.00015@example.invalid",
+      "status": "applied",
+      "person_id": "HR00016",
+      "before": {
+        "Business Unit": "LCL",
+        "Role": "Consultant"
+      },
+      "after": {
+        "Business Unit": "CACIB",
+        "Role": "Consultant"
+      },
+      "changes": [
+        "Business Unit"
+      ],
+      "before_mismatches": []
+    },
+    {
+      "movement_id": "M008",
+      "scenario": "Unchanged",
+      "effective_date": "2026-12-02",
+      "source_row": 10,
+      "source_file": "Employee_Movements.csv",
+      "external_id_before": "I9000036",
+      "email_before": "clara.almeida.00019@example.invalid",
+      "status": "applied",
+      "person_id": "HR00020",
+      "before": {},
+      "after": {},
+      "changes": [],
+      "before_mismatches": []
+    }
+  ]
+}

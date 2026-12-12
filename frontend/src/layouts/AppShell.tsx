@@ -1,0 +1,140 @@
+"use client";
+
+import * as React from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { ShieldAlert } from "lucide-react";
+import { api, getSession } from "@/services/http";
+import { useApi, useLocalStorage } from "@/hooks/use-api";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { EmptyState } from "@/components/data/states";
+import { Button } from "@/components/ui/button";
+import type { Meta, Notification, SessionUser } from "@/types/api";
+import { findNav, NAV } from "./nav";
+import { Sidebar } from "./Sidebar";
+import { Header } from "./Header";
+import { CommandPalette } from "./CommandPalette";
+
+interface ShellCtx {
+  user: SessionUser;
+  meta: Meta | null;
+  unread: number;
+  latest: Notification[];
+  refreshNotifications: () => void;
+  setCrumb: (label: string | null) => void;
+  openSearch: () => void;
+}
+
+const Ctx = React.createContext<ShellCtx | null>(null);
+
+export function useShell(): ShellCtx {
+  const c = React.useContext(Ctx);
+  if (!c) throw new Error("useShell must be used inside AppShell");
+  return c;
+}
+
+/** Sets the last breadcrumb (e.g. a person's name) while the page is mounted. */
+export function useCrumb(label: string | null | undefined) {
+  const { setCrumb } = useShell();
+  React.useEffect(() => {
+    setCrumb(label || null);
+    return () => setCrumb(null);
+  }, [label, setCrumb]);
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [user, setUser] = React.useState<SessionUser | null>(null);
+  const [collapsed, setCollapsed] = useLocalStorage<boolean>("klx.sidebar.collapsed", false);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [searchOpen, setSearchOpen] = React.useState(false);
+  const [crumb, setCrumb] = React.useState<string | null>(null);
+  const [unread, setUnread] = React.useState(0);
+  const [latest, setLatest] = React.useState<Notification[]>([]);
+
+  React.useEffect(() => {
+    const s = getSession();
+    if (!s) router.replace("/login");
+    else setUser(s.user);
+  }, [router]);
+
+  const meta = useApi<Meta>(user ? "/api/meta" : null);
+
+  const refreshNotifications = React.useCallback(() => {
+    api<{ unread: number; items: Notification[] }>("/api/notifications?limit=6")
+      .then((r) => {
+        setUnread(r.unread);
+        setLatest(r.items);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  React.useEffect(() => {
+    if (!user) return;
+    refreshNotifications();
+    const t = setInterval(refreshNotifications, 60000);
+    return () => clearInterval(t);
+  }, [user, refreshNotifications]);
+
+  React.useEffect(() => setMobileOpen(false), [pathname]);
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  if (!user) return null;
+
+  const routeKnown = NAV.some((g) => g.items.some((i) => pathname === i.href || pathname.startsWith(i.href + "/"))) || pathname.startsWith("/notifications");
+  const allowed = !routeKnown || !!findNav(pathname, user.role);
+
+  const ctx: ShellCtx = {
+    user,
+    meta: meta.data,
+    unread,
+    latest,
+    refreshNotifications,
+    setCrumb,
+    openSearch: () => setSearchOpen(true),
+  };
+
+  return (
+    <Ctx.Provider value={ctx}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-[var(--shadow-pop)]">
+        Skip to content
+      </a>
+      <div className="flex min-h-dvh">
+        <aside
+          className={`sticky top-0 hidden h-dvh shrink-0 transition-[width] duration-200 lg:block ${collapsed ? "w-16" : "w-64"}`}
+          aria-label="Main navigation"
+        >
+          <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+        </aside>
+        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+          <SheetContent side="left" className="w-72 border-0 bg-navy p-0" hideClose aria-describedby={undefined}>
+            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <Sidebar collapsed={false} onToggle={() => setMobileOpen(false)} mobile />
+          </SheetContent>
+        </Sheet>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Header onMenu={() => setMobileOpen(true)} crumb={crumb} />
+          <main id="main" className="mx-auto w-full max-w-[1600px] flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+            {allowed ? children : (
+              <EmptyState icon={ShieldAlert} title="This page is not part of your role" className="py-24"
+                action={<Button variant="primary" onClick={() => router.push(user.role === "Finance" ? "/requests" : "/dashboard")}>Go to your start page</Button>}>
+                Your {user.role} session cannot open this page. Access is also enforced by the API, so switching URLs does not widen what you can see.
+              </EmptyState>
+            )}
+          </main>
+        </div>
+      </div>
+      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
+    </Ctx.Provider>
+  );
+}

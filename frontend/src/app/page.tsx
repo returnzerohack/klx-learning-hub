@@ -2,12 +2,13 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getSession } from "@/lib/api";
+import { getSession } from "@/services/http";
 
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
-    router.replace(getSession() ? "/overview" : "/login");
+    const s = getSession();
+    router.replace(!s ? "/login" : s.user.role === "Finance" ? "/requests" : "/dashboard");
   }, [router]);
   return null;
 }

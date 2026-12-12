@@ -2,9 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { api, Role, setSession, SessionUser } from "@/lib/api";
-import { Button, Input, Notice } from "@/components/ui";
+import { ArrowRight, Briefcase, ChevronDown, GraduationCap, Landmark, ShieldCheck, Users } from "lucide-react";
+import { api, setSession } from "@/services/http";
+import { Button } from "@/components/ui/button";
+import { Input, Label } from "@/components/ui/input";
+import { ErrorState } from "@/components/data/states";
 import { fmtDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import type { Role, SessionUser } from "@/types/api";
 
 interface Demo {
   role: Role;
@@ -13,13 +18,21 @@ interface Demo {
   note: string;
 }
 
+const ROLE_UI: Record<Role, { icon: typeof Users; title: string; sees: string }> = {
+  Employee: { icon: GraduationCap, title: "Employee", sees: "Your obligations, deadlines, learning history, requests and certifications." },
+  Manager: { icon: Users, title: "Manager", sees: "Your direct reports only: risks, deadlines, reminders and approvals at the Manager stage." },
+  Training: { icon: Briefcase, title: "Training", sees: "The whole company: compliance, KPIs, IFCAM reconciliation, catalogue and configuration." },
+  Finance: { icon: Landmark, title: "Finance", sees: "Paid training requests waiting for the Finance stage. No learning history." },
+};
+
 export default function LoginPage() {
   const router = useRouter();
   const [demos, setDemos] = useState<Demo[]>([]);
   const [meta, setMeta] = useState<{ reference_date: string; active_employees: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
-  const [custom, setCustom] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState<Role | null>(null);
+  const [custom, setCustom] = useState<Partial<Record<Role, string>>>({});
+  const [open, setOpen] = useState<Role | null>(null);
 
   useEffect(() => {
     api<Demo[]>("/api/auth/demo-sessions").then(setDemos).catch((e) => setError(e.message));
@@ -32,7 +45,7 @@ export default function LoginPage() {
     try {
       const r = await api<{ token: string; user: SessionUser }>("/api/auth/login", { body: { role, email: custom[role] || undefined } });
       setSession(r);
-      router.push("/overview");
+      router.push(role === "Finance" ? "/requests" : "/dashboard");
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -41,57 +54,86 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[1fr_1.15fr]">
-        <div className="flex flex-col justify-between gap-10">
+    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <section className="relative flex flex-col justify-between overflow-hidden bg-navy px-8 py-10 text-white sm:px-12 lg:py-14">
+        <div className="flex items-center gap-2.5">
+          <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
+            <rect width="32" height="32" rx="8" fill="#008A98" />
+            <path d="M9 22V10m0 6 7-6m-4.2 3.6L19 22" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            <circle cx="23" cy="10.5" r="2.6" fill="#16B8C5" stroke="#fff" strokeWidth="1.4" />
+          </svg>
+          <span className="text-sm font-semibold">KLX Learning Hub</span>
+        </div>
+        <div className="my-12 max-w-md">
+          <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">See who must complete what, by when, before a deadline is missed.</h1>
+          <p className="mt-4 text-sm leading-relaxed text-white/75">
+            IFCAM, LinkedIn Learning, Pluralsight and HR data in one place. Compliance is worked out from fixed rules, the IFCAM
+            directory stays reconciled, and the copilot answers only from data your role may see.
+          </p>
+        </div>
+        <dl className="grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6">
           <div>
-            <p className="text-sm font-semibold text-teal-dark">KLX Learning Hub</p>
-            <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight">
-              Who must complete what, by when, and what to do about it.
-            </h1>
-            <p className="mt-4 max-w-md text-muted">
-              Training obligations from IFCAM, LinkedIn Learning and Pluralsight in one place, with compliance worked out from fixed
-              rules, the IFCAM directory kept up to date, and an assistant that only answers from data you are allowed to see.
-            </p>
+            <dt className="text-2xs text-white/60">Reference date</dt>
+            <dd className="tnum mt-1 text-lg font-semibold">{meta ? fmtDate(meta.reference_date) : "Loading"}</dd>
           </div>
-          {meta && (
-            <div className="border-l-4 border-ink pl-4">
-              <div className="text-sm text-muted">Results are calculated as of</div>
-              <div className="tnum text-2xl font-semibold">{fmtDate(meta.reference_date)}</div>
-              <div className="tnum text-sm text-muted">{meta.active_employees.toLocaleString("en-GB")} active employees in scope</div>
-            </div>
-          )}
-        </div>
+          <div>
+            <dt className="text-2xs text-white/60">Active employees</dt>
+            <dd className="tnum mt-1 text-lg font-semibold">{meta ? meta.active_employees.toLocaleString("en-GB") : "Loading"}</dd>
+          </div>
+        </dl>
+        <svg className="pointer-events-none absolute -right-24 -top-24 size-96 opacity-[0.07]" viewBox="0 0 200 200" aria-hidden>
+          <circle cx="100" cy="100" r="98" stroke="#16B8C5" strokeWidth="1" fill="none" />
+          <circle cx="100" cy="100" r="70" stroke="#16B8C5" strokeWidth="1" fill="none" />
+          <circle cx="100" cy="100" r="42" stroke="#16B8C5" strokeWidth="1" fill="none" />
+        </svg>
+      </section>
 
-        <div>
-          <h2 className="text-lg font-semibold">Choose a demo session</h2>
-          <p className="mb-4 text-sm text-muted">Each session holds exactly one role. Permissions are never combined.</p>
-          {error && <div className="mb-4"><Notice kind="error">{error === "Failed to fetch" ? "The API is not reachable. Start the backend on port 8000." : error}</Notice></div>}
-          <ul className="divide-y divide-rule overflow-hidden rounded-[10px] border border-rule bg-surface">
-            {demos.map((d) => (
-              <li key={d.role} className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div>
-                  <div className="font-semibold">{d.role}</div>
-                  <div className="text-sm">{d.name}</div>
-                  <div className="text-xs text-muted">{d.note}</div>
-                  {(d.role === "Employee" || d.role === "Manager") && (
-                    <Input
-                      className="mt-2 w-full max-w-sm text-xs"
-                      placeholder={`Other ${d.role.toLowerCase()} email (optional)`}
-                      value={custom[d.role] || ""}
-                      onChange={(e) => setCustom({ ...custom, [d.role]: e.target.value })}
-                    />
+      <section className="flex items-center px-5 py-10 sm:px-10 lg:px-16">
+        <div className="mx-auto w-full max-w-2xl">
+          <h2 className="text-xl font-semibold text-ink">Sign in with a demo role</h2>
+          <p className="mt-1 text-sm text-ink-2">
+            Each session holds exactly one role. Permissions are never combined, and the API enforces them on every request, including the copilot.
+          </p>
+          <ErrorState error={error} className="mt-5" />
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {(demos.length ? demos : (["Employee", "Manager", "Training", "Finance"] as Role[]).map((r) => ({ role: r, email: "", name: null, note: "" }))).map((d) => {
+              const ui = ROLE_UI[d.role];
+              const Icon = ui.icon;
+              return (
+                <li key={d.role} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-surface p-4 shadow-[var(--shadow-card)] transition-colors hover:border-line-strong">
+                  <div className="flex items-start gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-teal-50 text-teal-800">
+                      <Icon className="size-[18px]" aria-hidden />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">{ui.title}</p>
+                      <p className="truncate text-xs text-ink-2">{d.name ? `as ${d.name}` : "Loading identity"}</p>
+                    </div>
+                  </div>
+                  <p className="mt-3 flex-1 text-xs leading-relaxed text-ink-2">{ui.sees}</p>
+                  <button type="button" onClick={() => setOpen(open === d.role ? null : d.role)}
+                    className="mt-3 inline-flex w-fit items-center gap-1 text-2xs font-medium text-ink-2 hover:text-ink" aria-expanded={open === d.role}>
+                    Use another identity <ChevronDown className={cn("size-3 transition-transform", open === d.role && "rotate-180")} aria-hidden />
+                  </button>
+                  {open === d.role && (
+                    <div className="mt-2 space-y-1">
+                      <Label htmlFor={`email-${d.role}`} className="sr-only">Email for the {d.role} session</Label>
+                      <Input id={`email-${d.role}`} placeholder={d.email} value={custom[d.role] || ""} onChange={(e) => setCustom({ ...custom, [d.role]: e.target.value })} className="h-8 text-xs" />
+                    </div>
                   )}
-                </div>
-                <Button variant="primary" disabled={!!busy} onClick={() => start(d.role)}>
-                  {busy === d.role ? "Opening…" : `Open as ${d.role}`}
-                </Button>
-              </li>
-            ))}
+                  <Button variant={d.role === "Training" ? "primary" : "secondary"} className="mt-3 w-full justify-between" onClick={() => start(d.role)} loading={busy === d.role} disabled={!!busy && busy !== d.role}>
+                    Continue as {ui.title} <ArrowRight aria-hidden />
+                  </Button>
+                </li>
+              );
+            })}
           </ul>
-          <p className="mt-3 text-xs text-muted">Demo sessions use fictional, pseudonymized people from the hackathon dataset. They are not credentials.</p>
+          <p className="mt-6 flex items-start gap-2 text-2xs leading-relaxed text-ink-2">
+            <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-teal-700" aria-hidden />
+            The data set is pseudonymized hackathon data. Emails end in example.invalid and course links are fictional navigation fixtures.
+          </p>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

@@ -16,14 +16,22 @@ services:
 
   backend:
     build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
     environment:
       DATABASE_URL: postgresql+psycopg://klx:klx@db:5432/klx
       KLX_DATA_DIR: /data
       KLX_OUTPUTS_DIR: /outputs
       KLX_SNAPSHOTS_DIR: /outputs/snapshots
       KLX_SECRET_KEY: ${KLX_SECRET_KEY:-change-me}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-meta/muse-ember-1.1:free}
+      OPENROUTER_PROVIDER_ONLY: ${OPENROUTER_PROVIDER_ONLY:-meta}
+      OPENROUTER_REASONING_EFFORT: ${OPENROUTER_REASONING_EFFORT:-medium}
+      OPENROUTER_MAX_TOKENS: ${OPENROUTER_MAX_TOKENS:-2500}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
     volumes:
       - "${KLX_DATA_HOST_DIR:-../KLX_Hackathon_2026_V4.0_Participants_Clarificado 2/Participants}:/data:ro"
       - ./outputs:/outputs

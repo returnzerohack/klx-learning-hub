@@ -65,7 +65,7 @@ Control fixtures confirmed: M008 Clara (I9000036) gives **0 diffs**, and M007 Ma
 
 ## 6. AI
 
-Values always come from deterministic tools bound to the session scope. Without `ANTHROPIC_API_KEY`, answers are deterministic templates. With a key, Claude writes the narrative and may call tools, and every number in its answer must appear in the tool results, otherwise the template is used. Instruction-like text inside source data is neutralised before it reaches the model.
+Values always come from deterministic tools bound to the session scope. Without `OPENROUTER_API_KEY`, answers are deterministic templates. With a key, the OpenRouter model (default `meta/muse-ember-1.1:free`, routed only to the `meta` provider) writes the narrative and may call tools, and every number in its answer must appear in the tool results, otherwise the template is used. Instruction-like text inside source data is neutralised before it reaches the model.
 
 ## 7. Data findings (baseline, reference date 10/12/2026)
 

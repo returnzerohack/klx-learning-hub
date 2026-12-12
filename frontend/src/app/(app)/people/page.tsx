@@ -1,77 +1,59 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import { useApi, useDebounced } from "@/hooks/use-api";
+import { useShell } from "@/layouts/AppShell";
+import { PageHeader } from "@/layouts/PageHeader";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { SimpleSelect } from "@/components/ui/select";
+import { Segmented } from "@/components/ui/misc";
+import { DataTable, type ColumnDef } from "@/components/data/data-table";
+import { StatusBadge } from "@/components/data/status";
+import { ErrorState } from "@/components/data/states";
 import { fmtDate } from "@/lib/format";
-import { useApi } from "@/lib/hooks";
-import { useShell } from "@/components/Shell";
-import { Button, Empty, ErrorText, Input, LinkText, Loading, PageHeader, Select, StatusPill } from "@/components/ui";
+import { qs } from "@/lib/utils";
+import type { PersonBrief } from "@/types/api";
 
-interface Person { person_id: string; name: string; email: string; code: string; bu: string; category: string; job_title: string; status: string; next_deadline: string | null; counts: Record<string, number> | null }
+const STATUSES = ["Compliant", "At Risk", "Non-Compliant", "Unresolved", "Not Applicable"];
 
-export default function People() {
+export default function PeoplePage() {
+  const router = useRouter();
   const { user } = useShell();
-  const [q, setQ] = useState("");
-  const [bu, setBu] = useState("");
-  const [status, setStatus] = useState("");
-  const [category, setCategory] = useState("");
-  const [offset, setOffset] = useState(0);
+  const [q, setQ] = React.useState("");
+  const dq = useDebounced(q, 300);
+  const [bu, setBu] = React.useState("");
+  const [status, setStatus] = React.useState("");
+  const [category, setCategory] = React.useState("");
+  const [offset, setOffset] = React.useState(0);
+  React.useEffect(() => setOffset(0), [dq, bu, status, category]);
   const lookups = useApi<{ bus: string[] }>("/api/lookups");
-  const url = useMemo(() => {
-    const p = new URLSearchParams({ limit: "50", offset: String(offset) });
-    if (q) p.set("q", q);
-    if (bu) p.set("bu", bu);
-    if (status) p.set("status", status);
-    if (category) p.set("category", category);
-    return `/api/compliance/employees?${p}`;
-  }, [q, bu, status, category, offset]);
-  const { data, error, loading } = useApi<{ total: number; items: Person[]; status_counts: Record<string, number> }>(url);
+  const list = useApi<{ total: number; items: PersonBrief[]; status_counts: Record<string, number> }>(`/api/compliance/employees${qs({ q: dq, bu, status, category, limit: 25, offset })}`);
+  const columns: ColumnDef<PersonBrief, unknown>[] = [
+    { header: "Employee", accessorKey: "name", enableSorting: false, cell: ({ row: { original: p } }) => <div><p className="font-medium text-ink">{p.name}</p><p className="text-2xs text-ink-2">{p.code}, {p.job_title || "–"}</p></div> },
+    { header: "Business unit", accessorKey: "bu", enableSorting: false, cell: ({ row: { original: p } }) => <div>{p.bu}<p className="text-2xs text-ink-2">{p.category === "KLx_Int" ? "Internal" : "External"}</p></div> },
+    { header: "Status", accessorKey: "status", enableSorting: false, cell: ({ getValue }) => <StatusBadge status={getValue() as string} /> },
+    { header: "Overdue", id: "o", enableSorting: false, meta: { align: "right" }, cell: ({ row: { original: p } }) => p.counts?.["Non-Compliant"] ?? 0 },
+    { header: "At risk", id: "r", enableSorting: false, meta: { align: "right" }, cell: ({ row: { original: p } }) => p.counts?.["At Risk"] ?? 0 },
+    { header: "Next deadline", accessorKey: "next_deadline", enableSorting: false, cell: ({ getValue }) => <span className="tnum whitespace-nowrap">{getValue() ? fmtDate(getValue() as string) : "None upcoming"}</span> },
+  ];
   return (
     <>
-      <PageHeader title={user.role === "Manager" ? "Direct reports" : "Employees"} intro="Active employees on the reference date, with their compliance status. Select a name to open the full profile." />
-      <div className="mb-4 flex flex-wrap gap-2">
-        <Input placeholder="Search name, email or code" value={q} onChange={(e) => { setQ(e.target.value); setOffset(0); }} className="w-64" />
-        <Select value={bu} onChange={(e) => { setBu(e.target.value); setOffset(0); }} aria-label="Business unit">
-          <option value="">All business units</option>
-          {lookups.data?.bus.map((b) => <option key={b}>{b}</option>)}
-        </Select>
-        <Select value={status} onChange={(e) => { setStatus(e.target.value); setOffset(0); }} aria-label="Status">
-          <option value="">All statuses</option>
-          {["Compliant", "At Risk", "Non-Compliant", "Unresolved", "Not Applicable"].map((s) => <option key={s}>{s}</option>)}
-        </Select>
-        <Select value={category} onChange={(e) => { setCategory(e.target.value); setOffset(0); }} aria-label="Category">
-          <option value="">Internal and external</option>
-          <option value="KLx_Int">Internal</option>
-          <option value="KLx_Ext">External</option>
-        </Select>
-      </div>
-      <ErrorText error={error} />
-      {loading && !data ? <Loading what="employees" /> : data && (
-        <div className="overflow-x-auto rounded-[10px] border border-rule bg-surface">
-          <table className="ledger">
-            <thead><tr><th>Employee</th><th>Business unit</th><th>Status</th><th className="num">Overdue</th><th className="num">At risk</th><th>Next deadline</th></tr></thead>
-            <tbody>
-              {data.items.map((p) => (
-                <tr key={p.person_id}>
-                  <td><LinkText href={`/people/${p.person_id}`}>{p.name}</LinkText><div className="text-xs text-muted">{p.code}, {p.job_title || "–"}</div></td>
-                  <td>{p.bu}<div className="text-xs text-muted">{p.category === "KLx_Int" ? "Internal" : "External"}</div></td>
-                  <td><StatusPill status={p.status} /></td>
-                  <td className="num">{p.counts?.["Non-Compliant"] ?? 0}</td>
-                  <td className="num">{p.counts?.["At Risk"] ?? 0}</td>
-                  <td className="tnum whitespace-nowrap">{p.next_deadline ? fmtDate(p.next_deadline) : "None upcoming"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!data.items.length && <Empty>No employee matches these filters.</Empty>}
-          <div className="flex items-center justify-between border-t border-rule px-3 py-2 text-xs text-muted">
-            <span className="tnum">{data.total.toLocaleString("en-GB")} employees, showing {Math.min(offset + 1, data.total)} to {Math.min(offset + 50, data.total)}</span>
-            <span className="flex gap-2">
-              <Button size="sm" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 50))}>Previous</Button>
-              <Button size="sm" disabled={offset + 50 >= data.total} onClick={() => setOffset(offset + 50)}>Next</Button>
-            </span>
-          </div>
+      <PageHeader title={user.role === "Manager" ? "My team" : "Employees"} description="Active employees on the reference date and their compliance status. Select a row to open the profile." />
+      <Card className="overflow-hidden">
+        <div className="flex flex-wrap items-center gap-2 px-5 py-4">
+          <div className="relative"><Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-3" aria-hidden /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, email or code" className="w-60 pl-8" aria-label="Search employees" /></div>
+          {user.role === "Training" && <SimpleSelect label="Business unit" value={bu} onChange={setBu} allLabel="All business units" options={lookups.data?.bus || []} />}
+          <SimpleSelect label="Internal or external" value={category} onChange={setCategory} allLabel="Internal and external" options={[{ value: "KLx_Int", label: "Internal" }, { value: "KLx_Ext", label: "External" }]} className="w-48" />
+          <Segmented className="ml-auto" size="sm" label="Status" value={status || "all"} onChange={(v) => setStatus(v === "all" ? "" : v)}
+            options={[{ value: "all", label: "All" }, ...STATUSES.slice(0, 4).map((s) => ({ value: s, label: s, count: list.data?.status_counts?.[s] }))]} />
         </div>
-      )}
+        <ErrorState error={list.error} className="mx-5 mb-3" />
+        <DataTable columns={columns} data={list.data?.items || []} loading={list.loading} rowKey={(p) => p.person_id} onRowClick={(p) => router.push(`/people/${p.person_id}`)}
+          paging={list.data ? { total: list.data.total, limit: 25, offset, onOffset: setOffset } : undefined} caption="Employees" />
+      </Card>
     </>
   );
 }

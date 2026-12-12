@@ -17,7 +17,9 @@ def _load_dotenv() -> None:
                 if not line or line.startswith("#") or "=" not in line:
                     continue
                 k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+                k, v = k.strip(), v.strip().strip('"').strip("'")
+                if not os.environ.get(k):  # real env vars win, but an empty one must not hide the .env value
+                    os.environ[k] = v
 
 
 _load_dotenv()
@@ -39,9 +41,16 @@ class Settings:
     outputs_dir: Path = Path(os.environ.get("KLX_OUTPUTS_DIR", str(PROJECT_DIR / "outputs")))
     snapshots_dir: Path = Path(os.environ.get("KLX_SNAPSHOTS_DIR", str(BACKEND_DIR / "var" / "snapshots")))
     secret_key: str = os.environ.get("KLX_SECRET_KEY", "dev-only-change-me")
+    # AI provider. auto = OpenRouter when OPENROUTER_API_KEY is set, else Anthropic when its key is set, else none.
+    llm_provider: str = os.environ.get("LLM_PROVIDER", "auto")  # auto | openrouter | anthropic | none
+    openrouter_api_key: str = os.environ.get("OPENROUTER_API_KEY", "")
+    openrouter_model: str = os.environ.get("OPENROUTER_MODEL", "meta/muse-ember-1.1:free")
+    openrouter_base_url: str = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+    openrouter_provider_only: str = os.environ.get("OPENROUTER_PROVIDER_ONLY", "meta")  # comma list; empty = any
+    openrouter_reasoning_effort: str = os.environ.get("OPENROUTER_REASONING_EFFORT", "medium")  # low | medium | high | none
+    openrouter_max_tokens: int = int(os.environ.get("OPENROUTER_MAX_TOKENS", "2500"))
     anthropic_api_key: str = os.environ.get("ANTHROPIC_API_KEY", "")
     anthropic_model: str = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
-    llm_provider: str = os.environ.get("LLM_PROVIDER", "auto")  # auto | anthropic | none
     cors_origins: str = os.environ.get("KLX_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
 
 

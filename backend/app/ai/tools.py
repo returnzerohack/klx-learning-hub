@@ -243,6 +243,70 @@ class Toolbox:
             "method": "deterministic projection: incomplete obligations whose target/expiry date falls before the horizon",
             "approval_note": "Proposed actions require approval by an authorized manager or Training administrator."})
 
+    def compliance_trend(self, days: int = 30) -> dict[str, Any]:
+        """How compliance changed over the last N days in scope: the FD rules recomputed at the earlier date for the
+        current workforce (see services/forecast.py). Not a provider-activity trend."""
+        if self.user.role not in ("Training", "Manager", "Employee"):
+            return self._log("compliance_trend", {"days": days}, NOT_AUTHORIZED)
+        from ..services import forecast as fc
+
+        days = max(7, min(int(days or 30), 365))
+        ids = self.scope_ids()
+        ref = self.world.ref
+        start = ref - timedelta(days=days)
+        prev, cur = fc.snapshot(self.world, ids, start), fc.snapshot(self.world, ids, ref)
+        newly: Counter = Counter()
+        newly_bu: Counter = Counter()
+        completed = 0
+        for pid in ids:
+            e = self.world.compliance.employees.get(pid)
+            for o in self.world.compliance.obligations_of(pid):
+                if o.completion_date and start < o.completion_date <= ref:
+                    completed += 1
+                if o.compliance == NON_COMPLIANT and o.target_date and start <= o.target_date < ref:
+                    newly[o.title] += 1
+                    newly_bu[e.bu_bucket if e else "Unknown"] += 1
+        pr, cr = prev["obligation_rate"]["rate"], cur["obligation_rate"]["rate"]
+        series = [fc.snapshot(self.world, ids, d) for d in fc.series_dates(ref, 6, 0) if d <= ref]
+        res = {"status": "ok", "reference_date": ref.isoformat(), "compare_date": start.isoformat(), "days": days,
+               "scope_employees": len(ids),
+               "previous": {"obligation_rate": prev["obligation_rate"], "employee_rate": prev["employee_rate"],
+                            "employee_status": prev["employee_status"]},
+               "current": {"obligation_rate": cur["obligation_rate"], "employee_rate": cur["employee_rate"],
+                           "employee_status": cur["employee_status"]},
+               "delta_points": None if pr is None or cr is None else round(cr - pr, 2),
+               "newly_overdue_obligations": sum(newly.values()), "newly_overdue_by_course": newly.most_common(5),
+               "newly_overdue_by_bu": newly_bu.most_common(5) if self.user.role == "Training" else [],
+               "completed_in_period": completed,
+               "series": [{"date": s["date"], "obligation_rate": s["obligation_rate"]["display"],
+                           "employee_rate": s["employee_rate"]["display"]} for s in series],
+               "method": fc.METHOD_HISTORY}
+        return self._log("compliance_trend", {"days": days}, res)
+
+    def gap_courses(self, limit: int = 8) -> dict[str, Any]:
+        """Catalogue courses that would close the most open (overdue or at-risk) training obligations in scope."""
+        if self.user.role not in ("Training", "Manager"):
+            return self._log("gap_courses", {}, NOT_AUTHORIZED)
+        ids = self.scope_ids()
+        per: dict[str, dict[str, Any]] = {}
+        for o in self.world.compliance.obligations.values():
+            if (o.person_id not in ids or o.kind != "training" or o.training_status == COMPLETED or not o.course_id
+                    or o.compliance not in (NON_COMPLIANT, AT_RISK)):
+                continue
+            d = per.setdefault(o.course_id, {"open": 0, "overdue": 0, "at_risk": 0, "people": set()})
+            d["open"] += 1
+            d["overdue" if o.compliance == NON_COMPLIANT else "at_risk"] += 1
+            d["people"].add(o.person_id)
+        out = []
+        for cid, d in sorted(per.items(), key=lambda kv: (-kv[1]["open"], kv[0]))[:limit]:
+            c = self.world.wf.catalogue.get(cid)
+            out.append({"course_id": cid, "title": c.title if c else cid, "provider": c.provider if c else None,
+                        "url": c.external_url if c else None, "duration_hours": c.duration_hours if c else None,
+                        "open": d["open"], "overdue": d["overdue"], "at_risk": d["at_risk"], "employees": len(d["people"]),
+                        "reason": f"closes {d['open']} open obligation(s) for {len(d['people'])} employee(s) in your scope"})
+        return self._log("gap_courses", {"limit": limit}, {"status": "ok", "reference_date": self.world.ref.isoformat(),
+                                                            "courses": out})
+
     # ------------------------------------------------------------------ catalogue retrieval
     def _course_docs(self) -> dict[str, list[str]]:
         cache = getattr(self.world, "_course_docs", None)
@@ -317,6 +381,11 @@ class Toolbox:
             "employee_compliance": (self.employee_compliance, {"type": "object", "properties": {"person_query": {"type": "string"}}, "required": ["person_query"]},
                                     "Compliance details for one employee by name/email, only if inside the session scope."),
         }
+        if self.user.role in ("Employee", "Manager", "Training"):
+            reg["compliance_trend"] = (self.compliance_trend, {"type": "object", "properties": {"days": {"type": "integer", "minimum": 7, "maximum": 365}}},
+                                       "How compliance changed over the last N days in scope (FD rules recomputed at the earlier date).")
+        if self.user.role in ("Manager", "Training"):
+            reg["gap_courses"] = (self.gap_courses, s, "Catalogue courses that would close the most open obligations in scope.")
         if self.user.role == "Employee":
             reg["my_compliance"] = (self.my_compliance, s, "The employee's own status, pending mandatory training and next deadline.")
             reg["my_recommendations"] = (self.my_recommendations, s, "Manager recommendations and grounded course suggestions for the employee.")
